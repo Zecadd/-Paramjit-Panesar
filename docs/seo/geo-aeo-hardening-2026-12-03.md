@@ -63,7 +63,7 @@ The hours now come from one place: `OFFICE_HOURS` in `src/data/site.ts`. `HOURS_
 | languages | Punjabi/Hindi-Speaking Doctor Sacramento \| Apollo Physicians | Punjabi/Hindi-Speaking Doctor Sacramento \| Open Saturdays |
 | contact | Contact and Directions in Sacramento \| Apollo Physicians | Contact and Directions in Sacramento \| Open Saturdays |
 
-Protected pages (home, Elk Grove, physician, new patients, choose-a-doctor) keep their titles. See `src/__tests__/protected-pages.test.ts`.
+Six of these are protected pages: annual physical, insurance, self-pay, Nivano, Punjabi/Hindi and contact. Their pins in `src/__tests__/protected-pages.test.ts` were updated on purpose. Slugs, H1s and live status are unchanged; only the part after " | " or ": " changed. Home, new patients, Elk Grove and the physician page keep their titles. If a changed page loses position within two to four weeks of being recrawled, restore its old title from the table above.
 
 ## 5. TODO_VERIFY: needs the client
 
