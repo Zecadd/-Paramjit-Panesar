@@ -1,7 +1,6 @@
 import Link from 'next/link';
 import { MapPin, Phone } from 'lucide-react';
 import { FaqList } from '@/components/page/FaqList';
-import { QuickFacts } from '@/components/page/QuickFacts';
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
 import { ButtonLink } from '@/components/ui/Button';
 import { BookOnlineButton } from '@/components/ui/BookOnlineButton';
@@ -10,7 +9,7 @@ import { PageHero } from '@/components/ui/PageHero';
 import { Section } from '@/components/ui/Section';
 import { BREADCRUMBS } from '@/data/navigation';
 import { PAGE_META } from '@/data/pages';
-import { CREDENTIALS, OTHER_PROVIDERS, PANESAR_DIRECT_ANSWER, PANESAR_FAQS, PROVIDER, SPECIALTY, VERIFY_LINKS } from '@/data/practice';
+import { CREDENTIALS, LANGUAGES_SENTENCE, OTHER_CLINICIANS, OTHER_PROVIDERS, PANESAR_DIRECT_ANSWER, PANESAR_FAQS, PROVIDER, SPECIALTY, VERIFY_LINKS, type Clinician } from '@/data/practice';
 import { OFFICE, PHONES, PHYSICIAN_PROFILE_LIST } from '@/data/site';
 import { buildMetadata } from '@/lib/seo';
 import { pageGraph } from '@/lib/structured-data';
@@ -33,6 +32,44 @@ function ExternalLink({ href, children }: { href: string; children: string }) {
   );
 }
 
+/**
+ * Care team: Dr. Panesar, then each other clinician the practice has confirmed (OTHER_CLINICIANS). Unconfirmed slots
+ * publish no name, only the owner's statement that two other clinicians practise here.
+ */
+function CareTeam() {
+  const confirmed = OTHER_CLINICIANS.filter((c): c is Clinician => c !== null);
+  const pending = OTHER_CLINICIANS.length - confirmed.length;
+  return (
+    <Section id="care-team" headingId="panesar-care-team-heading" title="Care team at Apollo Physicians" tone="muted">
+      <ul className="grid gap-5 sm:grid-cols-2">
+        <li className="card">
+          <p className="font-semibold text-navy-900">{PROVIDER.name}</p>
+          <p className="mt-2 text-navy-800">
+            Family physician, board certified in family medicine ({CREDENTIALS.boardShort}). Speaks {LANGUAGES_SENTENCE}.
+          </p>
+        </li>
+        {confirmed.map((clinician) => (
+          <li key={clinician.name} className="card">
+            <p className="font-semibold text-navy-900">
+              {clinician.name}, {clinician.credentials}
+            </p>
+            <p className="mt-2 text-navy-800">
+              {clinician.role}
+              {clinician.languages ? `. Speaks ${clinician.languages}.` : '.'}
+            </p>
+          </li>
+        ))}
+      </ul>
+      {pending > 0 ? (
+        <p className="mt-5 max-w-3xl text-navy-800">
+          {OTHER_PROVIDERS} Their names and credentials will be listed here once the practice confirms them. When you call{' '}
+          {PHONES.main.display}, ask who your visit will be with.
+        </p>
+      ) : null}
+    </Section>
+  );
+}
+
 export default function PanesarPage() {
   return (
     <>
@@ -51,7 +88,6 @@ export default function PanesarPage() {
         </ButtonLink>
       </PageHero>
 
-      <QuickFacts />
 
       <Section id="credentials" headingId="panesar-credentials-heading" title="Credentials and training" description="Each item below can be checked in the public tools linked in the next section.">
         <dl className="grid gap-5 sm:grid-cols-2">
@@ -79,14 +115,12 @@ export default function PanesarPage() {
             <dt className={CARD_LABEL}>Areas of focus</dt>
             <dd className="mt-2 text-navy-900">Family medicine, primary care, preventive care</dd>
           </div>
-          <div className="card">
-            <dt className={CARD_LABEL}>Our team</dt>
-            <dd className="mt-2 text-navy-900">{OTHER_PROVIDERS}</dd>
-          </div>
         </dl>
       </Section>
 
-      <Section id="verify" headingId="panesar-verify-heading" title="Check the board certification yourself" tone="muted">
+      <CareTeam />
+
+      <Section id="verify" headingId="panesar-verify-heading" title="Check the board certification yourself">
         <ul className="max-w-3xl space-y-1 text-navy-800">
           <li>
             <ExternalLink href={VERIFY_LINKS.certification.href}>{VERIFY_LINKS.certification.label}</ExternalLink> (board certification, including the {CREDENTIALS.boardBody})
@@ -105,9 +139,9 @@ export default function PanesarPage() {
         </ul>
       </Section>
 
-      <FaqList idPrefix="panesar" title={`Questions about ${PROVIDER.shortName}`} faqs={PANESAR_FAQS} />
+      <FaqList idPrefix="panesar" title={`Questions about ${PROVIDER.shortName}`} faqs={PANESAR_FAQS} tone="muted" />
 
-      <Section headingId="panesar-links-heading" title="Related" tone="muted">
+      <Section headingId="panesar-links-heading" title="Related">
         <p className="max-w-3xl text-navy-800">
           Read about{' '}
           <Link href="/" className="font-semibold text-teal-800 hover:underline">

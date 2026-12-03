@@ -1,12 +1,14 @@
 import Link from 'next/link';
-import { MapPin, Phone } from 'lucide-react';
+import { Clock, MapPin, Phone } from 'lucide-react';
 import { FOOTER_COLUMNS } from '@/data/navigation';
-import { BRAND, OFFICE, PHONES } from '@/data/site';
+import { BOOKING_URL, BRAND, DISAMBIGUATION, OFFICE, OFFICE_HOURS, PHONES } from '@/data/site';
+import { formatHoursRow } from '@/lib/content-utils';
 import { mapsDirectionsUrl, telHref } from '@/lib/utils';
 
 /**
- * Site footer: contact details and the page links. There is one office, so there is no location
- * list. The copyright year is computed at build time.
+ * Site footer: the clinic card (address, phone, hours, new patients) and the page links. The card replaces the Quick
+ * Facts table that every inner page used to repeat. There is one office, so there is no location list. The copyright
+ * year is computed at build time.
  */
 export function Footer() {
   const year = new Date().getFullYear();
@@ -20,7 +22,7 @@ export function Footer() {
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-2 lg:grid-cols-3 lg:px-8">
         <div>
           <p className="text-xl font-bold text-white">{BRAND.name}</p>
-          <p className="mt-4 text-sm leading-relaxed">Family medicine in Sacramento, California.</p>
+          <p className="mt-4 text-sm leading-relaxed">{DISAMBIGUATION}</p>
 
           <h3 className="mt-6 text-sm font-bold uppercase tracking-wider text-white">Contact details</h3>
           <address className="mt-3 space-y-3 not-italic">
@@ -35,6 +37,25 @@ export function Footer() {
               <a href={telHref(PHONES.main.tel)} className="inline-flex min-h-[44px] items-center rounded font-semibold text-white hover:underline">
                 {PHONES.main.display}
               </a>
+            </p>
+            {OFFICE_HOURS ? (
+              <p className="flex items-start gap-2">
+                <Clock className="mt-0.5 h-4 w-4 shrink-0 text-teal-300" aria-hidden="true" />
+                <span>
+                  {OFFICE_HOURS.map(formatHoursRow).join('; ')}. Closed Sunday.
+                </span>
+              </p>
+            ) : null}
+            <p>
+              Accepting new patients.
+              {BOOKING_URL ? (
+                <>
+                  {' '}
+                  <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className="font-semibold text-white hover:underline">
+                    Book online<span className="sr-only"> (opens in a new tab)</span>
+                  </a>
+                </>
+              ) : null}
             </p>
           </address>
           <a href={mapsDirectionsUrl(OFFICE.line)} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex min-h-[44px] items-center text-sm font-semibold text-teal-200 hover:underline">

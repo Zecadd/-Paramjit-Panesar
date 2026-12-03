@@ -26,9 +26,9 @@ export const AI_TRAINING_AGENTS = [
 
 /**
  * Other AI agents the owner asked to name explicitly (6 Nov 2026). Their roles were not checked against vendor
- * documentation: anthropic-ai is an older Anthropic name, and Applebot-Extended is Apple's token for AI training use.
+ * documentation: anthropic-ai and Claude-Web are older Anthropic names, and Applebot-Extended is Apple's token for AI training use.
  */
-export const OTHER_AI_AGENTS = ['anthropic-ai', 'Applebot-Extended'] as const;
+export const OTHER_AI_AGENTS = ['anthropic-ai', 'Claude-Web', 'Applebot-Extended'] as const;
 
 /**
  * The owner's decision, applied in src/app/robots.ts. Normal search crawlers (Googlebot, Bingbot and

@@ -115,8 +115,10 @@ const nextConfig = {
         statusCode: 301,
       },
       { source: '/family-physician-sacramento', destination: '/', permanent: true, statusCode: 301 },
-      { source: '/locations', destination: '/', permanent: true, statusCode: 301 },
-      { source: '/locations/:slug*', destination: '/', permanent: true, statusCode: 301 },
+      // The old locations page listed the office's name, address, phone and hours, so the contact page is its equivalent
+      // (3 Dec 2026; was the home page). Google still showed its cached copy with the old phone and Saturday-closed hours.
+      { source: '/locations', destination: '/contact', permanent: true, statusCode: 301 },
+      { source: '/locations/:slug*', destination: '/contact', permanent: true, statusCode: 301 },
       ...LEGACY_REDIRECTS,
     ];
   },

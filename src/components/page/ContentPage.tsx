@@ -7,7 +7,6 @@ import { BookOnlineButton } from '@/components/ui/BookOnlineButton';
 import { JsonLd } from '@/components/ui/JsonLd';
 import { PageHero } from '@/components/ui/PageHero';
 import { Section } from '@/components/ui/Section';
-import { QuickFacts } from '@/components/page/QuickFacts';
 import { FaqList } from '@/components/page/FaqList';
 import { NOT_MEDICAL_ADVICE, type PageContent } from '@/data/content';
 import { BREADCRUMBS } from '@/data/navigation';
@@ -38,7 +37,7 @@ const NEXT_STEPS: readonly { key: PageKey; label: string }[] = [
 ];
 
 /**
- * Template for the inner pages. Order: breadcrumb, H1, direct answer, Quick Facts, content sections,
+ * Template for the inner pages. Order: breadcrumb, H1, direct answer and visit badges, content sections,
  * FAQ, sources and medical review note (health pages), next steps. Health content is filtered until
  * Dr. Panesar's review; the caller is responsible for returning 404 before reaching here (assertLive).
  */
@@ -66,7 +65,6 @@ export function ContentPage({ pageKey, content, directAnswer, before, after }: C
         </ButtonLink>
       </PageHero>
 
-      <QuickFacts />
       {before}
 
       {visibleBlocks(content.blocks).map((block, index) => (

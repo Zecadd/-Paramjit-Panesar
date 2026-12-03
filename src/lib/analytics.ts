@@ -1,4 +1,3 @@
-import { PAGE_META } from '@/data/pages';
 import { BOOKING_URL } from '@/data/site';
 
 /**
@@ -18,8 +17,6 @@ export type EventName = (typeof EVENT_NAMES)[number];
 
 export const PLACEMENTS = ['header', 'hero', 'mobile_bar', 'footer', 'page'] as const;
 export type Placement = (typeof PLACEMENTS)[number];
-
-const KNOWN_PATHS: readonly string[] = Object.values(PAGE_META).map((p) => p.path);
 
 export interface TrackedEvent {
   name: EventName;
@@ -49,11 +46,15 @@ export function classifyLink(href: string | null | undefined): EventName | null 
   return null;
 }
 
-/** Builds an event from untrusted values. Returns null when the name is not allowed. */
-export function buildEvent(name: unknown, placement: unknown, pathname: unknown): TrackedEvent | null {
+/**
+ * Builds an event from untrusted values. Returns null when the name is not allowed. knownPaths comes from the server
+ * (the root layout) rather than an import of the page registry: importing PAGE_META here put every title and
+ * description into the shared client chunk, so each copy edit renamed it and stranded HTML from the previous deploy.
+ */
+export function buildEvent(name: unknown, placement: unknown, pathname: unknown, knownPaths: readonly string[]): TrackedEvent | null {
   if (!EVENT_NAMES.includes(name as EventName)) return null;
   const place = PLACEMENTS.includes(placement as Placement) ? (placement as Placement) : 'page';
-  const path = typeof pathname === 'string' && KNOWN_PATHS.includes(pathname) ? pathname : 'other';
+  const path = typeof pathname === 'string' && knownPaths.includes(pathname) ? pathname : 'other';
   return { name: name as EventName, placement: place, path };
 }
 

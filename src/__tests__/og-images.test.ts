@@ -27,9 +27,9 @@ describe('share images', () => {
     expect(bytes.length).toBeLessThan(500_000);
   });
 
-  it('draws each page title (without the brand) on its image, so a title change forces a regenerate', () => {
+  it('draws each page title (its head phrase, before " | " or ": ") on its image, so a head-phrase change forces a regenerate', () => {
     expect([...listed.keys()].sort()).toEqual([...KEYS].sort());
-    for (const key of KEYS) expect(listed.get(key), key).toBe(PAGE_META[key].title.replace(/ \| Apollo Physicians$/, ''));
+    for (const key of KEYS) expect(listed.get(key), key).toBe(PAGE_META[key].title.split(/ \| |: /)[0]);
   });
 
   it('draws the shared address and phone', () => {

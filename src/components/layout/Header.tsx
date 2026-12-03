@@ -4,9 +4,9 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { CalendarCheck, MapPin, Menu, Phone, X } from 'lucide-react';
-import { MAIN_NAV } from '@/data/navigation';
 import { BOOKING_URL, BRAND, OFFICE, PHONES } from '@/data/site';
 import { cn, telHref } from '@/lib/utils';
+import type { NavLink } from '@/types';
 
 /** True when the current path matches a link. */
 function isCurrent(pathname: string, href: string): boolean {
@@ -17,8 +17,9 @@ function isCurrent(pathname: string, href: string): boolean {
 /**
  * Site header: a utility bar with the click-to-call number and address, the primary navigation, and
  * a mobile menu. Every page is one plain link; there is no Locations menu because there is one office.
+ * The links arrive as a prop from the server layout, so page titles never enter this client chunk (see analytics.ts).
  */
-export function Header() {
+export function Header({ nav }: { nav: readonly NavLink[] }) {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
   const mobileToggleRef = useRef<HTMLButtonElement>(null);
@@ -68,7 +69,7 @@ export function Header() {
 
         {/* Desktop menu */}
         <ul className="hidden items-center gap-1 xl:flex">
-          {MAIN_NAV.map((item) => (
+          {nav.map((item) => (
             <li key={item.href}>
               <NavAnchor href={item.href} pathname={pathname}>
                 {item.label}
@@ -107,7 +108,7 @@ export function Header() {
       {/* Mobile menu */}
       <div id="mobile-menu" hidden={!mobileOpen} className="max-h-[calc(100dvh-5rem)] overflow-y-auto border-t border-warm-200 bg-white xl:hidden">
         <div className="space-y-1 px-4 py-4">
-          {MAIN_NAV.map((item) => (
+          {nav.map((item) => (
             <MobileNavLink key={item.href} href={item.href} pathname={pathname}>
               {item.label}
             </MobileNavLink>

@@ -31,7 +31,7 @@ import {
 } from '@/data/content';
 import { CLINICAL_REVIEW, PAGE_META, isLive, reviewedOnLabel, type PageKey } from '@/data/pages';
 import { ELK_GROVE_DIRECT_ANSWER, ELK_GROVE_FAQS, HOME_DIRECT_ANSWER, HOME_FAQS, PANESAR_DIRECT_ANSWER, PANESAR_FAQS } from '@/data/practice';
-import { BRAND, absoluteUrl } from '@/data/site';
+import { BRAND, DISAMBIGUATION, absoluteUrl } from '@/data/site';
 import { quickFacts, visibleBlocks, visibleFaqs } from '@/lib/content-utils';
 import type { FaqItem } from '@/types';
 
@@ -83,7 +83,7 @@ export function buildLlmsFullTxt(): string {
   const facts = quickFacts()
     .map((f) => `- ${f.label}: ${f.value}`)
     .join('\n');
-  const sections = [`# ${BRAND.name}: full text of every live page\n\n## Quick facts\n\n${facts}`];
+  const sections = [`# ${BRAND.name}: full text of every live page\n\n> ${DISAMBIGUATION}\n\n## Quick facts\n\n${facts}`];
 
   for (const key of Object.keys(PAGE_META) as PageKey[]) {
     const meta = PAGE_META[key];

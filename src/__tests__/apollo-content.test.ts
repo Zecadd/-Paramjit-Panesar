@@ -22,8 +22,15 @@ describe('page titles and descriptions', () => {
     expect(targeting.map((p) => p.path)).toEqual(['/']);
   });
 
-  it('every page title carries the brand suffix', () => {
-    for (const page of PAGES) expect(page.title.endsWith(`| ${BRAND.name}`)).toBe(true);
+  it('brand and physician pages carry the brand suffix; the others end in a differentiator (3 Dec 2026)', () => {
+    // Google shows the site name above each result, so the payment, language and contact pages spend the suffix on
+    // what a searcher compares instead. The head phrase before " | " or ": " is unchanged on every protected page.
+    const branded = ['/', '/new-patients', '/family-physician-elk-grove', '/dr-paramjit-panesar-md', '/choosing-a-family-doctor-sacramento', '/faq'];
+    for (const page of PAGES) {
+      if (branded.includes(page.path)) expect(page.title.endsWith(`| ${BRAND.name}`), page.path).toBe(true);
+      else expect(page.title, page.path).toMatch(/ \| (Open Saturdays|New Patients Welcome|Self-Pay Visits|Apollo Physicians)$|: Medi-Cal, Medicare$/);
+    }
+    expect(new Set(PAGES.map((p) => p.title)).size).toBe(PAGES.length);
   });
 });
 

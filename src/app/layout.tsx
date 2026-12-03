@@ -4,6 +4,8 @@ import { ClickTracker } from '@/components/layout/ClickTracker';
 import { Footer } from '@/components/layout/Footer';
 import { Header } from '@/components/layout/Header';
 import { MobileCallBar } from '@/components/layout/MobileCallBar';
+import { MAIN_NAV } from '@/data/navigation';
+import { PAGE_META } from '@/data/pages';
 import { BRAND, OFFICE, SITE_URL } from '@/data/site';
 import './globals.css';
 
@@ -29,9 +31,22 @@ export const viewport: Viewport = {
   themeColor: '#0b1f33',
 };
 
+const KNOWN_PATHS = Object.values(PAGE_META).map((page) => page.path);
+
+/**
+ * Deploy-skew recovery. HTML saved before a deploy (by Google's renderer, a CDN or a browser tab) names JS chunks that
+ * the new deploy no longer serves (404), which made Next show "Application error" instead of the page. On the first
+ * failed /_next/static script, reload once per path to fetch HTML that matches the live chunks. The sessionStorage
+ * guard stops a reload loop; without sessionStorage it does nothing.
+ */
+const CHUNK_RECOVERY = `addEventListener('error',function(e){var t=e.target;if(!t||t.tagName!=='SCRIPT'||(t.src||'').indexOf('/_next/static/')<0)return;try{var k='chunk-reload:'+location.pathname;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.reload()}catch(_){}},true);`;
+
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: CHUNK_RECOVERY }} />
+      </head>
       <body className="flex min-h-dvh flex-col pb-[4.5rem] md:pb-0">
         <a
           href="#main-content"
@@ -39,13 +54,13 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         >
           Skip to main content
         </a>
-        <Header />
+        <Header nav={MAIN_NAV} />
         <main id="main-content" tabIndex={-1} className="flex-1 focus:outline-none">
           {children}
         </main>
         <Footer />
         <MobileCallBar />
-        <ClickTracker />
+        <ClickTracker knownPaths={KNOWN_PATHS} />
       </body>
     </html>
   );
