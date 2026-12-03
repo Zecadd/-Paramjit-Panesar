@@ -1,6 +1,6 @@
 import type { FaqItem } from '@/types';
-import { CREDENTIALS, INSURANCE_ACCEPTED, LANGUAGES_SENTENCE, PROVIDER, TELEMEDICINE, VERIFY_LINKS, insuranceSentence } from './practice';
-import { ELK_GROVE_DRIVE, LOCATION, OFFICE, PHONES } from './site';
+import { CREDENTIALS, INSURANCE_ACCEPTED, INSURANCE_GROUPS, LANGUAGES_SENTENCE, PROVIDER, TELEMEDICINE, VERIFY_LINKS, insuranceSentence } from './practice';
+import { ELK_GROVE_DRIVE, HOURS_SENTENCE, LOCATION, OFFICE, PHONES } from './site';
 import { mapsPlaceUrl } from '@/lib/utils';
 
 /**
@@ -227,10 +227,12 @@ export const INSURANCE: PageContent = {
       answer: `If your plan is not listed, call Apollo Physicians at ${CALL} and give the office your plan name. Plans and networks change, and only the plans on the insurance page have been confirmed by the practice. The office can tell you whether your coverage works, or you can ask about a self-pay visit.`,
     },
     {
+      schema: false,
       question: 'Does Apollo Physicians accept Medi-Cal?',
       answer: `Yes. Apollo Physicians accepts most Medi-Cal plans for visits with ${DOC}, at ${OFFICE.street} in South Sacramento. If your Medi-Cal plan assigns you a primary care doctor, ask the plan to assign Dr. Panesar. ${VERIFY_PLAN_LINE}`,
     },
     {
+      schema: false,
       question: 'Does Apollo Physicians accept Nivano Physicians?',
       answer: `Yes. Apollo Physicians accepts patients from Nivano Physicians, a Sacramento independent physician association that some health plans use to assign doctors. If your card names Nivano Physicians, ask your plan to assign ${DOC}, as your primary care doctor. ${VERIFY_PLAN_LINE}`,
     },
@@ -245,6 +247,48 @@ export const INSURANCE: PageContent = {
   ],
   sources: [VERIFY_LINKS.medicare],
 };
+
+/**
+ * Rows of the plan lookup on the insurance page: who is covered, then exactly what to do next. Every name comes from
+ * the owner-confirmed list (INSURANCE_GROUPS); no price is published.
+ */
+export const INSURANCE_LOOKUP = [
+  {
+    id: 'commercial',
+    type: 'Commercial health plan',
+    names: INSURANCE_GROUPS[0].names,
+    next: `Call ${CALL} with the plan name on your card, and the office confirms your network and any copay. With an HMO, ask the plan to assign ${DOC}, before your first visit.`,
+    link: { label: 'How to switch to Dr. Panesar', href: '/new-patients#switch-doctor' },
+  },
+  {
+    id: 'medicare',
+    type: 'Medicare',
+    names: INSURANCE_GROUPS[1].names,
+    next: `Original Medicare is accepted. With a Medicare Advantage plan, call ${CALL} to confirm your specific plan. Bring your Medicare card and any supplement card.`,
+    link: { label: 'Medicare patients', href: '/medicare-doctor-sacramento' },
+  },
+  {
+    id: 'medi-cal',
+    type: 'Medi-Cal',
+    names: INSURANCE_GROUPS[2].names,
+    next: `If your Medi-Cal plan assigns you a primary care doctor, ask the plan to assign Dr. Panesar, then call ${CALL} to book. Bring your Benefits Identification Card and plan card.`,
+    link: { label: 'Medi-Cal patients', href: '/medi-cal-doctor-sacramento' },
+  },
+  {
+    id: 'medical-group',
+    type: 'Medical group or IPA',
+    names: INSURANCE_GROUPS[3].names,
+    next: `These are medical groups, not insurers. Your HMO assigns your doctor through one of them: ask the plan to choose ${DOC}, at Apollo Physicians, and the date the change starts.`,
+    link: { label: 'Nivano Physicians patients', href: '/nivano-physicians-doctor-sacramento' },
+  },
+  {
+    id: 'self-pay',
+    type: 'Self-pay (no insurance)',
+    names: ['No insurance needed'],
+    next: `Say you will pay yourself when you call ${CALL} or book online, and ask what the visit includes and what it costs before you book.`,
+    link: { label: 'Seeing a doctor without insurance', href: '/doctor-without-insurance-sacramento' },
+  },
+] as const;
 
 /* -------------------------------------------------------------------------------------------------
  * Contact
@@ -519,14 +563,6 @@ export const MEDICARE: PageContent = {
       clinical: true,
       answer: `Medicare Part B helps pay for medically necessary doctor visits and many preventive services. What you pay depends on your deductible and coinsurance. Medicare.gov explains Part B coverage and costs in detail. For questions about a visit with ${DOC}, at Apollo Physicians, call ${CALL}.`,
     },
-    {
-      question: 'Is Dr. Panesar board certified?',
-      answer: `Yes. ${DOC}, is board certified in family medicine by the ${CREDENTIALS.boardBody}. You can check the certification online. ${DOC}, sees Medicare patients at Apollo Physicians, ${OFFICE.street}, in South Sacramento.`,
-    },
-    {
-      question: 'Where is Apollo Physicians?',
-      answer: `Apollo Physicians is at ${ADDRESS}, in South Sacramento. The office is next to ${LOCATION.highway} and about ${LOCATION.hospitalDistance} from ${LOCATION.nearHospital}. Google Maps shows ${DRIVE} by car from Elk Grove ZIP codes 95758 and 95624 with usual traffic.`,
-    },
   ],
   sources: [VERIFY_LINKS.medicare],
 };
@@ -627,10 +663,6 @@ export const SELF_PAY: PageContent = {
       question: 'Who will I see at a self-pay visit?',
       answer: `Self-pay patients at Apollo Physicians see ${DOC}, who is board certified in family medicine by the ${CREDENTIALS.boardBody}. The office is at ${OFFICE.street}, in South Sacramento. Call ${CALL} to book.`,
     },
-    {
-      question: 'Where is Apollo Physicians?',
-      answer: `Apollo Physicians is at ${ADDRESS}, in South Sacramento. The office is next to ${LOCATION.highway} and about ${LOCATION.hospitalDistance} from ${LOCATION.nearHospital}. Google Maps shows ${DRIVE} by car from Elk Grove ZIP codes 95758 and 95624 with usual traffic.`,
-    },
   ],
   sources: [
     { label: 'BenefitsCal', href: 'https://benefitscal.com/' },
@@ -639,25 +671,16 @@ export const SELF_PAY: PageContent = {
 };
 
 /* -------------------------------------------------------------------------------------------------
- * Shared answers for the payment pages (hours and telemedicine confirmed 11 Nov 2026, items 6 and 27)
+ * Telemedicine (confirmed 11 Nov 2026, item 27). Asked on the FAQ page only: each question has one owner page, so
+ * no two pages publish the same FAQPage entry (the hours question lives on the home page).
  * ----------------------------------------------------------------------------------------------- */
 
-export const HOURS_FAQ: FaqItem = {
-  question: 'What are Apollo Physicians\' office hours?',
-  answer: `Apollo Physicians is open Monday to Friday from 8:30 a.m. to 5:30 p.m. and Saturday from 9:00 a.m. to 2:00 p.m. Pacific time, and closed on Sunday. Book online at any time, or call ${CALL} during office hours to ask for the next opening.`,
-};
-
-export const TELEMEDICINE_FAQ: FaqItem = {
+const TELEMEDICINE_FAQ: FaqItem = {
   question: 'Does Apollo Physicians offer telemedicine visits?',
   answer: `Yes. Apollo Physicians offers telemedicine visits for patients in California. Call ${CALL} to ask whether your visit can be done by telemedicine and whether your plan covers it. Some visits, such as a physical exam, need to happen in person at ${OFFICE.street}, Sacramento.`,
 };
 
-const LOCATION_FAQ: FaqItem = {
-  question: 'Where is Apollo Physicians?',
-  answer: `Apollo Physicians is at ${ADDRESS}, in South Sacramento. The office is next to ${LOCATION.highway} and about ${LOCATION.hospitalDistance} from ${LOCATION.nearHospital}. Google Maps shows ${DRIVE} by car from Elk Grove ZIP codes 95758 and 95624 with usual traffic.`,
-};
-
-const HOURS_SENTENCE = 'The office is open Monday to Friday from 8:30 a.m. to 5:30 p.m. and Saturday from 9:00 a.m. to 2:00 p.m.';
+const HOURS_SENTENCE_FULL = `The office is open ${HOURS_SENTENCE}`;
 
 const PLAN_DOCUMENTS = [
   'A photo ID',
@@ -742,7 +765,7 @@ export const MEDI_CAL: PageContent = {
       id: 'find-the-office',
       heading: 'Finding the office',
       paragraphs: [
-        `The office is at ${ADDRESS}, next to ${LOCATION.highway} and about ${LOCATION.hospitalDistance} from ${LOCATION.nearHospital}. ${HOURS_SENTENCE}`,
+        `The office is at ${ADDRESS}, next to ${LOCATION.highway} and about ${LOCATION.hospitalDistance} from ${LOCATION.nearHospital}. ${HOURS_SENTENCE_FULL}`,
       ],
       links: [
         { label: 'All insurance and payment options', href: '/insurance-accepted' },
@@ -770,9 +793,6 @@ export const MEDI_CAL: PageContent = {
       question: 'Can I see a doctor while my Medi-Cal application is pending?',
       answer: `Yes, as a self-pay patient. Apollo Physicians sees patients who pay for their own visit while an application is pending. Ask what the visit includes when you call ${CALL}. You can apply for Medi-Cal at BenefitsCal.com or through Sacramento County, and use your Medi-Cal plan once you are enrolled.`,
     },
-    HOURS_FAQ,
-    TELEMEDICINE_FAQ,
-    LOCATION_FAQ,
   ],
   sources: [{ label: 'BenefitsCal', href: 'https://benefitscal.com/' }],
 };
@@ -828,7 +848,7 @@ export const NIVANO: PageContent = {
       id: 'find-the-office',
       heading: 'Finding the office',
       paragraphs: [
-        `The office is at ${ADDRESS}, next to ${LOCATION.highway} and about ${LOCATION.hospitalDistance} from ${LOCATION.nearHospital}. ${HOURS_SENTENCE}`,
+        `The office is at ${ADDRESS}, next to ${LOCATION.highway} and about ${LOCATION.hospitalDistance} from ${LOCATION.nearHospital}. ${HOURS_SENTENCE_FULL}`,
       ],
       links: [
         { label: 'All insurance and payment options', href: '/insurance-accepted' },
@@ -855,9 +875,6 @@ export const NIVANO: PageContent = {
       question: 'Can Nivano Physicians patients book online?',
       answer: `Yes. Every Apollo Physicians patient, including people whose doctor is assigned through Nivano Physicians, can book online or by calling ${CALL}. Bring your insurance card and a photo ID, and ask the office if you need help choosing a time.`,
     },
-    HOURS_FAQ,
-    TELEMEDICINE_FAQ,
-    LOCATION_FAQ,
   ],
 };
 
@@ -959,7 +976,6 @@ export const FAQ_HUB: PageContent = {
     },
   ],
   faqs: [
-    HOURS_FAQ,
     TELEMEDICINE_FAQ,
     {
       question: 'Does Apollo Physicians have more than one office?',
@@ -976,11 +992,6 @@ export const FAQ_HUB: PageContent = {
     {
       question: 'How can I check Dr. Panesar\'s board certification?',
       answer: `${DOC}, is board certified in family medicine by the ${CREDENTIALS.boardBody}. You can check any physician's board certification on the ABMS Verify Certification page, a free public tool from the American Board of Medical Specialties, before you book an appointment.`,
-    },
-    {
-      question: 'What is the difference between a family physician and a primary care physician?',
-      clinical: true,
-      answer: `A primary care physician is the doctor you see first for most health needs, and a family physician is one type of primary care physician who cares for people of all ages. Internists, who care for adults, and pediatricians, who care for children, can also be primary care physicians. Call ${CALL} to ask about becoming a patient.`,
     },
     {
       question: 'How do I choose a primary care physician?',
@@ -1199,7 +1210,7 @@ export const CHOOSE_DOCTOR: PageContent = {
           ['Location', 'Check the drive time from home or work', `${ADDRESS}; ${DRIVE} from Elk Grove`],
           ['Language', 'Ask which languages the doctor speaks with patients', `${DOC}, speaks ${LANGUAGES_SENTENCE}`],
           ['Telemedicine', 'Ask whether some visits can be done without a trip to the office', TELEMEDICINE],
-          ['Office hours', 'Check whether the hours fit your work or school day', 'Monday to Friday from 8:30 a.m. to 5:30 p.m. and Saturday from 9:00 a.m. to 2:00 p.m.'],
+          ['Office hours', 'Check whether the hours fit your work or school day', HOURS_SENTENCE],
           ['Patient reviews', 'Read several recent reviews on Google and other sites', 'Reviews are on Google, written by patients; the office does not choose or edit them'],
         ],
       },
@@ -1238,7 +1249,7 @@ export const CHOOSE_DOCTOR: PageContent = {
       id: 'next',
       heading: 'Book with Apollo Physicians',
       paragraphs: [
-        `If Apollo Physicians fits your checklist, call ${CALL} to book with ${DOC}. The office is open Monday to Friday from 8:30 a.m. to 5:30 p.m. and Saturday from 9:00 a.m. to 2:00 p.m.`,
+        `If Apollo Physicians fits your checklist, call ${CALL} to book with ${DOC}. The office is open ${HOURS_SENTENCE}`,
       ],
       links: [
         { label: 'New patients', href: '/new-patients' },

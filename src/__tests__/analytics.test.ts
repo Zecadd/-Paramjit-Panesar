@@ -12,6 +12,8 @@ import {
 } from '@/lib/analytics';
 import { PAGE_META } from '@/data/pages';
 import { PHONES } from '@/data/site';
+
+const KNOWN = Object.values(PAGE_META).map((p) => p.path);
 import { mapsDirectionsFromUrl, mapsDirectionsUrl, telHref } from '@/lib/utils';
 
 describe('which links become events', () => {
@@ -33,26 +35,26 @@ describe('which links become events', () => {
 
 describe('events carry no health information', () => {
   it('has exactly three fields: name, placement and path', () => {
-    const event = buildEvent('call_click', 'hero', '/');
+    const event = buildEvent('call_click', 'hero', '/', KNOWN);
     expect(event).toEqual({ name: 'call_click', placement: 'hero', path: '/' });
     expect(Object.keys(event as object).sort()).toEqual(['name', 'path', 'placement']);
   });
 
   it('drops any event name that is not on the allow-list', () => {
     for (const name of ['form_submit', 'search', 'Call', 'call_click ', '', undefined, null, 42, { a: 1 }]) {
-      expect(buildEvent(name, 'hero', '/'), String(name)).toBeNull();
+      expect(buildEvent(name, 'hero', '/', KNOWN), String(name)).toBeNull();
     }
   });
 
   it('replaces an unknown placement with "page"', () => {
-    expect(buildEvent('call_click', 'John Smith diabetes', '/')?.placement).toBe('page');
-    expect(buildEvent('call_click', undefined, '/')?.placement).toBe('page');
+    expect(buildEvent('call_click', 'John Smith diabetes', '/', KNOWN)?.placement).toBe('page');
+    expect(buildEvent('call_click', undefined, '/', KNOWN)?.placement).toBe('page');
   });
 
   it('reports only known site paths and never a query string, hash or other text', () => {
     const attempts = ['/?name=Jane+Doe&dob=1980-01-01', '/dr-paramjit-panesar#diabetes', '/anything-else', '/family-physician-elk-grove?symptom=chest+pain', 42, undefined];
-    for (const path of attempts) expect(buildEvent('call_click', 'page', path)?.path, String(path)).toBe('other');
-    for (const page of Object.values(PAGE_META)) expect(buildEvent('call_click', 'page', page.path)?.path).toBe(page.path);
+    for (const path of attempts) expect(buildEvent('call_click', 'page', path, KNOWN)?.path, String(path)).toBe('other');
+    for (const page of Object.values(PAGE_META)) expect(buildEvent('call_click', 'page', page.path, KNOWN)?.path).toBe(page.path);
   });
 
   it('uses fixed vocabularies', () => {
@@ -71,7 +73,9 @@ describe('events carry no health information', () => {
 
   it('loads no third-party analytics code', () => {
     const layout = readFileSync('src/app/layout.tsx', 'utf8');
-    expect(layout).not.toMatch(/googletagmanager|google-analytics|gtag|fbq|facebook|hotjar|clarity|segment|mixpanel|plausible|vercel\/analytics|<Script/i);
+    expect(layout).not.toMatch(/googletagmanager|google-analytics|gtag|fbq|facebook|hotjar|clarity|segment|mixpanel|plausible|vercel\/analytics/i);
+    // next/script is not used, and the one inline <script> (deploy-skew recovery) loads nothing from anywhere.
+    expect(layout).not.toMatch(/<Script|next\/script|src=|https?:\/\//);
     const pkg = JSON.parse(readFileSync('package.json', 'utf8')) as { dependencies: Record<string, string> };
     expect(Object.keys(pkg.dependencies).filter((d) => /analytics|gtag|pixel|hotjar|segment|mixpanel|posthog|amplitude/i.test(d))).toEqual([]);
   });

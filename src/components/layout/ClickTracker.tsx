@@ -9,7 +9,7 @@ import { buildEvent, classifyLink, emitEvent, visitorOptedOut } from '@/lib/anal
  * code, reads no link text or URL into the event, and does nothing for visitors who send Do Not Track
  * or Global Privacy Control.
  */
-export function ClickTracker() {
+export function ClickTracker({ knownPaths }: { knownPaths: readonly string[] }) {
   useEffect(() => {
     if (visitorOptedOut(navigator as Navigator & { globalPrivacyControl?: boolean })) return;
 
@@ -21,13 +21,13 @@ export function ClickTracker() {
       const name = classifyLink(link.getAttribute('href'));
       if (!name) return;
       const placement = link.closest('[data-placement]')?.getAttribute('data-placement');
-      const tracked = buildEvent(name, placement, window.location.pathname);
+      const tracked = buildEvent(name, placement, window.location.pathname, knownPaths);
       if (tracked) emitEvent(tracked, window);
     }
 
     document.addEventListener('click', onClick);
     return () => document.removeEventListener('click', onClick);
-  }, []);
+  }, [knownPaths]);
 
   return null;
 }

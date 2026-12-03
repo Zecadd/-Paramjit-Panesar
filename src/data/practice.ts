@@ -1,5 +1,5 @@
 import type { FaqItem } from '@/types';
-import { ELK_GROVE_DRIVE, LOCATION, OFFICE, PHONES } from './site';
+import { ELK_GROVE_DRIVE, HOURS_SENTENCE, LOCATION, OFFICE, PHONES } from './site';
 
 /**
  * Every claim the pages make, with its source.
@@ -75,6 +75,29 @@ export function servicesSentence(): string {
 
 /** OWNER (Nov 2026): the practice has two other providers. Their names and details were not supplied, so none are shown. */
 export const OTHER_PROVIDERS = 'Apollo Physicians has two other providers besides Dr. Panesar.';
+
+export interface Clinician {
+  name: string;
+  /** For example "MD" or "NP". */
+  credentials: string;
+  role: string;
+  languages?: string;
+}
+
+/**
+ * TODO_VERIFY (client-confirmations item 17, audit U5): the owner said two other clinicians practise here but gave no
+ * names. Directories disagree (WebMD and Vitals list five; the online booking provider lists a nurse practitioner), so
+ * none is used. Replace each null with the practice's own details and the physician page's Care team section lists
+ * them. A null slot publishes nothing.
+ */
+export const OTHER_CLINICIANS: readonly (Clinician | null)[] = [null, null];
+
+/**
+ * TODO_VERIFY: a one-line welcome in Punjabi (Gurmukhi script) and in Hindi (Devanagari) for the languages page, written
+ * or checked by a native speaker at the practice (Dr. Panesar). Left null so no unreviewed translation is published.
+ * Once filled, the page shows each in its own lang="pa" / lang="hi" block.
+ */
+export const NATIVE_GREETINGS: { readonly pa: string | null; readonly hi: string | null } = { pa: null, hi: null };
 
 /** Names used on the pages. */
 export const PROVIDER = {
@@ -160,13 +183,14 @@ export const ELK_GROVE_CHOOSING_ANSWER = `To choose a family doctor from Elk Gro
 export const HOME_LEAD = `Apollo Physicians is a family medicine and primary care practice at ${OFFICE.line}.`;
 
 /** 40 to 60 words, directly under the physician page H1. */
-export const PANESAR_DIRECT_ANSWER = `${PROVIDER.name}, is a family physician at Apollo Physicians, ${OFFICE.line}. Dr. Panesar is board certified in family medicine by the ${CREDENTIALS.boardBody}, earned a medical degree from ${CREDENTIALS.medicalSchool}, and completed residency at UAMS. Apollo Physicians has two other providers. Call ${CALL} to book a visit.`;
+export const PANESAR_DIRECT_ANSWER = `${PROVIDER.name}, is a family physician at Apollo Physicians, ${OFFICE.line}. Dr. Panesar is board certified in family medicine by the ${CREDENTIALS.boardBody}, earned a medical degree from ${CREDENTIALS.medicalSchool}, and completed residency at UAMS. Dr. Panesar speaks ${LANGUAGES_SENTENCE}. Call ${CALL} to book.`;
 
 /** Kept for the quotable sentence in answers. */
 export const PANESAR_LEAD = `${PROVIDER.name}, practices family medicine at Apollo Physicians, ${OFFICE.line}.`;
 
 export const HOME_FAQS: readonly FaqItem[] = [
   {
+    schema: false,
     question: 'Where is Apollo Physicians located?',
     answer: `${HOME_LEAD} The office is in South Sacramento, about ${LOCATION.hospitalDistance} from ${LOCATION.nearHospital} and next to ${LOCATION.highway}. ${PROVIDER.shortName} sees patients at this one office. Call ${CALL} for directions.`,
   },
@@ -175,6 +199,7 @@ export const HOME_FAQS: readonly FaqItem[] = [
     answer: `Call Apollo Physicians at ${CALL} to book an appointment with ${PROVIDER.name}. You can also book online. New patients are welcome. Tell the office whether you have insurance or will pay yourself, and bring a photo ID to your visit.`,
   },
   {
+    schema: false,
     question: 'What insurance does Apollo Physicians accept?',
     answer: `Apollo Physicians accepts ${insuranceSentence()}. Plans and networks can change, so call ${CALL} to confirm your specific plan before your visit. The full list, with the date the practice provided it, is on the insurance page.`,
   },
@@ -183,12 +208,14 @@ export const HOME_FAQS: readonly FaqItem[] = [
     answer: `Yes. Apollo Physicians takes appointment requests online, and you can also call ${CALL}. Choose the time that suits you, and confirm it with the office if you are unsure. If you have an emergency, call 911 instead of the office.`,
   },
   {
+    schema: false,
     question: 'Does Apollo Physicians serve patients from Elk Grove?',
     answer: `Yes. Apollo Physicians serves Elk Grove families from its single office in South Sacramento. Google Maps shows ${ELK_DRIVE} by car from Elk Grove ZIP codes 95758 and 95624 with usual traffic. Elk Grove patients book the same way as everyone else. Call ${CALL}.`,
   },
   {
+    schema: false,
     question: 'Who is Dr. Paramjit Panesar?',
-    answer: `${PROVIDER.name}, is a family physician at Apollo Physicians in Sacramento. Dr. Panesar is board certified in family medicine by the ${CREDENTIALS.boardBody}, and completed residency at UAMS. Apollo Physicians has two other providers. Dr. Panesar sees patients at ${OFFICE.street}.`,
+    answer: `${PROVIDER.name}, is a family physician at Apollo Physicians in Sacramento. Dr. Panesar is board certified in family medicine by the ${CREDENTIALS.boardBody}, completed residency at UAMS, and speaks ${LANGUAGES_SENTENCE} with patients. Dr. Panesar sees patients at ${OFFICE.street}.`,
   },
   {
     question: 'Does Apollo Physicians have a Punjabi or Hindi speaking doctor?',
@@ -199,10 +226,7 @@ export const HOME_FAQS: readonly FaqItem[] = [
     answer: `Yes. Apollo Physicians is a family medicine practice, which is primary care, in South Sacramento at ${OFFICE.street}. ${PROVIDER.name}, a board-certified family physician, can be your primary care physician for checkups, physicals, vaccinations and ongoing conditions. Call ${CALL} to book or to name Dr. Panesar as your primary doctor.`,
   },
   {
-    question: 'Does Apollo Physicians have other providers?',
-    answer: `Yes. Apollo Physicians has two other providers besides ${PROVIDER.name}. Their names and details are not listed on this website yet. Call ${CALL} to ask about your visit, or book online for a visit at ${OFFICE.street}, ${OFFICE.city}.`,
-  },
-  {
+    schema: false,
     question: 'Is Apollo Physicians accepting new patients?',
     answer: `Yes. Apollo Physicians is accepting new patients at ${OFFICE.street}, ${OFFICE.city}. To become a patient, call ${CALL}, tell the office your insurance plan or that you will pay yourself, and ask for the next available appointment. Bring a photo ID and your insurance card to the first visit.`,
   },
@@ -213,11 +237,15 @@ export const HOME_FAQS: readonly FaqItem[] = [
   },
   {
     question: 'What are the office hours at Apollo Physicians?',
-    answer: `Apollo Physicians is open Monday to Friday from 8:30 a.m. to 5:30 p.m. and Saturday from 9:00 a.m. to 2:00 p.m. Pacific time. The South Sacramento office is closed on Sunday. You can book online at any time, or call ${CALL} while the office is open.`,
+    answer: `Apollo Physicians is open ${HOURS_SENTENCE} Pacific time. The South Sacramento office is closed on Sunday. You can book online at any time, or call ${CALL} while the office is open.`,
   },
 ];
 
 export const PANESAR_FAQS: readonly FaqItem[] = [
+  {
+    question: 'Who else is on the care team at Apollo Physicians?',
+    answer: `Besides ${PROVIDER.name}, two other clinicians see patients at Apollo Physicians, ${OFFICE.street}. Their names and credentials will be added to the care team section of this page once the practice confirms them. When you call ${CALL} to book, ask who your visit will be with.`,
+  },
   {
     question: 'What languages does Dr. Panesar speak?',
     answer: `${PROVIDER.name}, speaks ${LANGUAGES_SENTENCE} with patients at Apollo Physicians, ${OFFICE.street}, in South Sacramento. Patients can have the whole visit with the doctor in Punjabi or Hindi. Mention your language when you call ${CALL} to book, so the office can note it.`,
@@ -260,7 +288,7 @@ export const ELK_GROVE_FAQS: readonly FaqItem[] = [
   },
   {
     question: 'Is the office open on Saturday for Elk Grove patients?',
-    answer: `Yes. Apollo Physicians is open Monday to Friday from 8:30 a.m. to 5:30 p.m. and Saturday from 9:00 a.m. to 2:00 p.m. Pacific time, and closed on Sunday, so Elk Grove patients who work weekdays can ask for a Saturday visit. Book online at any time or call ${CALL}.`,
+    answer: `Yes. Apollo Physicians is open ${HOURS_SENTENCE} Pacific time, and closed on Sunday, so Elk Grove patients who work weekdays can ask for a Saturday visit. Book online at any time or call ${CALL}.`,
   },
   {
     question: 'How long is the drive from Elk Grove?',

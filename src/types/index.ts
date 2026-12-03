@@ -38,4 +38,9 @@ export interface FaqItem {
    * (CLINICAL_REVIEW in src/data/pages.ts); until then they are neither shown nor in the FAQ schema.
    */
   clinical?: boolean;
+  /**
+   * false: shown on this page as a summary, but its FAQPage entry is on the page that owns the topic, so no two pages
+   * publish the same question in structured data.
+   */
+  schema?: false;
 }

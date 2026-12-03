@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { VisitBadges } from '@/components/page/VisitBadges';
 import { Container } from './Section';
 
 interface PageHeroProps {
@@ -11,7 +12,8 @@ interface PageHeroProps {
 }
 
 /**
- * Inner-page hero. The H1 is always rendered here, so each page has exactly one.
+ * Inner-page hero. The H1 is always rendered here, so each page has exactly one. The direct answer sits right under it,
+ * then the call, booking and directions buttons, then the visit badges.
  */
 export function PageHero({ title, subtitle, eyebrow, children }: PageHeroProps) {
   return (
@@ -25,6 +27,7 @@ export function PageHero({ title, subtitle, eyebrow, children }: PageHeroProps) 
           </p>
         ) : null}
         {children ? <div className="mt-8 flex flex-wrap gap-3">{children}</div> : null}
+        <VisitBadges />
       </Container>
     </div>
   );

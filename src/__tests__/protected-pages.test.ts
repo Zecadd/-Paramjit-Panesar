@@ -18,14 +18,14 @@ type Protected = { key: PageKey; title: string; h1: string };
 const PROTECTED = {
   '/': { key: 'home', title: 'Family Physician in Sacramento, CA | Apollo Physicians', h1: 'Family Physician in Sacramento, CA' },
   '/new-patients': { key: 'newPatients', title: 'Doctor Accepting New Patients Sacramento | Apollo Physicians', h1: NEW_PATIENTS.h1 },
-  '/annual-physical-sacramento': { key: 'annualPhysical', title: 'Annual Physical in Sacramento, CA | Apollo Physicians', h1: ANNUAL_PHYSICAL.h1 },
+  '/annual-physical-sacramento': { key: 'annualPhysical', title: 'Annual Physical in Sacramento, CA | Open Saturdays', h1: ANNUAL_PHYSICAL.h1 },
   '/family-physician-elk-grove': { key: 'elkGrove', title: 'Family Physician Near Elk Grove, CA | Apollo Physicians', h1: 'Family Physician Near Elk Grove, CA' },
   '/dr-paramjit-panesar-md': { key: 'panesar', title: 'Dr. Paramjit Panesar, Family Doctor | Apollo Physicians', h1: PROVIDER.name },
-  '/insurance-accepted': { key: 'insurance', title: 'Insurance & Payment Options, Sacramento | Apollo Physicians', h1: INSURANCE.h1 },
-  '/doctor-without-insurance-sacramento': { key: 'selfPay', title: 'Doctor Without Insurance in Sacramento | Apollo Physicians', h1: SELF_PAY.h1 },
-  '/nivano-physicians-doctor-sacramento': { key: 'nivano', title: 'Nivano Physicians Doctor, Sacramento | Apollo Physicians', h1: NIVANO.h1 },
-  '/punjabi-hindi-speaking-doctor-sacramento': { key: 'languages', title: 'Punjabi/Hindi-Speaking Doctor Sacramento | Apollo Physicians', h1: LANGUAGES_PAGE.h1 },
-  '/contact': { key: 'contact', title: 'Contact and Directions in Sacramento | Apollo Physicians', h1: CONTACT.h1 },
+  '/insurance-accepted': { key: 'insurance', title: 'Insurance & Payment Options, Sacramento: Medi-Cal, Medicare', h1: INSURANCE.h1 },
+  '/doctor-without-insurance-sacramento': { key: 'selfPay', title: 'Doctor Without Insurance in Sacramento | Self-Pay Visits', h1: SELF_PAY.h1 },
+  '/nivano-physicians-doctor-sacramento': { key: 'nivano', title: 'Nivano Physicians Doctor, Sacramento | New Patients Welcome', h1: NIVANO.h1 },
+  '/punjabi-hindi-speaking-doctor-sacramento': { key: 'languages', title: 'Punjabi/Hindi-Speaking Doctor Sacramento | Open Saturdays', h1: LANGUAGES_PAGE.h1 },
+  '/contact': { key: 'contact', title: 'Contact and Directions in Sacramento | Open Saturdays', h1: CONTACT.h1 },
 } satisfies Record<string, Protected>;
 
 type ProtectedPath = keyof typeof PROTECTED;

@@ -3,8 +3,8 @@ import { Section } from '@/components/ui/Section';
 import { quickFacts } from '@/lib/content-utils';
 
 /**
- * Quick Facts table under the direct answer on every page. One data source (quickFacts) feeds every page,
- * so the facts are word for word the same everywhere.
+ * Quick Facts table under the direct answer on the home page only (3 Dec 2026). Inner pages had the same ten rows,
+ * which answer engines summarised instead of each page's own topic; they now rely on the footer clinic card.
  */
 export function QuickFacts() {
   return (

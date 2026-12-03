@@ -2,6 +2,8 @@ import {
   AREAS_SERVED,
   ASSETS,
   BRAND,
+  CLINIC_PROFILES,
+  DISAMBIGUATION,
   GEO,
   OFFICE,
   OFFICE_HOURS,
@@ -10,7 +12,7 @@ import {
   SITE_URL,
   absoluteUrl,
 } from '@/data/site';
-import { CREDENTIALS, PHYSICIAN_LANGUAGES, PROVIDER } from '@/data/practice';
+import { CREDENTIALS, HOME_LEAD, PHYSICIAN_LANGUAGES, PROVIDER } from '@/data/practice';
 import { CLINICAL_REVIEW, PAGE_META, isLive, reviewDateFor, type PageKey } from '@/data/pages';
 import type { Crumb } from '@/data/navigation';
 import type { FaqItem } from '@/types';
@@ -132,6 +134,10 @@ export function clinicNode(): Node {
     name: BRAND.name,
     ...(BRAND.legalName ? { legalName: BRAND.legalName } : {}),
     url: SITE_URL,
+    description: HOME_LEAD,
+    // Visible in the footer of every page. Separates this practice from Apollo Hospitals (India) for search engines.
+    disambiguatingDescription: DISAMBIGUATION,
+    ...(CLINIC_PROFILES.length ? { sameAs: [...CLINIC_PROFILES] } : {}),
     logo: { '@type': 'ImageObject', url: ASSETS.logo },
     image: ASSETS.shareCard,
     telephone: PHONES.main.tel,
@@ -276,7 +282,8 @@ interface PageGraphInput {
  * The full JSON-LD document for one page: site, clinic, physician, the page itself, and its FAQ and
  * breadcrumb when it shows them. Clinical pages are typed MedicalWebPage; the physician page is a ProfilePage.
  */
-export function pageGraph({ key, faqs, breadcrumb, about }: PageGraphInput): Node {
+export function pageGraph({ key, faqs: shown, breadcrumb, about }: PageGraphInput): Node {
+  const faqs = shown?.filter((item) => item.schema !== false);
   const meta: { path: string; title: string; description: string; clinical?: boolean; secondReview?: boolean; lastModified: string } = {
     ...PAGE_META[key],
   };

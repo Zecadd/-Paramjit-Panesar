@@ -58,7 +58,7 @@ describe('legacy redirects', () => {
     expect(map.get('/content/insurance')).toBe('/insurance-accepted');
     expect(map.get('/content/cash-prices')).toBe('/insurance-accepted');
     for (const old of ['/content/new-patients', '/schedule', '/registration']) expect(map.get(old), old).toBe('/new-patients');
-    for (const old of ['/contact-us', '/visit', '/location/sacramento-ca']) expect(map.get(old), old).toBe('/contact');
+    for (const old of ['/contact-us', '/visit', '/location/sacramento-ca', '/locations', '/locations/:slug*']) expect(map.get(old), old).toBe('/contact');
   });
 
   it('does not send visitors to a page that answers 404 (health pages wait for Dr. Panesar)', () => {

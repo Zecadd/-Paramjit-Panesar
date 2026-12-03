@@ -1,7 +1,6 @@
 import Link from 'next/link';
 import { CheckCircle2, MapPin, Phone, Video } from 'lucide-react';
 import { FaqList } from '@/components/page/FaqList';
-import { QuickFacts } from '@/components/page/QuickFacts';
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
 import { ButtonLink } from '@/components/ui/Button';
 import { BookOnlineButton } from '@/components/ui/BookOnlineButton';
@@ -104,7 +103,6 @@ export default function ElkGrovePage() {
         <InsurancePills href="#insurance" tone="dark" className="w-full" />
       </PageHero>
 
-      <QuickFacts />
 
       <Section id="physician" headingId="elk-physician-heading" title="A board-certified family physician for Elk Grove patients">
         <div className="grid gap-8 lg:grid-cols-2">
