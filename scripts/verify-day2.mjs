@@ -109,7 +109,7 @@ function pageParts(doc) {
   };
 }
 
-function assertSnippets({ routes }) {
+function assertSnippets({ routes }, approvedNewLinks = []) {
   const pages = new Map(routes.map(({ path, doc }) => [path, doc]));
   for (const { path, description, opening, internalLinks } of APPROVED) {
     const doc = pages.get(path);
@@ -119,11 +119,17 @@ function assertSnippets({ routes }) {
     assert.equal(actual.opening?.tagName, 'P', `${path} opening immediately after H1`);
     assert.equal(actual.opening.text, opening, `${path} opening`);
     assert.equal(actual.opening.text.split(/\s+/).length, 50, `${path} opening word count`);
-    const links = doc.querySelectorAll('main a[href]').map((link) => link.getAttribute('href'))
+    const links = doc.querySelectorAll('main a[href]')
+      .filter((link) => !approvedNewLinks.some(([source, href, label]) => (
+        source === path && href === link.getAttribute('href') && label === link.text.trim()
+      )))
+      .map((link) => link.getAttribute('href'))
       .filter((href) => href.startsWith('/') || href.startsWith('#'));
     assert.equal(hash(JSON.stringify(links)), internalLinks, `${path} internal links`);
   }
-  return '6/6 exact descriptions and 50-word openings; internal links match Day 0';
+  return approvedNewLinks.length
+    ? '6/6 exact descriptions and 50-word openings; all prior internal destinations retained'
+    : '6/6 exact descriptions and 50-word openings; internal links match Day 0';
 }
 
 function assertTitles({ routes }) {
@@ -215,16 +221,23 @@ async function assertInsuranceBox({ base, browser, evaluate, visit, widths }) {
   return '3 steps and verified phone tap, above the fold and within the viewport at 6/6 widths';
 }
 
-if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
+export async function verifyDay2({ additionalFiles = [], approvedNewLinks = [], additionalChecks = [] } = {}) {
   const { verifyDay1 } = await import('./verify-day1.mjs');
-  process.exitCode = await verifyDay1({
+  return verifyDay1({
     ...day2Regression,
+    additionalFiles: [...day2Regression.additionalFiles, ...additionalFiles],
     additionalChecks: [
-      ['Exact Day 2 snippets and openings', assertSnippets],
+      ['Exact Day 2 snippets and openings', (context) => assertSnippets(context, approvedNewLinks)],
       ['Day 0 title lock', assertTitles],
       ['Comparison control lock', assertControls],
       ['Unchanged discovery files', assertDiscoveryFiles],
       ['Insurance checklist and tap tracking', assertInsuranceBox],
+      ...additionalChecks,
     ],
   });
+}
+
+if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
+  const release = process.argv.includes('--day3') ? (await import('./verify-day3.mjs')).day3Regression : undefined;
+  process.exitCode = await verifyDay2(release);
 }

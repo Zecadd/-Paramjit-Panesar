@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { Section } from '@/components/ui/Section';
 import { visibleFaqs } from '@/lib/content-utils';
 import type { FaqItem } from '@/types';
@@ -8,6 +9,7 @@ interface FaqListProps {
   title?: string;
   faqs: readonly FaqItem[];
   tone?: 'default' | 'muted';
+  renderAnswer?: (item: FaqItem) => ReactNode;
 }
 
 /**
@@ -15,7 +17,7 @@ interface FaqListProps {
  * answer engines and screen readers read best. The FAQPage schema is built from the same filtered list
  * (visibleFaqs), so the schema and the page can never differ.
  */
-export function FaqList({ idPrefix, title = 'Frequently asked questions', faqs, tone = 'default' }: FaqListProps) {
+export function FaqList({ idPrefix, title = 'Frequently asked questions', faqs, tone = 'default', renderAnswer }: FaqListProps) {
   const items = visibleFaqs(faqs);
   if (items.length === 0) return null;
   return (
@@ -24,7 +26,7 @@ export function FaqList({ idPrefix, title = 'Frequently asked questions', faqs, 
         {items.map((faq) => (
           <div key={faq.question} className="card">
             <h3 className="text-lg font-semibold text-navy-900">{faq.question}</h3>
-            <p className="mt-2 text-navy-800">{faq.answer}</p>
+            <p className="mt-2 text-navy-800">{renderAnswer ? renderAnswer(faq) : faq.answer}</p>
           </div>
         ))}
       </div>

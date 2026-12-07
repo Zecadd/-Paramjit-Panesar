@@ -116,8 +116,16 @@ export default function PanesarPage() {
           <div className="card">
             <dt className={CARD_LABEL}>Areas of focus</dt>
             <dd className="mt-2 text-navy-900">Family medicine, primary care, preventive care</dd>
+            <dd className="mt-2">
+              <Link href={PAGE_META.services.path} className="font-semibold text-teal-800 underline">family medicine services in Sacramento</Link>
+            </dd>
           </div>
         </dl>
+        <p className="mt-6 max-w-3xl text-navy-800">
+          <Link href={PAGE_META.languages.path} className="font-semibold text-teal-800 underline">Family medicine in Punjabi and Hindi</Link>{' '}
+          includes how to request your preferred visit language. For an in-person visit, see{' '}
+          <Link href={PAGE_META.contact.path} className="font-semibold text-teal-800 underline">Directions to the South Sacramento office</Link>.
+        </p>
       </Section>
 
       <CareTeam />
@@ -147,7 +155,7 @@ export default function PanesarPage() {
         <p className="max-w-3xl text-navy-800">
           Read about{' '}
           <Link href="/" className="font-semibold text-teal-800 hover:underline">
-            family physician services in Sacramento
+            Apollo Physicians in Sacramento
           </Link>
           , see how to{' '}
           <Link href="/new-patients" className="font-semibold text-teal-800 hover:underline">

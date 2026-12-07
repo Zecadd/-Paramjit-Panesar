@@ -1,6 +1,7 @@
 import { Phone } from 'lucide-react';
 import { ContentPage } from '@/components/page/ContentPage';
 import { InsuranceLookup } from '@/components/page/InsuranceLookup';
+import { PlanVerificationTable } from '@/components/page/PlanVerificationTable';
 import { ButtonLink } from '@/components/ui/Button';
 import { BookOnlineButton } from '@/components/ui/BookOnlineButton';
 import { Section } from '@/components/ui/Section';
@@ -66,7 +67,7 @@ export default function InsurancePage() {
       content={INSURANCE}
       directAnswer={SEARCH_SNIPPETS.insurance.opening}
       afterOpening={<PlanVerification />}
-      before={<PlansTable />}
+      before={<><PlanVerificationTable plan="insurance" /><PlansTable /></>}
     />
   );
 }

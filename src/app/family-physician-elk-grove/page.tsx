@@ -28,7 +28,7 @@ import { AREAS_SERVED, ELK_GROVE_DRIVE, LOCATION, OFFICE, OFFICE_HOURS, PHONES }
 import { formatHoursRow, visibleFaqs } from '@/lib/content-utils';
 import { buildMetadata } from '@/lib/seo';
 import { pageGraph } from '@/lib/structured-data';
-import { mapsDirectionsFromUrl, mapsDirectionsUrl, telHref } from '@/lib/utils';
+import { mapsDirectionsFromUrl, telHref } from '@/lib/utils';
 
 export const metadata = buildMetadata({
   title: PAGE_META.elkGrove.title,
@@ -37,9 +37,9 @@ export const metadata = buildMetadata({
 });
 
 const ROUTES = [
-  { start: 'Elk Grove, ZIP 95758', time: `About ${ELK_GROVE_DRIVE.minutes} minutes`, distance: `${ELK_GROVE_DRIVE.milesFrom95758} miles`, route: ELK_GROVE_DRIVE.routeFrom95758 },
-  { start: 'Elk Grove, ZIP 95758 (alternate)', time: `About ${ELK_GROVE_DRIVE.minutes} minutes`, distance: '6.2 miles', route: ELK_GROVE_DRIVE.altRouteFrom95758 },
-  { start: 'Elk Grove, ZIP 95624', time: `About ${ELK_GROVE_DRIVE.minutes} minutes`, distance: '6.8 miles', route: ELK_GROVE_DRIVE.routeFrom95624 },
+  { zip: '95624', route: `About ${ELK_GROVE_DRIVE.minutes} minutes via ${ELK_GROVE_DRIVE.routeFrom95624} (6.8 miles).` },
+  { zip: '95757', route: 'Use the directions link for an estimate from your starting address.' },
+  { zip: '95758', route: `About ${ELK_GROVE_DRIVE.minutes} minutes via ${ELK_GROVE_DRIVE.routeFrom95758} (${ELK_GROVE_DRIVE.milesFrom95758} miles), or via ${ELK_GROVE_DRIVE.altRouteFrom95758} (6.2 miles).` },
 ] as const;
 
 /**
@@ -73,6 +73,51 @@ const PHYSICIAN_FACTS = [
 
 const LINK = 'font-semibold text-teal-800 hover:underline';
 
+function ElkGroveRoutes() {
+  return (
+    <Section id="getting-here" headingId="elk-office-heading" title="Getting here from Elk Grove">
+      <div className="grid gap-8 lg:grid-cols-2">
+        <div className="min-w-0 space-y-4">
+          <p className="text-lg leading-relaxed text-navy-800">{ELK_GROVE_NOTE}</p>
+          <div className="relative overflow-x-auto" tabIndex={0} role="region" aria-label="Elk Grove routes to the Sacramento office">
+            <table className="w-full min-w-[26rem] border-collapse text-left">
+              <caption className="mb-2 text-left text-sm font-semibold text-navy-700">
+                Route estimates from Google Maps in usual traffic, checked {ELK_GROVE_DRIVE.checked}. Actual drive time depends on your starting point and traffic.
+              </caption>
+              <thead>
+                <tr>
+                  {['Origin ZIP', 'Driving route', 'Destination'].map((heading) => (
+                    <th key={heading} scope="col" className="border-b-2 border-navy-700 px-2 py-2 text-sm font-bold text-navy-900">{heading}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {ROUTES.map(({ zip, route }) => (
+                  <tr key={zip}>
+                    <th scope="row" className="border-b border-warm-300 px-2 py-2 align-top font-semibold text-navy-900">{zip}</th>
+                    <td className="border-b border-warm-300 px-2 py-2 align-top">{route}</td>
+                    <td className="border-b border-warm-300 px-2 py-2 align-top">
+                      {OFFICE.line}{' '}
+                      <a href={mapsDirectionsFromUrl(`Elk Grove, CA ${zip}`, OFFICE.line)} target="_blank" rel="noopener noreferrer" className={LINK}>
+                        Directions<span className="sr-only"> (opens in a new tab)</span>
+                      </a>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="text-navy-800">
+            The office is next to {LOCATION.highway} on {OFFICE.streetName}, about {LOCATION.hospitalDistance} from {LOCATION.nearHospital}.{' '}
+            <Link href={PAGE_META.contact.path} className={LINK}>Directions to our Sacramento office</Link>.
+          </p>
+        </div>
+        <MapEmbed query={OFFICE.line} title={`Map of the Apollo Physicians office at ${OFFICE.line}`} />
+      </div>
+    </Section>
+  );
+}
+
 export default function ElkGrovePage() {
   const livePaths = new Set(livePages().map((page) => page.path));
   const segmentLinks = SEGMENT_LINKS.filter((link) => livePaths.has(link.path)).map((link) => ({ href: link.path, label: link.label }));
@@ -103,6 +148,8 @@ export default function ElkGrovePage() {
         <InsurancePills href="#insurance" tone="dark" className="w-full" />
       </PageHero>
 
+
+      <ElkGroveRoutes />
 
       <Section id="physician" headingId="elk-physician-heading" title="A board-certified family physician for Elk Grove patients">
         <div className="grid gap-8 lg:grid-cols-2">
@@ -184,51 +231,6 @@ export default function ElkGrovePage() {
         </Section>
       )}
 
-      <Section id="getting-here" headingId="elk-office-heading" title="Getting here from Elk Grove">
-        <div className="grid gap-8 lg:grid-cols-2">
-          <div className="min-w-0 space-y-4">
-            <p className="text-lg leading-relaxed text-navy-800">{ELK_GROVE_NOTE}</p>
-            <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Drive times from Elk Grove table, scrollable">
-              <table className="w-full min-w-[26rem] border-collapse text-left">
-                <caption className="mb-2 text-left text-sm font-semibold text-navy-700">
-                  Drive times from Google Maps, usual traffic, checked {ELK_GROVE_DRIVE.checked}
-                </caption>
-                <thead>
-                  <tr>
-                    {['Start', 'Time', 'Distance', 'Route'].map((heading) => (
-                      <th key={heading} scope="col" className="border-b-2 border-navy-700 px-2 py-2 text-sm font-bold text-navy-900">
-                        {heading}
-                      </th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {ROUTES.map((row) => (
-                    <tr key={row.start}>
-                      <th scope="row" className="border-b border-warm-300 px-2 py-2 font-semibold text-navy-900">
-                        {row.start}
-                      </th>
-                      <td className="border-b border-warm-300 px-2 py-2">{row.time}</td>
-                      <td className="border-b border-warm-300 px-2 py-2">{row.distance}</td>
-                      <td className="border-b border-warm-300 px-2 py-2">via {row.route}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-            <p className="text-navy-800">
-              Your time depends on where you start and when you leave. The office is next to {LOCATION.highway} on {OFFICE.streetName}, about{' '}
-              {LOCATION.hospitalDistance} from {LOCATION.nearHospital}.{' '}
-              <a href={mapsDirectionsUrl(OFFICE.line)} target="_blank" rel="noopener noreferrer" className="font-semibold text-teal-800 hover:underline">
-                Get directions<span className="sr-only"> (opens in a new tab)</span>
-              </a>
-              .
-            </p>
-          </div>
-          <MapEmbed query={OFFICE.line} title={`Map of the Apollo Physicians office at ${OFFICE.line}`} />
-        </div>
-      </Section>
-
       <Section id="areas" headingId="elk-areas-heading" title="Elk Grove ZIP codes and nearby areas" tone="muted">
         <p className="max-w-3xl text-lg leading-relaxed text-navy-800">
           Patients come from Elk Grove ZIP codes {AREAS_SERVED.zipElkGrove.join(', ')}, and from Sacramento ZIP codes {AREAS_SERVED.zipSacramento.join(' and ')},
@@ -239,7 +241,7 @@ export default function ElkGrovePage() {
       <Section id="choosing" headingId="elk-choosing-heading" title="How do I choose a family doctor in Elk Grove?">
         <p className="max-w-3xl text-lg leading-relaxed text-navy-800">{ELK_GROVE_CHOOSING_ANSWER}</p>
         <div className="mt-6 overflow-x-auto" tabIndex={0} role="region" aria-label="Checklist for Elk Grove patients table, scrollable">
-          {/* Two columns fit a phone screen, so no minimum width (the four-column drive table above needs one). */}
+          {/* Two columns fit a phone screen without a minimum width. */}
           <table className="w-full border-collapse text-left">
             <caption className="mb-2 text-left text-sm font-semibold text-navy-700">What Elk Grove patients can check, with the facts for Apollo Physicians</caption>
             <thead>

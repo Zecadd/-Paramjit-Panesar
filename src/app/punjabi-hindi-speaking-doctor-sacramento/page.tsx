@@ -1,9 +1,12 @@
+import Link from 'next/link';
 import { ContentPage } from '@/components/page/ContentPage';
+import { OfficePhoneLink } from '@/components/page/OfficePhoneLink';
 import { Section } from '@/components/ui/Section';
 import { LANGUAGES_PAGE } from '@/data/content';
 import { PAGE_META } from '@/data/pages';
-import { NATIVE_GREETINGS } from '@/data/practice';
+import { LANGUAGES_SENTENCE, NATIVE_GREETINGS, PROVIDER } from '@/data/practice';
 import { SEARCH_SNIPPETS } from '@/data/search-snippets';
+import { OFFICE } from '@/data/site';
 import { assertLive } from '@/lib/page-guard';
 import { buildMetadata } from '@/lib/seo';
 
@@ -29,7 +32,27 @@ function NativeGreetings() {
   );
 }
 
+function LanguageVisit() {
+  return (
+    <Section id="language-visit" headingId="language-visit-heading" title="Request your preferred visit language">
+      <dl className="max-w-3xl space-y-3 text-navy-800">
+        <div><dt className="font-semibold">Family physician</dt><dd>{PROVIDER.name}</dd></div>
+        <div><dt className="font-semibold">Languages with patients</dt><dd>{LANGUAGES_SENTENCE}</dd></div>
+        <div><dt className="font-semibold">South Sacramento office</dt><dd>{OFFICE.line}</dd></div>
+      </dl>
+      <ol className="mt-4 max-w-3xl list-decimal space-y-2 pl-5 text-navy-800 marker:font-semibold">
+        <li>Call Apollo Physicians at <OfficePhoneLink />.</li>
+        <li>Ask for a visit with Dr. Panesar and say whether you prefer English, Punjabi, or Hindi.</li>
+        <li>Ask the office to note your language preference when confirming the appointment.</li>
+      </ol>
+      <p className="mt-4 text-navy-800">
+        See <Link href={PAGE_META.newPatients.path} className="font-semibold text-teal-800 underline">How to prepare for your first visit</Link> for what to bring.
+      </p>
+    </Section>
+  );
+}
+
 export default function PunjabiHindiSpeakingDoctorPage() {
   assertLive('languages');
-  return <ContentPage pageKey="languages" content={LANGUAGES_PAGE} directAnswer={SEARCH_SNIPPETS.languages.opening} before={<NativeGreetings />} />;
+  return <ContentPage pageKey="languages" content={LANGUAGES_PAGE} directAnswer={SEARCH_SNIPPETS.languages.opening} before={<><LanguageVisit /><NativeGreetings /></>} />;
 }

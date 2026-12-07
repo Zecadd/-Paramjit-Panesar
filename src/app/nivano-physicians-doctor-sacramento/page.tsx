@@ -1,4 +1,5 @@
 import { ContentPage } from '@/components/page/ContentPage';
+import { PlanVerificationTable } from '@/components/page/PlanVerificationTable';
 import { NIVANO } from '@/data/content';
 import { PAGE_META } from '@/data/pages';
 import { SEARCH_SNIPPETS } from '@/data/search-snippets';
@@ -14,5 +15,5 @@ export const metadata = buildMetadata({
 
 export default function NivanoPhysiciansDoctorPage() {
   assertLive('nivano');
-  return <ContentPage pageKey="nivano" content={NIVANO} directAnswer={SEARCH_SNIPPETS.nivano.opening} />;
+  return <ContentPage pageKey="nivano" content={NIVANO} directAnswer={SEARCH_SNIPPETS.nivano.opening} before={<PlanVerificationTable plan="nivano" />} />;
 }

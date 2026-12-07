@@ -444,6 +444,13 @@ export async function verifyDay1({ additionalFiles = [], updatedFingerprints = n
 }
 
 if (isDirectRun(import.meta.url)) {
-  const release = process.argv.includes('--day2') ? (await import('./verify-day2.mjs')).day2Regression : undefined;
+  let release;
+  if (process.argv.includes('--day3')) {
+    const { day2Regression } = await import('./verify-day2.mjs');
+    const { day3Regression } = await import('./verify-day3.mjs');
+    release = { ...day2Regression, additionalFiles: [...day2Regression.additionalFiles, ...day3Regression.additionalFiles] };
+  } else if (process.argv.includes('--day2')) {
+    release = (await import('./verify-day2.mjs')).day2Regression;
+  }
   process.exitCode = await verifyDay1(release);
 }

@@ -16,6 +16,7 @@ import { OFFICE, PHONES } from '@/data/site';
 import { visibleBlocks, visibleFaqs } from '@/lib/content-utils';
 import { pageGraph } from '@/lib/structured-data';
 import { mapsDirectionsUrl, telHref } from '@/lib/utils';
+import type { FaqItem } from '@/types';
 
 interface ContentPageProps {
   pageKey: Exclude<PageKey, 'home'>;
@@ -28,6 +29,8 @@ interface ContentPageProps {
   before?: ReactNode;
   /** Extra content after the main sections and before the FAQ. */
   after?: ReactNode;
+  /** Optional inline links in visible FAQ answers. Schema uses the original answer text. */
+  renderFaqAnswer?: (item: FaqItem) => ReactNode;
 }
 
 /** Pages that every inner page links to, in this order, when they are live. */
@@ -43,7 +46,7 @@ const NEXT_STEPS: readonly { key: PageKey; label: string }[] = [
  * FAQ, sources and medical review note (health pages), next steps. Health content is filtered until
  * Dr. Panesar's review; the caller is responsible for returning 404 before reaching here (assertLive).
  */
-export function ContentPage({ pageKey, content, directAnswer, afterOpening, before, after }: ContentPageProps) {
+export function ContentPage({ pageKey, content, directAnswer, afterOpening, before, after, renderFaqAnswer }: ContentPageProps) {
   const meta = PAGE_META[pageKey];
   const clinical = 'clinical' in meta && meta.clinical;
   const faqs = visibleFaqs(content.faqs);
@@ -150,7 +153,7 @@ export function ContentPage({ pageKey, content, directAnswer, afterOpening, befo
 
       {after}
 
-      <FaqList idPrefix={pageKey} faqs={content.faqs} tone={visibleBlocks(content.blocks).length % 2 === 0 ? 'default' : 'muted'} />
+      <FaqList idPrefix={pageKey} faqs={content.faqs} tone={visibleBlocks(content.blocks).length % 2 === 0 ? 'default' : 'muted'} renderAnswer={renderFaqAnswer} />
 
       {content.sources?.length ? (
         <Section headingId={`${pageKey}-sources-heading`} title="Sources and references" className="!py-10 md:!py-12">

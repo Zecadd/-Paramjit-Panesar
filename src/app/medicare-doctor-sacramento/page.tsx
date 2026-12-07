@@ -1,4 +1,5 @@
 import { ContentPage } from '@/components/page/ContentPage';
+import { PlanVerificationTable } from '@/components/page/PlanVerificationTable';
 import { MEDICARE } from '@/data/content';
 import { PAGE_META } from '@/data/pages';
 import { SEARCH_SNIPPETS } from '@/data/search-snippets';
@@ -14,5 +15,5 @@ export const metadata = buildMetadata({
 
 export default function MedicareDoctorPage() {
   assertLive('medicare');
-  return <ContentPage pageKey="medicare" content={MEDICARE} directAnswer={SEARCH_SNIPPETS.medicare.opening} />;
+  return <ContentPage pageKey="medicare" content={MEDICARE} directAnswer={SEARCH_SNIPPETS.medicare.opening} before={<PlanVerificationTable plan="medicare" />} />;
 }

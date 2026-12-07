@@ -175,7 +175,7 @@ export function HomeSections() {
           </p>
           <Link href={PAGE_META.elkGrove.path} className="inline-flex min-h-[44px] items-center gap-2 font-semibold text-teal-800 hover:underline">
             <MapPin className="h-5 w-5" aria-hidden="true" />
-            Family physician near Elk Grove, CA
+            Family physician near Elk Grove
           </Link>
         </div>
       </Section>
