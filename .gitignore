@@ -20,3 +20,6 @@ yarn-error.log*
 
 .vercel
 .env*
+
+# Private SEO sprint data and clinic notes
+docs/seo-sprint-baseline.md

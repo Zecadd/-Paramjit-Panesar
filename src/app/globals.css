@@ -10,7 +10,14 @@
 @layer base {
   html {
     -webkit-text-size-adjust: 100%;
-    scroll-padding-top: 6rem;
+    scroll-padding-top: 10rem;
+  }
+
+  /* The sticky header has a single navigation row at intermediate widths. */
+  @media (min-width: 640px) and (max-width: 1279px) {
+    html {
+      scroll-padding-top: 8rem;
+    }
   }
 
   /* On phones the fixed 4.5rem call bar sits at the bottom: keep keyboard focus and in-page jumps clear of it. */

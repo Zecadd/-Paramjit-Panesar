@@ -62,13 +62,39 @@ export function Header({ nav }: { nav: readonly NavLink[] }) {
       </div>
 
       {/* Main navigation */}
-      <nav aria-label="Primary" className="mx-auto flex h-20 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-        <Link href="/" className="flex min-h-[44px] shrink-0 items-center rounded text-xl font-bold text-navy-900" aria-label={`${BRAND.name}, home`}>
+      <nav aria-label="Primary" className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)_auto] items-center gap-2 px-4 py-2 sm:min-h-20 sm:grid-cols-[minmax(0,1fr)_auto_auto] sm:gap-x-4 sm:px-6 lg:px-8 xl:grid-cols-[minmax(0,1fr)_auto]">
+        <Link href="/" className="flex min-h-[44px] items-center justify-self-start rounded text-xl font-bold text-navy-900" aria-label={`${BRAND.name}, home`}>
           {BRAND.name}
         </Link>
 
-        {/* Desktop menu */}
-        <ul className="hidden items-center gap-1 xl:flex">
+        <button
+          ref={mobileToggleRef}
+          type="button"
+          aria-expanded={mobileOpen}
+          aria-controls="mobile-menu"
+          onClick={() => setMobileOpen((open) => !open)}
+          className="inline-flex h-11 w-11 items-center justify-center rounded-md text-navy-900 hover:bg-navy-50 xl:hidden"
+        >
+          {mobileOpen ? <X className="h-6 w-6" aria-hidden="true" /> : <Menu className="h-6 w-6" aria-hidden="true" />}
+          <span className="sr-only">{mobileOpen ? 'Close menu' : 'Open menu'}</span>
+        </button>
+
+        <div className="col-span-full flex flex-wrap items-center justify-center gap-2 sm:col-span-1">
+          <a href={telHref(PHONES.main.tel)} className="btn btn-secondary whitespace-nowrap px-3 text-sm sm:px-5 sm:text-base">
+            <Phone className="h-4 w-4 shrink-0" aria-hidden="true" />
+            Call {PHONES.main.display}
+          </a>
+          {BOOKING_URL ? (
+            <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className="btn btn-primary whitespace-nowrap px-3 text-sm sm:px-5 sm:text-base">
+              <CalendarCheck className="h-4 w-4 shrink-0" aria-hidden="true" />
+              Book online
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          ) : null}
+        </div>
+
+        {/* Keep the full desktop menu independent of the brand and action widths. */}
+        <ul className="col-span-full hidden flex-wrap items-center justify-center gap-x-1 xl:flex">
           {nav.map((item) => (
             <li key={item.href}>
               <NavAnchor href={item.href} pathname={pathname}>
@@ -77,36 +103,10 @@ export function Header({ nav }: { nav: readonly NavLink[] }) {
             </li>
           ))}
         </ul>
-
-        <div className="flex items-center gap-2">
-          <a href={telHref(PHONES.main.tel)} className="btn btn-secondary hidden whitespace-nowrap md:inline-flex">
-            <Phone className="h-4 w-4" aria-hidden="true" />
-            Call {PHONES.main.display}
-          </a>
-          {BOOKING_URL ? (
-            <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className="btn btn-primary hidden whitespace-nowrap md:inline-flex">
-              <CalendarCheck className="h-4 w-4" aria-hidden="true" />
-              Book online
-              <span className="sr-only"> (opens in a new tab)</span>
-            </a>
-          ) : null}
-
-          <button
-            ref={mobileToggleRef}
-            type="button"
-            aria-expanded={mobileOpen}
-            aria-controls="mobile-menu"
-            onClick={() => setMobileOpen((open) => !open)}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-md text-navy-900 hover:bg-navy-50 xl:hidden"
-          >
-            {mobileOpen ? <X className="h-6 w-6" aria-hidden="true" /> : <Menu className="h-6 w-6" aria-hidden="true" />}
-            <span className="sr-only">{mobileOpen ? 'Close menu' : 'Open menu'}</span>
-          </button>
-        </div>
       </nav>
 
       {/* Mobile menu */}
-      <div id="mobile-menu" hidden={!mobileOpen} className="max-h-[calc(100dvh-5rem)] overflow-y-auto border-t border-warm-200 bg-white xl:hidden">
+      <div id="mobile-menu" hidden={!mobileOpen} className="max-h-[calc(100dvh-10rem)] overflow-y-auto border-t border-warm-200 bg-white sm:max-h-[calc(100dvh-8rem)] xl:hidden">
         <div className="space-y-1 px-4 py-4">
           {nav.map((item) => (
             <MobileNavLink key={item.href} href={item.href} pathname={pathname}>
