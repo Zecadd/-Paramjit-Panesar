@@ -3,7 +3,8 @@ import { CheckCircle2, MapPin, Phone, Stethoscope } from 'lucide-react';
 import { ButtonLink } from '@/components/ui/Button';
 import { BookOnlineButton } from '@/components/ui/BookOnlineButton';
 import { InsurancePills } from '@/components/ui/InsurancePills';
-import { APPOINTMENT_AVAILABILITY, CREDENTIALS, HOME_DIRECT_ANSWER, PROVIDER } from '@/data/practice';
+import { APPOINTMENT_AVAILABILITY, CREDENTIALS, PROVIDER } from '@/data/practice';
+import { SEARCH_SNIPPETS } from '@/data/search-snippets';
 import { OFFICE, PHONES } from '@/data/site';
 import { mapsDirectionsUrl, telHref } from '@/lib/utils';
 
@@ -22,7 +23,7 @@ export function HomeHero() {
             Family Physician in Sacramento, CA
           </h1>
           <p data-speakable="direct-answer" className="mt-5 max-w-xl text-lg leading-relaxed text-navy-100">
-            {HOME_DIRECT_ANSWER}
+            {SEARCH_SNIPPETS.home.opening}
           </p>
 
           <div className="mt-8 flex flex-wrap gap-3">

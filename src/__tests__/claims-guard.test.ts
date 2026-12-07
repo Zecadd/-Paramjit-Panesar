@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 import * as content from '@/data/content';
 import { PAGE_META } from '@/data/pages';
 import { ELK_GROVE_CHOOSING_ANSWER, ELK_GROVE_DIRECT_ANSWER, ELK_GROVE_FAQS, ELK_GROVE_NOTE, HOME_DIRECT_ANSWER, HOME_FAQS, HOME_LEAD, PANESAR_DIRECT_ANSWER, PANESAR_FAQS, PANESAR_LEAD } from '@/data/practice';
+import { SEARCH_SNIPPETS } from '@/data/search-snippets';
 import { buildLlmsTxt } from '@/lib/llms';
 
 /**
@@ -55,6 +56,7 @@ const contentStrings = Object.values(content).flatMap(strings);
 
 const dataStrings = [
   ...Object.values(PAGE_META).flatMap((p) => [p.title, p.description]),
+  ...Object.values(SEARCH_SNIPPETS).flatMap((p) => [p.description, p.opening]),
   HOME_LEAD,
   HOME_DIRECT_ANSWER,
   PANESAR_LEAD,

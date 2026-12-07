@@ -9,7 +9,8 @@ import { PageHero } from '@/components/ui/PageHero';
 import { Section } from '@/components/ui/Section';
 import { BREADCRUMBS } from '@/data/navigation';
 import { PAGE_META } from '@/data/pages';
-import { CREDENTIALS, LANGUAGES_SENTENCE, OTHER_CLINICIANS, OTHER_PROVIDERS, PANESAR_DIRECT_ANSWER, PANESAR_FAQS, PROVIDER, SPECIALTY, VERIFY_LINKS, type Clinician } from '@/data/practice';
+import { CREDENTIALS, LANGUAGES_SENTENCE, OTHER_CLINICIANS, OTHER_PROVIDERS, PANESAR_FAQS, PROVIDER, SPECIALTY, VERIFY_LINKS, type Clinician } from '@/data/practice';
+import { SEARCH_SNIPPETS } from '@/data/search-snippets';
 import { OFFICE, PHONES, PHYSICIAN_PROFILE_LIST } from '@/data/site';
 import { buildMetadata } from '@/lib/seo';
 import { pageGraph } from '@/lib/structured-data';
@@ -18,6 +19,7 @@ import { mapsDirectionsUrl, telHref } from '@/lib/utils';
 export const metadata = buildMetadata({
   title: PAGE_META.panesar.title,
   description: PAGE_META.panesar.description,
+  searchDescription: SEARCH_SNIPPETS.panesar.description,
   path: PAGE_META.panesar.path,
 });
 
@@ -76,7 +78,7 @@ export default function PanesarPage() {
       <JsonLd data={pageGraph({ key: 'panesar', faqs: PANESAR_FAQS, breadcrumb: BREADCRUMBS.panesar })} />
       <Breadcrumbs items={BREADCRUMBS.panesar} />
 
-      <PageHero title={PROVIDER.name} eyebrow="Family physician at Apollo Physicians" subtitle={PANESAR_DIRECT_ANSWER}>
+      <PageHero title={PROVIDER.name} eyebrow="Family physician at Apollo Physicians" subtitle={SEARCH_SNIPPETS.panesar.opening}>
         <ButtonLink href={telHref(PHONES.main.tel)} variant="light">
           <Phone className="h-5 w-5" aria-hidden="true" />
           Call {PHONES.main.display}

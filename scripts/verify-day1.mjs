@@ -6,9 +6,9 @@ import { existsSync } from 'node:fs';
 import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import { createServer } from 'node:net';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { join, resolve } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import htmlParser from 'next/dist/compiled/node-html-parser/index.js';
 
 const SITE = 'https://www.apollophysicians.com';
@@ -46,7 +46,10 @@ const DAY_ZERO = new Map([
   ['/faq', 'f3fcc4030897544f6847e003ccaa0d0f8e234cdad527b3b679c42b1599e6a65e'],
 ]);
 
-const results = new Map([
+const DAY_ONE_SCOPE = ['src/components/layout/Header.tsx', 'src/app/globals.css',
+  '.gitignore', 'scripts/verify-day1.mjs'];
+
+const DAY_ONE_CHECKS = [
   ['Production build', 'Not run'],
   ['Header overflow and CTA hit targets', 'Not run'],
   ['Sitemap status and self-canonicals', 'Not run'],
@@ -55,9 +58,9 @@ const results = new Map([
   ['Git diff and protected content', 'Not run'],
   ['CTA destinations across all routes', 'Not run'],
   ['Separate call and booking tap events', 'Not run'],
-]);
+];
 
-async function check(name, run) {
+async function check(results, name, run) {
   try {
     results.set(name, `PASS — ${await run()}`);
     return true;
@@ -175,12 +178,11 @@ async function assertNoLegacyLinks(base, sitemap, routes) {
 
 const clean = (text) => text.trim().replace(/\s+/g, ' ');
 
-function assertProtectedContent(routes) {
+function assertProtectedContent(routes, additionalFiles, updatedFingerprints) {
   const changed = execFileSync('git', ['diff', '--name-only', BASE_COMMIT, '--'], {
     cwd: ROOT, encoding: 'utf8',
   }).trim().split('\n').filter(Boolean);
-  const scope = new Set(['src/components/layout/Header.tsx', 'src/app/globals.css',
-    '.gitignore', 'scripts/verify-day1.mjs']);
+  const scope = new Set([...DAY_ONE_SCOPE, ...additionalFiles]);
   for (const file of changed) assert.ok(scope.has(file.trim()), `Unexpected changed file: ${file}`);
 
   for (const { path, doc } of routes) {
@@ -195,7 +197,11 @@ function assertProtectedContent(routes) {
       clean(intro.slice(heading + 1).find((el) => el.tagName === 'P').text),
       doc.querySelectorAll('script[type="application/ld+json"]').map((el) => JSON.parse(el.rawText)),
     ];
-    assert.equal(createHash('sha256').update(JSON.stringify(values)).digest('hex'), DAY_ZERO.get(path), path);
+    const expected = updatedFingerprints.get(path) ?? DAY_ZERO.get(path);
+    assert.equal(createHash('sha256').update(JSON.stringify(values)).digest('hex'), expected, path);
+  }
+  if (updatedFingerprints.size) {
+    return `allowed files only, ${routes.length - updatedFingerprints.size} unchanged pages and ${updatedFingerprints.size} approved updates match`;
   }
   return 'allowed files only, all 15 HTML fingerprints match Day 0';
 }
@@ -384,7 +390,7 @@ async function assertEvents(base, browser) {
   return `${taps} verified browser events with separate names, paths and CTA locations`;
 }
 
-async function verify() {
+async function verify(check, additionalFiles, updatedFingerprints, additionalChecks) {
   if (!await check('Production build', build)) return;
   const port = await availablePort();
   const base = `http://${HOST}:${port}`;
@@ -400,7 +406,9 @@ async function verify() {
         const { sitemap, routes } = await routesPromise;
         return assertNoLegacyLinks(base, sitemap, routes);
       }),
-      check('Git diff and protected content', async () => assertProtectedContent((await routesPromise).routes)),
+      check('Git diff and protected content', async () => (
+        assertProtectedContent((await routesPromise).routes, additionalFiles, updatedFingerprints)
+      )),
       check('CTA destinations across all routes', async () => assertDestinations((await routesPromise).routes)),
       (async () => {
         const browserPromise = openBrowser();
@@ -411,16 +419,31 @@ async function verify() {
         await check('Separate call and booking tap events', async () => assertEvents(base, await browserPromise));
       })(),
     ]);
+    for (const [name, run] of additionalChecks) {
+      await check(name, async () => run({ base, browser, evaluate, visit, widths: WIDTHS, ...await routesPromise }));
+    }
   } finally {
     server.kill();
     await browser?.close();
   }
 }
 
-try {
-  await verify();
-} catch (error) {
-  console.error(error);
+function isDirectRun(url) {
+  return process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === url;
 }
-console.table(Object.fromEntries(results));
-if ([...results.values()].some((status) => !status.startsWith('PASS'))) process.exitCode = 1;
+
+export async function verifyDay1({ additionalFiles = [], updatedFingerprints = new Map(), additionalChecks = [] } = {}) {
+  const results = new Map([...DAY_ONE_CHECKS, ...additionalChecks.map(([name]) => [name, 'Not run'])]);
+  try {
+    await verify((name, run) => check(results, name, run), additionalFiles, updatedFingerprints, additionalChecks);
+  } catch (error) {
+    console.error(error);
+  }
+  console.table(Object.fromEntries(results));
+  return [...results.values()].some((status) => !status.startsWith('PASS')) ? 1 : 0;
+}
+
+if (isDirectRun(import.meta.url)) {
+  const release = process.argv.includes('--day2') ? (await import('./verify-day2.mjs')).day2Regression : undefined;
+  process.exitCode = await verifyDay1(release);
+}

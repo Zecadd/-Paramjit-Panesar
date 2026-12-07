@@ -1,14 +1,16 @@
 import { ContentPage } from '@/components/page/ContentPage';
 import { Section } from '@/components/ui/Section';
-import { LANGUAGES_DIRECT_ANSWER, LANGUAGES_PAGE } from '@/data/content';
+import { LANGUAGES_PAGE } from '@/data/content';
 import { PAGE_META } from '@/data/pages';
 import { NATIVE_GREETINGS } from '@/data/practice';
+import { SEARCH_SNIPPETS } from '@/data/search-snippets';
 import { assertLive } from '@/lib/page-guard';
 import { buildMetadata } from '@/lib/seo';
 
 export const metadata = buildMetadata({
   title: PAGE_META.languages.title,
   description: PAGE_META.languages.description,
+  searchDescription: SEARCH_SNIPPETS.languages.description,
   path: PAGE_META.languages.path,
 });
 
@@ -29,5 +31,5 @@ function NativeGreetings() {
 
 export default function PunjabiHindiSpeakingDoctorPage() {
   assertLive('languages');
-  return <ContentPage pageKey="languages" content={LANGUAGES_PAGE} directAnswer={LANGUAGES_DIRECT_ANSWER} before={<NativeGreetings />} />;
+  return <ContentPage pageKey="languages" content={LANGUAGES_PAGE} directAnswer={SEARCH_SNIPPETS.languages.opening} before={<NativeGreetings />} />;
 }

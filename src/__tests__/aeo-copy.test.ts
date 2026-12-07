@@ -7,7 +7,6 @@ import {
   FAQ_DIRECT_ANSWER,
   FAQ_HUB,
   INSURANCE,
-  INSURANCE_DIRECT_ANSWER,
   NEW_PATIENTS,
   NEW_PATIENTS_DIRECT_ANSWER,
   MEDICARE,
@@ -22,7 +21,6 @@ import {
   SERVICES,
   SERVICES_DIRECT_ANSWER,
   LANGUAGES_PAGE,
-  LANGUAGES_DIRECT_ANSWER,
   SPORTS_PHYSICAL,
   SPORTS_PHYSICAL_DIRECT_ANSWER,
   WELL_CHILD,
@@ -34,13 +32,10 @@ import {
   ELK_GROVE_CHOOSING_ANSWER,
   ELK_GROVE_DIRECT_ANSWER,
   ELK_GROVE_FAQS,
-  HOME_DIRECT_ANSWER,
   HOME_FAQS,
-  HOME_LEAD,
-  PANESAR_DIRECT_ANSWER,
   PANESAR_FAQS,
-  PANESAR_LEAD,
 } from '@/data/practice';
+import { SEARCH_SNIPPETS } from '@/data/search-snippets';
 import { OFFICE, PHONES } from '@/data/site';
 import { wordCount } from '@/lib/content-utils';
 import { faqNode } from '@/lib/structured-data';
@@ -71,21 +66,21 @@ const ALL_SETS = [
 ] as const;
 
 const DIRECT_ANSWERS = [
-  ['home', HOME_DIRECT_ANSWER],
+  ['home', SEARCH_SNIPPETS.home.opening],
   ['elk-grove', ELK_GROVE_DIRECT_ANSWER],
   ['elk-grove-choosing', ELK_GROVE_CHOOSING_ANSWER],
-  ['panesar', PANESAR_DIRECT_ANSWER],
+  ['panesar', SEARCH_SNIPPETS.panesar.opening],
   ['new-patients', NEW_PATIENTS_DIRECT_ANSWER],
-  ['insurance', INSURANCE_DIRECT_ANSWER],
+  ['insurance', SEARCH_SNIPPETS.insurance.opening],
   ['contact', CONTACT_DIRECT_ANSWER],
   ['annual-physical', ANNUAL_DIRECT_ANSWER],
-  ['medicare', MEDICARE_DIRECT_ANSWER],
+  ['medicare', SEARCH_SNIPPETS.medicare.opening],
   ['medi-cal', MEDI_CAL_DIRECT_ANSWER],
-  ['nivano', NIVANO_DIRECT_ANSWER],
+  ['nivano', SEARCH_SNIPPETS.nivano.opening],
   ['self-pay', SELF_PAY_DIRECT_ANSWER],
   ['services', SERVICES_DIRECT_ANSWER],
   ['faq-hub', FAQ_DIRECT_ANSWER],
-  ['languages', LANGUAGES_DIRECT_ANSWER],
+  ['languages', SEARCH_SNIPPETS.languages.opening],
   ['sports-physical', SPORTS_PHYSICAL_DIRECT_ANSWER],
   ['well-child', WELL_CHILD_DIRECT_ANSWER],
   ['choose-doctor', CHOOSE_DOCTOR_DIRECT_ANSWER],
@@ -105,10 +100,8 @@ describe('direct answers under each H1', () => {
   });
 
   it('opens the home and physician answers with the practice and the address', () => {
-    expect(HOME_LEAD).toBe(`Apollo Physicians is a family medicine and primary care practice at ${OFFICE.line}.`);
-    expect(HOME_DIRECT_ANSWER.startsWith(HOME_LEAD.replace(/\.$/, ''))).toBe(true);
-    expect(PANESAR_LEAD.startsWith('Dr. Paramjit Panesar, MD, practices family medicine')).toBe(true);
-    expect(PANESAR_DIRECT_ANSWER).toContain(OFFICE.line);
+    expect(firstSentence(SEARCH_SNIPPETS.home.opening)).toContain(`Apollo Physicians provides family medicine and primary care at ${OFFICE.street}`);
+    expect(SEARCH_SNIPPETS.panesar.opening).toContain(`practices family medicine at Apollo Physicians, ${OFFICE.line}.`);
   });
 });
 

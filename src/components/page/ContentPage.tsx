@@ -22,6 +22,8 @@ interface ContentPageProps {
   content: PageContent;
   /** 40 to 60 words, shown directly under the H1 and marked for voice assistants. */
   directAnswer: string;
+  /** Optional guidance directly beneath the opening in the hero. */
+  afterOpening?: ReactNode;
   /** Extra content between Quick Facts and the main sections (for example a table or a map). */
   before?: ReactNode;
   /** Extra content after the main sections and before the FAQ. */
@@ -41,7 +43,7 @@ const NEXT_STEPS: readonly { key: PageKey; label: string }[] = [
  * FAQ, sources and medical review note (health pages), next steps. Health content is filtered until
  * Dr. Panesar's review; the caller is responsible for returning 404 before reaching here (assertLive).
  */
-export function ContentPage({ pageKey, content, directAnswer, before, after }: ContentPageProps) {
+export function ContentPage({ pageKey, content, directAnswer, afterOpening, before, after }: ContentPageProps) {
   const meta = PAGE_META[pageKey];
   const clinical = 'clinical' in meta && meta.clinical;
   const faqs = visibleFaqs(content.faqs);
@@ -53,7 +55,7 @@ export function ContentPage({ pageKey, content, directAnswer, before, after }: C
       <JsonLd data={pageGraph({ key: pageKey, faqs, breadcrumb: BREADCRUMBS[pageKey] })} />
       <Breadcrumbs items={BREADCRUMBS[pageKey]} />
 
-      <PageHero title={content.h1} eyebrow={content.eyebrow} subtitle={directAnswer}>
+      <PageHero title={content.h1} eyebrow={content.eyebrow} subtitle={directAnswer} afterSubtitle={afterOpening}>
         <ButtonLink href={telHref(PHONES.main.tel)} variant="light">
           <Phone className="h-5 w-5" aria-hidden="true" />
           Call {PHONES.main.display}
