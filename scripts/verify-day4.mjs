@@ -30,12 +30,12 @@ const BOOKING = 'https://www.chcahealth.org/';
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 
 export const day4Regression = {
-  additionalFiles: ['scripts/verify-day4.mjs', 'src/data/visit-guidance.ts', 'src/lib/llms-guidance.ts',
+  additionalFiles: ['scripts/verify-day4.mjs', 'scripts/check-us-local-serps.mjs', 'src/data/visit-guidance.ts', 'src/lib/llms-guidance.ts',
     'src/lib/llms.ts', 'src/lib/llms-full.ts', 'src/lib/structured-data.ts'],
   updatedFingerprints: FINGERPRINTS,
   updatedDiscovery: new Map([
-    ['/llms.txt', '7957662dadeadeb509dbd18c5f37ebcfefaee4ad86636a51c93148afcb5be382'],
-    ['/llms-full.txt', 'efb47a98e2bee19d38e8a061b78b48e3f7b5f1eafcff6f5d424bfa55ae4961d0'],
+    ['/llms.txt', '6d3e6952f3b552829bb48c8336b4c12efa6be918282a7935c6071de2a25258da'],
+    ['/llms-full.txt', '904bd67835ba871bdb39311f80464939718ee767e12495636b0700f761cbe306'],
   ]),
 };
 

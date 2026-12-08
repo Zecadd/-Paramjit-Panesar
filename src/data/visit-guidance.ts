@@ -87,7 +87,7 @@ export const ELK_GROVE_ROUTES = [
 export const ELK_GROVE_ROUTE_QUALIFICATION = `Route estimates from Google Maps in usual traffic, checked ${ELK_GROVE_DRIVE.checked}. Actual drive time depends on your starting point and traffic.`;
 
 export const SELF_PAY_STEPS = [
-  ', say you will pay without insurance, and ask for an estimate of what a standard visit includes.',
+  ', say you will pay without insurance (self-pay, also called cash pay), and ask for an estimate of what a standard visit includes.',
   'Ask whether anything may be charged separately, such as labs, vaccines, or tests ordered through an outside provider.',
   'Confirm when payment is due, what you should expect to pay at the visit, and which payment methods the office accepts.',
 ] as const;

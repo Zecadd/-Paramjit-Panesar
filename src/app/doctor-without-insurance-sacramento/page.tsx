@@ -13,6 +13,8 @@ export const metadata = buildMetadata({
   path: PAGE_META.selfPay.path,
 });
 
+const GOOD_FAITH_ESTIMATE_URL = 'https://www.cms.gov/initiatives/your-patient-rights/medical-bill-rights/get-help/guides-resources/what-good-faith-estimate';
+
 function EstimateChecklist() {
   // Self-pay fee and payment-terms client gate is pending. Ask the office for a visit-specific estimate.
   return (
@@ -22,6 +24,14 @@ function EstimateChecklist() {
         <li>{SELF_PAY_STEPS[1]}</li>
         <li>{SELF_PAY_STEPS[2]}</li>
       </ol>
+      {/* Federal patient right (No Surprises Act), not a practice fee claim; the office's estimate workflow still needs billing sign-off. */}
+      <p className="mt-4 max-w-3xl text-navy-800">
+        If you are not using insurance, federal rules let you ask for a written Good Faith Estimate of expected charges
+        before your visit.{' '}
+        <a href={GOOD_FAITH_ESTIMATE_URL} target="_blank" rel="noopener noreferrer" className="font-semibold text-teal-800 underline">
+          How Good Faith Estimates work (CMS)
+        </a>
+      </p>
     </Section>
   );
 }
