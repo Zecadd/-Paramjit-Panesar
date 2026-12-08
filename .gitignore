@@ -23,3 +23,13 @@ yarn-error.log*
 
 # Private SEO sprint data and clinic notes
 docs/seo-sprint-baseline.md
+docs/post-day4-local-pack-plan.md
+apollo-audit-bundle.zip
+apollo-audit-bundle.txt
+.agents/
+.claude/
+skills-lock.json
+k.md
+research/
+docs/seo/baseline-2026-11-21/
+docs/seo/best-t1-t2-audit-2026-11-21.md
