@@ -1,3 +1,4 @@
+import { FIRST_VISIT_STEPS } from '@/data/visit-guidance';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { ContentPage } from '@/components/page/ContentPage';
@@ -5,7 +6,7 @@ import { OfficePhoneLink } from '@/components/page/OfficePhoneLink';
 import { Section } from '@/components/ui/Section';
 import { FAQ_DIRECT_ANSWER, FAQ_HUB } from '@/data/content';
 import { PAGE_META } from '@/data/pages';
-import { BOOKING_URL, OFFICE } from '@/data/site';
+import { BOOKING_URL } from '@/data/site';
 import { assertLive } from '@/lib/page-guard';
 import { buildMetadata } from '@/lib/seo';
 import type { FaqItem, NavLink } from '@/types';
@@ -48,9 +49,9 @@ function FirstVisitChecklist() {
   return (
     <Section id="first-visit-checklist" headingId="first-visit-checklist-heading" title="First-visit checklist">
       <ul className="max-w-3xl list-disc space-y-3 pl-5 text-navy-800">
-        <li>Confirm your exact insurance plan and network, or ask how to arrange a self-pay visit.</li>
-        <li>Bring a photo ID and your insurance card if you are using insurance.</li>
-        <li>Go to the South Sacramento office at {OFFICE.line}. <Link href={PAGE_META.contact.path} className="font-semibold text-teal-800 underline">See directions</Link>.</li>
+        <li>{FIRST_VISIT_STEPS[0]}</li>
+        <li>{FIRST_VISIT_STEPS[1]}</li>
+        <li>{FIRST_VISIT_STEPS[2]}{' '}<Link href={PAGE_META.contact.path} className="font-semibold text-teal-800 underline">See directions</Link>.</li>
         <li>
           Call <OfficePhoneLink /> to reach the office
           {BOOKING_URL && <> or <a href={BOOKING_URL} className="font-semibold text-teal-800 underline">book online</a></>}.

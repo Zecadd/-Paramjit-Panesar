@@ -151,13 +151,13 @@ function assertControls({ routes }) {
   return 'Contact and Elk Grove titles, descriptions, H1s and openings match byte-for-byte';
 }
 
-async function assertDiscoveryFiles({ base }) {
-  await Promise.all([...DISCOVERY_FILES].map(async ([path, fingerprint]) => {
+async function assertDiscoveryFiles({ base }, updatedDiscovery = new Map()) {
+  await Promise.all([...DISCOVERY_FILES].map(async ([path, baseline]) => {
     const response = await fetch(`${base}${path}`, { signal: AbortSignal.timeout(10000) });
     assert.equal(response.status, 200, path);
-    assert.equal(hash(await response.text()), fingerprint, path);
+    assert.equal(hash(await response.text()), updatedDiscovery.get(path) ?? baseline, path);
   }));
-  return 'sitemap, robots and both LLM files match Day 0';
+  return updatedDiscovery.size ? 'Sitemap and robots match Day 0. LLM files match the approved Day 4 update.' : 'sitemap, robots and both LLM files match Day 0';
 }
 
 async function assertInsuranceBox({ base, browser, evaluate, visit, widths }) {
@@ -221,16 +221,18 @@ async function assertInsuranceBox({ base, browser, evaluate, visit, widths }) {
   return '3 steps and verified phone tap, above the fold and within the viewport at 6/6 widths';
 }
 
-export async function verifyDay2({ additionalFiles = [], approvedNewLinks = [], additionalChecks = [] } = {}) {
+export async function verifyDay2({ additionalFiles = [], approvedNewLinks = [], additionalChecks = [], updatedFingerprints, updatedDiscovery, baseUrl } = {}) {
   const { verifyDay1 } = await import('./verify-day1.mjs');
   return verifyDay1({
     ...day2Regression,
+    updatedFingerprints: updatedFingerprints ?? day2Regression.updatedFingerprints,
+    baseUrl,
     additionalFiles: [...day2Regression.additionalFiles, ...additionalFiles],
     additionalChecks: [
       ['Exact Day 2 snippets and openings', (context) => assertSnippets(context, approvedNewLinks)],
       ['Day 0 title lock', assertTitles],
       ['Comparison control lock', assertControls],
-      ['Unchanged discovery files', assertDiscoveryFiles],
+      ['Discovery file snapshots', (context) => assertDiscoveryFiles(context, updatedDiscovery)],
       ['Insurance checklist and tap tracking', assertInsuranceBox],
       ...additionalChecks,
     ],
@@ -238,6 +240,13 @@ export async function verifyDay2({ additionalFiles = [], approvedNewLinks = [], 
 }
 
 if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
-  const release = process.argv.includes('--day3') ? (await import('./verify-day3.mjs')).day3Regression : undefined;
+  let release;
+  if (process.argv.includes('--day4')) {
+    const { day3Regression } = await import('./verify-day3.mjs');
+    const { day4Regression } = await import('./verify-day4.mjs');
+    release = { ...day3Regression, ...day4Regression, additionalFiles: [...day3Regression.additionalFiles, ...day4Regression.additionalFiles] };
+  } else if (process.argv.includes('--day3')) {
+    release = (await import('./verify-day3.mjs')).day3Regression;
+  }
   process.exitCode = await verifyDay2(release);
 }

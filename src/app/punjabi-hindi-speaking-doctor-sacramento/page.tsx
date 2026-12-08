@@ -1,3 +1,4 @@
+import { LANGUAGE_STEPS } from '@/data/visit-guidance';
 import Link from 'next/link';
 import { ContentPage } from '@/components/page/ContentPage';
 import { OfficePhoneLink } from '@/components/page/OfficePhoneLink';
@@ -42,8 +43,8 @@ function LanguageVisit() {
       </dl>
       <ol className="mt-4 max-w-3xl list-decimal space-y-2 pl-5 text-navy-800 marker:font-semibold">
         <li>Call Apollo Physicians at <OfficePhoneLink />.</li>
-        <li>Ask for a visit with Dr. Panesar and say whether you prefer English, Punjabi, or Hindi.</li>
-        <li>Ask the office to note your language preference when confirming the appointment.</li>
+        <li>{LANGUAGE_STEPS[0]}</li>
+        <li>{LANGUAGE_STEPS[1]}</li>
       </ol>
       <p className="mt-4 text-navy-800">
         See <Link href={PAGE_META.newPatients.path} className="font-semibold text-teal-800 underline">How to prepare for your first visit</Link> for what to bring.

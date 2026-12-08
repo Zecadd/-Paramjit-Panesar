@@ -1,10 +1,11 @@
+import { SERVICES_SUMMARY } from '@/data/visit-guidance';
 import Link from 'next/link';
 import { ContentPage } from '@/components/page/ContentPage';
 import { OfficePhoneLink } from '@/components/page/OfficePhoneLink';
 import { Section } from '@/components/ui/Section';
 import { SERVICES, SERVICES_DIRECT_ANSWER } from '@/data/content';
-import { isLive, PAGE_META, type PageKey } from '@/data/pages';
-import { PROVIDER, TELEMEDICINE } from '@/data/practice';
+import { isLive, PAGE_META } from '@/data/pages';
+import { PROVIDER } from '@/data/practice';
 import { OFFICE } from '@/data/site';
 import { assertLive } from '@/lib/page-guard';
 import { buildMetadata } from '@/lib/seo';
@@ -14,14 +15,6 @@ export const metadata = buildMetadata({
   description: PAGE_META.services.description,
   path: PAGE_META.services.path,
 });
-
-const SERVICES_SUMMARY: readonly { title: string; scope: string; detail?: PageKey }[] = [
-  { title: 'Annual physicals and preventive care', scope: 'A preventive visit to review your health history, do a physical exam, and discuss screenings or vaccines.', detail: 'annualPhysical' },
-  { title: 'School and sports physicals', scope: 'Bring the school, team, or league form. Ask whether the office can see your child’s age group when you book.', detail: 'sportsPhysical' },
-  { title: 'Vaccinations', scope: 'Ask which vaccinations the office can provide for your visit and bring your vaccine record if available.' },
-  { title: 'Ongoing care for diabetes and high blood pressure', scope: 'Follow-up visits let you review how you are doing and discuss your care plan with your physician.' },
-  { title: 'California telemedicine', scope: `${TELEMEDICINE} Ask whether your visit can be done remotely.` },
-];
 
 function ServiceSummary() {
   return (

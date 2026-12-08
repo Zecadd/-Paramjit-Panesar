@@ -31,8 +31,9 @@ import {
 } from '@/data/content';
 import { CLINICAL_REVIEW, PAGE_META, isLive, reviewedOnLabel, type PageKey } from '@/data/pages';
 import { ELK_GROVE_DIRECT_ANSWER, ELK_GROVE_FAQS, HOME_DIRECT_ANSWER, HOME_FAQS, PANESAR_DIRECT_ANSWER, PANESAR_FAQS } from '@/data/practice';
-import { BRAND, DISAMBIGUATION, absoluteUrl } from '@/data/site';
+import { BOOKING_URL, BRAND, DISAMBIGUATION, absoluteUrl } from '@/data/site';
 import { quickFacts, visibleBlocks, visibleFaqs } from '@/lib/content-utils';
+import { searchOpening, visitGuidance } from '@/lib/llms-guidance';
 import type { FaqItem } from '@/types';
 
 /**
@@ -84,12 +85,15 @@ export function buildLlmsFullTxt(): string {
     .map((f) => `- ${f.label}: ${f.value}`)
     .join('\n');
   const sections = [`# ${BRAND.name}: full text of every live page\n\n> ${DISAMBIGUATION}\n\n## Quick facts\n\n${facts}`];
+  if (BOOKING_URL) sections.push(`Book online: ${BOOKING_URL}`);
 
   for (const key of Object.keys(PAGE_META) as PageKey[]) {
     const meta = PAGE_META[key];
     if (!isLive(meta)) continue;
     const page = PAGE_TEXT[key];
-    const parts = [`## ${meta.title}\n\nURL: ${absoluteUrl(meta.path)}`, page.directAnswer];
+    const parts = [`## ${meta.title}\n\nURL: ${absoluteUrl(meta.path)}`, searchOpening(key) ?? page.directAnswer];
+    const guidance = visitGuidance(key);
+    if (guidance) parts.push(`### ${guidance}`);
     for (const block of visibleBlocks(page.blocks ?? [])) parts.push(blockText(block));
     const faqs = visibleFaqs(page.faqs);
     if (faqs.length) parts.push(['### Questions and answers', ...faqs.map((f) => `Q: ${f.question}\nA: ${f.answer}`)].join('\n\n'));

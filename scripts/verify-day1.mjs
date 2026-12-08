@@ -201,6 +201,7 @@ function assertProtectedContent(routes, additionalFiles, updatedFingerprints) {
     assert.equal(createHash('sha256').update(JSON.stringify(values)).digest('hex'), expected, path);
   }
   if (updatedFingerprints.size) {
+    if (updatedFingerprints.size === routes.length) return 'All 15 pages match the protected content and approved entity graph';
     return `allowed files only, ${routes.length - updatedFingerprints.size} unchanged pages and ${updatedFingerprints.size} approved updates match`;
   }
   return 'allowed files only, all 15 HTML fingerprints match Day 0';
@@ -390,11 +391,11 @@ async function assertEvents(base, browser) {
   return `${taps} verified browser events with separate names, paths and CTA locations`;
 }
 
-async function verify(check, additionalFiles, updatedFingerprints, additionalChecks) {
-  if (!await check('Production build', build)) return;
-  const port = await availablePort();
-  const base = `http://${HOST}:${port}`;
-  const server = next(['start', '-H', HOST, '-p', String(port)], 'inherit');
+async function verify(check, additionalFiles, updatedFingerprints, additionalChecks, baseUrl) {
+  if (!baseUrl && !await check('Production build', build)) return;
+  const port = baseUrl ? null : await availablePort();
+  const base = baseUrl ?? `http://${HOST}:${port}`;
+  const server = port ? next(['start', '-H', HOST, '-p', String(port)], 'inherit') : null;
   let browser;
   try {
     await until(async () => (await get(`${base}/sitemap.xml`).catch(() => null))?.ok, 'local production server');
@@ -423,7 +424,7 @@ async function verify(check, additionalFiles, updatedFingerprints, additionalChe
       await check(name, async () => run({ base, browser, evaluate, visit, widths: WIDTHS, ...await routesPromise }));
     }
   } finally {
-    server.kill();
+    server?.kill();
     await browser?.close();
   }
 }
@@ -432,10 +433,11 @@ function isDirectRun(url) {
   return process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === url;
 }
 
-export async function verifyDay1({ additionalFiles = [], updatedFingerprints = new Map(), additionalChecks = [] } = {}) {
-  const results = new Map([...DAY_ONE_CHECKS, ...additionalChecks.map(([name]) => [name, 'Not run'])]);
+export async function verifyDay1({ additionalFiles = [], updatedFingerprints = new Map(), additionalChecks = [], baseUrl } = {}) {
+  const checks = DAY_ONE_CHECKS.filter(([name]) => !baseUrl || name !== 'Production build');
+  const results = new Map([...checks, ...additionalChecks.map(([name]) => [name, 'Not run'])]);
   try {
-    await verify((name, run) => check(results, name, run), additionalFiles, updatedFingerprints, additionalChecks);
+    await verify((name, run) => check(results, name, run), additionalFiles, updatedFingerprints, additionalChecks, baseUrl);
   } catch (error) {
     console.error(error);
   }
@@ -445,7 +447,12 @@ export async function verifyDay1({ additionalFiles = [], updatedFingerprints = n
 
 if (isDirectRun(import.meta.url)) {
   let release;
-  if (process.argv.includes('--day3')) {
+  if (process.argv.includes('--day4')) {
+    const { day2Regression } = await import('./verify-day2.mjs');
+    const { day3Regression } = await import('./verify-day3.mjs');
+    const { day4Regression } = await import('./verify-day4.mjs');
+    release = { ...day4Regression, additionalFiles: [...day2Regression.additionalFiles, ...day3Regression.additionalFiles, ...day4Regression.additionalFiles] };
+  } else if (process.argv.includes('--day3')) {
     const { day2Regression } = await import('./verify-day2.mjs');
     const { day3Regression } = await import('./verify-day3.mjs');
     release = { ...day2Regression, additionalFiles: [...day2Regression.additionalFiles, ...day3Regression.additionalFiles] };

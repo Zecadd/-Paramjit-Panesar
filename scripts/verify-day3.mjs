@@ -252,15 +252,23 @@ async function checkModuleTaps({ base, browser, evaluate, visit }) {
   return `${count} new module calls and CHCA taps emit the existing events`;
 }
 
-if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
+export async function verifyDay3({ additionalFiles = [], additionalChecks = [], ...options } = {}) {
   const { verifyDay2 } = await import('./verify-day2.mjs');
-  process.exitCode = await verifyDay2({
+  return verifyDay2({
     ...day3Regression,
+    ...options,
+    additionalFiles: [...day3Regression.additionalFiles, ...additionalFiles],
     additionalChecks: [
       ['Day 3 contextual link matrix and target responses', checkContextualLinks],
       ['Day 3 modules and claims', checkModules],
       ['Day 3 responsive overflow', checkResponsiveModules],
       ['Day 3 module tap events', checkModuleTaps],
+      ...additionalChecks,
     ],
   });
+}
+
+if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
+  const release = process.argv.includes('--day4') ? (await import('./verify-day4.mjs')).day4Regression : undefined;
+  process.exitCode = await verifyDay3(release);
 }

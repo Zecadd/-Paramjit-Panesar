@@ -1,3 +1,4 @@
+import { SELF_PAY_STEPS } from '@/data/visit-guidance';
 import { ContentPage } from '@/components/page/ContentPage';
 import { OfficePhoneLink } from '@/components/page/OfficePhoneLink';
 import { Section } from '@/components/ui/Section';
@@ -17,9 +18,9 @@ function EstimateChecklist() {
   return (
     <Section id="self-pay-estimate" headingId="self-pay-estimate-heading" title="What to ask for a self-pay estimate">
       <ol className="max-w-3xl list-decimal space-y-3 pl-5 text-navy-800 marker:font-semibold">
-        <li>Call <OfficePhoneLink />, say you will pay without insurance, and ask for an estimate of what a standard visit includes.</li>
-        <li>Ask whether anything may be charged separately, such as labs, vaccines, or tests ordered through an outside provider.</li>
-        <li>Confirm when payment is due, what you should expect to pay at the visit, and which payment methods the office accepts.</li>
+        <li>Call <OfficePhoneLink />{SELF_PAY_STEPS[0]}</li>
+        <li>{SELF_PAY_STEPS[1]}</li>
+        <li>{SELF_PAY_STEPS[2]}</li>
       </ol>
     </Section>
   );

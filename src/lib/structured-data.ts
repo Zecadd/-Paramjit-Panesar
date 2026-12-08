@@ -173,15 +173,8 @@ export function physicianNode(): Node {
     medicalSpecialty: SPECIALTY_ENUM,
     address: postalAddress(),
     worksFor: { '@id': CLINIC_ID },
-    knowsLanguage: PHYSICIAN_LANGUAGES.map((lang) => ({ '@type': 'Language', name: lang.name, alternateName: lang.code })),
-    hasCredential: [
-      {
-        '@type': 'EducationalOccupationalCredential',
-        credentialCategory: 'Board certification',
-        name: 'Board certified in family medicine',
-        recognizedBy: { '@type': 'Organization', name: CREDENTIALS.boardBody },
-      },
-    ],
+    knowsLanguage: PHYSICIAN_LANGUAGES.map((lang) => lang.name),
+    // Credential markup awaits a verified physician-specific record. The profile links to ABMS lookup.
     alumniOf: [
       {
         '@type': 'CollegeOrUniversity',

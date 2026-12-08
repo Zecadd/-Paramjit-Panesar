@@ -1,3 +1,4 @@
+import { ELK_GROVE_ROUTES as ROUTES, ELK_GROVE_ROUTE_QUALIFICATION } from '@/data/visit-guidance';
 import Link from 'next/link';
 import { CheckCircle2, MapPin, Phone, Video } from 'lucide-react';
 import { FaqList } from '@/components/page/FaqList';
@@ -35,12 +36,6 @@ export const metadata = buildMetadata({
   description: PAGE_META.elkGrove.description,
   path: PAGE_META.elkGrove.path,
 });
-
-const ROUTES = [
-  { zip: '95624', route: `About ${ELK_GROVE_DRIVE.minutes} minutes via ${ELK_GROVE_DRIVE.routeFrom95624} (6.8 miles).` },
-  { zip: '95757', route: 'Use the directions link for an estimate from your starting address.' },
-  { zip: '95758', route: `About ${ELK_GROVE_DRIVE.minutes} minutes via ${ELK_GROVE_DRIVE.routeFrom95758} (${ELK_GROVE_DRIVE.milesFrom95758} miles), or via ${ELK_GROVE_DRIVE.altRouteFrom95758} (6.2 miles).` },
-] as const;
 
 /**
  * What an Elk Grove patient can check before choosing a family doctor, answered with verified facts only (src/data).
@@ -82,7 +77,7 @@ function ElkGroveRoutes() {
           <div className="relative overflow-x-auto" tabIndex={0} role="region" aria-label="Elk Grove routes to the Sacramento office">
             <table className="w-full min-w-[26rem] border-collapse text-left">
               <caption className="mb-2 text-left text-sm font-semibold text-navy-700">
-                Route estimates from Google Maps in usual traffic, checked {ELK_GROVE_DRIVE.checked}. Actual drive time depends on your starting point and traffic.
+                {ELK_GROVE_ROUTE_QUALIFICATION}
               </caption>
               <thead>
                 <tr>
