@@ -173,8 +173,15 @@ export const INSURANCE: PageContent = {
         `Call Apollo Physicians at ${CALL} and give the plan name.`,
         'Ask the office to confirm that your plan and network are accepted.',
         'Ask about any copay or cost you may owe at the visit.',
+        "Optional: search your health plan's own doctor directory for Dr. Paramjit Panesar. Directories can be out of date, so still call to confirm.",
       ],
-      links: [{ label: 'Medicare patients', href: '/medicare-doctor-sacramento' }],
+      links: [
+        { label: 'Medicare patients', href: '/medicare-doctor-sacramento' },
+        { label: 'Aetna doctor search', href: 'https://www.aetna.com/dsepublic/', external: true },
+        { label: 'Anthem Blue Cross doctor search', href: 'https://findcare.anthem.com/', external: true },
+        { label: 'Blue Shield of California doctor search', href: 'https://www.blueshieldca.com/fad/home', external: true },
+        { label: 'Cigna doctor search', href: 'https://hcpdirectory.cigna.com/', external: true },
+      ],
     },
     {
       id: 'self-pay',
