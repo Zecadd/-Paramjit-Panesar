@@ -9,13 +9,13 @@ Short running log for the sprint in `SEO_PLAN.md` (local file, untracked). Claud
 | 0 Safety net and reality check | DONE | see `git log` | 13 Dec 2026 |
 | 1 Audit | DONE | see `git log` | 13 Dec 2026 |
 | 2 Home page and technical | DONE | see `git log` | 13 Dec 2026 |
-| 3 Strengthen pages | IN PROGRESS | | |
-| 4 Separate aesthetics | NOT STARTED | | |
+| 3 Strengthen pages | DONE | see `git log` | 13 Dec 2026 |
+| 4 Separate aesthetics | IN PROGRESS | | |
 | 5 Linking, local, reviews, QA, handoff | NOT STARTED | | |
 
 States: NOT STARTED, IN PROGRESS, DONE (all Done-when IDs passed), BLOCKED (name the gate or item).
 
-Test baseline (Phase 0): 383 passing. Current: 518 passing. The count may never drop.
+Test baseline (Phase 0): 383 passing. Current: 626 passing. The count may never drop.
 
 ## DECISIONS
 
@@ -34,7 +34,13 @@ Test baseline (Phase 0): 383 passing. Current: 518 passing. The count may never 
 - D13 GA4 conflicts with `docs/seo/analytics-decision.md` (no vendor until the owner decides). The adapter is built but loads nothing until the owner sets the ID; a privacy policy comes first.
 - D14 New patients. The claim is in dozens of sentences and one page's topic, so the flag drives the shared parts and a test lists every page to rewrite if the flag is turned off.
 - D15 `seo-schema`, `seo-sitemap`, `seo-images`: checklists applied by hand (see D7). Schema checked against the schema.org vocabulary with `npm run validate:schema`: pass. validator.schema.org itself needs a public URL, so it is a post-deploy step.
+- D16 FAQ count. The plan asks for 4 to 6 per page. Eight live pages already have more (7 to 11) and an existing test needs at least eight on key pages, so no answer was removed. 4 is the minimum everywhere; the exceptions are listed in `site-content.test.ts`.
+- D17 `/primary-care-sacramento` may split primary care searches with `/`, which already shows for them; earlier notes in `docs/` rejected a separate page for that reason. Built because the plan requires it. If `/` loses primary care impressions by day 28, redirect the page to `/`. The old `/service/primary-care` redirect still goes to `/`.
+- D18 Neighborhoods. Florin, Valley Hi and Meadowview have fewer than two checked facts each, so they are a section on the primary care page, not three pages.
+- D19 `/sports-physical-sacramento` stays held (404) until Dr. Panesar reviews it; a test checks the page as it will look when published.
+- D20 Provider stubs. No name is known for either provider, so there is no URL to create. The empty slots in `practice.ts` (`OTHER_CLINICIANS`) stand in for them.
+- D21 "Best" guide title. An existing test banned the word everywhere. It now exempts this one exact title, as the plan orders.
 
 ## NEXT
 
-- Phase 3: guide retarget, `/primary-care-sacramento`, 911 note, shared-text and similarity checks.
+- Phase 4: tests that keep aesthetics terms out of family medicine pages.

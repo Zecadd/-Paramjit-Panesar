@@ -25,8 +25,10 @@ describe('page titles and descriptions', () => {
   it('brand and physician pages carry the brand suffix; the others end in a differentiator (3 Dec 2026)', () => {
     // Google shows the site name above each result, so the payment, language and contact pages spend the suffix on
     // what a searcher compares instead. The head phrase before " | " or ": " is unchanged on every protected page.
-    const branded = ['/', '/new-patients', '/family-physician-elk-grove', '/dr-paramjit-panesar-md', '/choosing-a-family-doctor-sacramento', '/faq'];
+    const branded = ['/', '/new-patients', '/family-physician-elk-grove', '/dr-paramjit-panesar-md', '/primary-care-sacramento', '/faq'];
     for (const page of PAGES) {
+      // The guide's title needs all 60 characters for the search it names (SEO_PLAN.md, Phase 3), so it has no suffix.
+      if (page.path === '/choosing-a-family-doctor-sacramento') continue;
       if (branded.includes(page.path)) expect(page.title.endsWith(`| ${BRAND.name}`), page.path).toBe(true);
       else expect(page.title, page.path).toMatch(/ \| (Open Saturdays|New Patients Welcome|Self-Pay Visits|Apollo Physicians)$|: Medi-Cal, Medicare$/);
     }

@@ -1052,6 +1052,14 @@ export const SPORTS_PHYSICAL: PageContent = {
       ],
     },
     {
+      id: 'school-forms',
+      heading: 'School forms in Elk Grove and Sacramento',
+      paragraphs: [
+        'Each school or league sets its own rules, so ask the coach or athletics office for the current form before you book.',
+        'Elk Grove Unified schools use an online Athletic Clearance, which has to be finished before tryouts. The physical form is uploaded there, and it needs a stamp from the physician’s office. Ask for the stamp before you leave the visit.',
+      ],
+    },
+    {
       id: 'during-the-visit',
       heading: 'What happens during the visit',
       clinical: true,
@@ -1105,6 +1113,10 @@ export const SPORTS_PHYSICAL: PageContent = {
       question: 'Where can I get a sports physical near Elk Grove?',
       answer: `Elk Grove families can get a school or sports physical at Apollo Physicians, ${OFFICE.street}, in South Sacramento. Google Maps shows ${DRIVE} by car from Elk Grove ZIP codes 95758 and 95624 with usual traffic. Call ${CALL} to book and bring the form.`,
     },
+  ],
+  sources: [
+    { label: 'American Academy of Family Physicians: sports physical recommendations', href: 'https://www.aafp.org/afp/2020/0601/p692' },
+    { label: 'Elk Grove Unified athletics', href: 'https://blogs.egusd.net/athletics/' },
   ],
 };
 
@@ -1199,13 +1211,120 @@ export const WELL_CHILD: PageContent = {
 };
 
 /* -------------------------------------------------------------------------------------------------
+ * Primary care (not health information: how to book, get assigned and reach the office). It also holds the
+ * neighborhood section: Florin, Valley Hi and Meadowview have too few checked facts of their own for separate pages.
+ * ----------------------------------------------------------------------------------------------- */
+
+export const PRIMARY_CARE_DIRECT_ANSWER = `If you need a primary care doctor in Sacramento, Apollo Physicians offers family medicine with ${DOC}, a board-certified family physician. One doctor handles your checkups, physicals, vaccinations and ongoing conditions, at an office next to ${LOCATION.highway}. Call ${CALL} to confirm your plan and book a first visit.`;
+
+export const PRIMARY_CARE: PageContent = {
+  h1: 'Primary Care Doctor in Sacramento',
+  eyebrow: 'Primary care',
+  blocks: [
+    {
+      id: 'reasons-to-book',
+      heading: 'What to book, and what to have ready',
+      table: {
+        caption: 'Common reasons people call for primary care, and how to ask for the visit',
+        head: ['Why you are calling', 'What to ask for', 'Have ready'],
+        rows: [
+          ['A yearly checkup', 'An annual physical', 'A medicine list and any recent test results'],
+          ['A school, sports or work form', 'A physical for a form. For a child, ask whether the office sees that age', 'The form, with your own section filled in'],
+          ['Vaccines', 'Which vaccines the office can give at your visit', 'Your vaccine record, if you have one'],
+          ['Diabetes or high blood pressure', 'An ongoing care visit', 'Your medicines and the name of any other doctor you see'],
+          ['A visit from home', 'Telemedicine. You need to be in California', 'A private place to talk and a working phone or camera'],
+        ],
+      },
+      links: [
+        { label: 'What happens at an annual physical', href: '/annual-physical-sacramento' },
+        { label: 'All family medicine services', href: '/services' },
+      ],
+    },
+    {
+      id: 'name-your-pcp',
+      heading: 'How to name Dr. Panesar as your PCP',
+      paragraphs: ['PCP is short for primary care physician. Some health plans print a PCP name on your card, and that name decides which office you can use. If yours does, change it before your first visit.'],
+      steps: [
+        'Look at your insurance card for a PCP name, a medical group or the letters HMO.',
+        'If a PCP is listed, call member services and ask to change it to Dr. Paramjit Panesar at Apollo Physicians.',
+        'Ask for the date the change starts, and write it down.',
+        `Call ${CALL} with your plan name, and book a visit on or after that date.`,
+      ],
+      links: [
+        { label: 'Check your insurance plan', href: '/insurance-accepted' },
+        { label: 'Changing your doctor in a Medi-Cal plan', href: '/medi-cal-doctor-sacramento' },
+      ],
+    },
+    {
+      id: 'specialists',
+      heading: 'Primary care first, or straight to a specialist?',
+      paragraphs: [
+        'It depends on your plan. HMO plans usually want you to see your primary care doctor first and get a referral. Original Medicare does not ask for a referral in most cases. PPO plans often let you choose, though the price can differ.',
+        'Your plan sets these rules, not the doctor’s office. Member services can tell you whether a referral is needed before you book with a specialist.',
+      ],
+      links: [{ label: 'Visits with Original Medicare or Medicare Advantage', href: '/medicare-doctor-sacramento' }],
+    },
+    {
+      id: 'neighborhoods',
+      heading: 'Neighborhoods we serve',
+      paragraphs: [
+        `Florin, Valley Hi and Meadowview are all served from the one Apollo Physicians office, at ${ADDRESS}. So are Parkway, Laguna and the rest of South Sacramento. There is no branch office in any of these neighborhoods.`,
+        `The office is next to ${LOCATION.highway} and about ${LOCATION.hospitalDistance} from ${LOCATION.nearHospital}, which is a useful landmark if you are new to the area. For a drive time, open the directions link and enter your own address.`,
+        'Coming from farther south? Elk Grove has its own page, with routes from each ZIP code.',
+      ],
+      links: [
+        { label: 'Map, hours and directions', href: '/contact' },
+        { label: 'Driving in from Elk Grove', href: '/family-physician-elk-grove' },
+      ],
+    },
+    {
+      id: 'still-deciding',
+      heading: 'Still comparing doctors?',
+      paragraphs: [
+        'Take your time. The guide to choosing a family doctor lists what to check about any office, with a free lookup for board certification. If you want a visit in Punjabi or Hindi, say so when you book.',
+      ],
+      links: [
+        { label: 'Checklist for choosing a family doctor', href: '/choosing-a-family-doctor-sacramento' },
+        { label: 'Visits in Punjabi and Hindi', href: '/punjabi-hindi-speaking-doctor-sacramento' },
+      ],
+    },
+  ],
+  faqs: [
+    {
+      question: 'How do I get a primary care doctor in Sacramento?',
+      answer: `Pick a doctor who takes your plan, ask the plan whether a primary care physician has to be named, then book a first visit. At Apollo Physicians in South Sacramento that doctor is ${DOC}. Call ${CALL} with your plan name, and the office will tell you what to do next.`,
+    },
+    {
+      question: 'Does my health plan have to approve a new primary care physician?',
+      answer: `Sometimes. HMO and Medi-Cal managed care plans usually keep a primary care physician on file, so ask the plan to change it to Dr. Panesar at Apollo Physicians and ask when the change starts. Plans without an assigned doctor skip that step. Member services can say which kind you have.`,
+    },
+    {
+      question: 'Does Apollo Physicians see patients from Florin, Valley Hi and Meadowview?',
+      answer: `Yes. Patients from Florin, Valley Hi and Meadowview come to the Apollo Physicians office at ${OFFICE.street}, next to ${LOCATION.highway}. It is the only office, so every in-person visit happens there. Call ${CALL} to book, or open the directions link to check the drive from your address.`,
+    },
+    {
+      question: 'Can a primary care visit be done by telemedicine?',
+      answer: `Some can. Apollo Physicians offers telemedicine to patients who are in California at the time of the visit. Anything that needs a physical exam happens at the South Sacramento office. Call ${CALL} and say why you need the visit, and the office can tell you which kind fits.`,
+    },
+    {
+      question: 'What should I say when I call for a primary care appointment?',
+      answer: `Say that you are new to Apollo Physicians, give your exact plan name or say you will pay for yourself, and explain the reason for the visit in a sentence. Mention the language you prefer. Then ask for the next opening with ${DOC}, and what to bring.`,
+    },
+  ],
+  sources: [
+    { label: 'American Academy of Family Physicians: what primary care is', href: 'https://www.aafp.org/about/policies/primary-care' },
+    VERIFY_LINKS.medicare,
+  ],
+};
+
+/* -------------------------------------------------------------------------------------------------
  * Choosing a family doctor (not health information: a checklist with the practice's own facts)
  * ----------------------------------------------------------------------------------------------- */
 
-export const CHOOSE_DOCTOR_DIRECT_ANSWER = `To compare family physicians in Sacramento, check five things: board certification, whether the office takes your insurance, how soon you can be seen, how easy the office is to reach, and what recent patient reviews say. Apollo Physicians lists its own answer to each below, with links to check them yourself.`;
+export const CHOOSE_DOCTOR_DIRECT_ANSWER = `To choose a family doctor in Sacramento, check five things: board certification, whether the office takes your insurance, how soon you can be seen, how easy the office is to reach, and what recent patient reviews say. Apollo Physicians lists its own answer to each below, with links to check them yourself.`;
 
 export const CHOOSE_DOCTOR: PageContent = {
-  h1: 'How to Compare Family Physicians in Sacramento',
+  h1: 'How to Choose a Family Doctor in Sacramento',
   eyebrow: 'A checklist for choosing a family doctor',
   blocks: [
     {
@@ -1303,6 +1422,8 @@ export const CHOOSE_DOCTOR: PageContent = {
   ],
   sources: [
     { label: VERIFY_LINKS.certification.label, href: VERIFY_LINKS.certification.href },
+    { label: 'National Institute on Aging: how to choose a doctor you can talk to', href: 'https://www.nia.nih.gov/health/medical-care-and-appointments/how-choose-doctor-you-can-talk' },
+    { label: 'Medicare.gov: find and compare doctors', href: 'https://www.medicare.gov/care-compare/' },
   ],
 };
 

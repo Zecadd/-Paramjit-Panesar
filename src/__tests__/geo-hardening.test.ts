@@ -36,6 +36,7 @@ const PAGE_FAQS: Record<PageKey, readonly FaqItem[]> = {
   languages: content.LANGUAGES_PAGE.faqs,
   sportsPhysical: content.SPORTS_PHYSICAL.faqs,
   wellChild: content.WELL_CHILD.faqs,
+  primaryCare: content.PRIMARY_CARE.faqs,
   chooseDoctor: content.CHOOSE_DOCTOR.faqs,
   contact: content.CONTACT.faqs,
   faq: content.FAQ_HUB.faqs,

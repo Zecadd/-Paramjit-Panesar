@@ -8,7 +8,7 @@ import { JsonLd } from '@/components/ui/JsonLd';
 import { PageHero } from '@/components/ui/PageHero';
 import { Section } from '@/components/ui/Section';
 import { FaqList } from '@/components/page/FaqList';
-import { NOT_MEDICAL_ADVICE, type PageContent } from '@/data/content';
+import type { PageContent } from '@/data/content';
 import { BREADCRUMBS } from '@/data/navigation';
 import { CLINICAL_REVIEW, livePages, PAGE_META, reviewedOnLabel, type PageKey } from '@/data/pages';
 import { PROVIDER } from '@/data/practice';
@@ -175,11 +175,10 @@ export function ContentPage({ pageKey, content, directAnswer, afterOpening, befo
           <p className="max-w-3xl text-navy-800">
             Medical review: {CLINICAL_REVIEW.reviewer}. Last reviewed: {reviewed ?? 'not yet reviewed'}.
           </p>
-          <p className="mt-3 max-w-3xl text-sm text-navy-700">{NOT_MEDICAL_ADVICE}</p>
         </Section>
       ) : null}
 
-      <Section headingId={`${pageKey}-next-heading`} title="Next steps" tone={clinical ? 'default' : 'muted'} className="!py-10 md:!py-12">
+      <Section headingId={`${pageKey}-next-heading`} title="Next steps" tone={clinical ? 'default' : 'muted'} className="!py-10 md:!py-12" boilerplate>
         <ul className="flex flex-wrap gap-x-6">
           {NEXT_STEPS.filter((step) => step.key !== pageKey && livePaths.has(PAGE_META[step.key].path)).map((step) => (
             <li key={step.key}>

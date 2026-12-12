@@ -27,6 +27,8 @@ import {
   WELL_CHILD_DIRECT_ANSWER,
   CHOOSE_DOCTOR,
   CHOOSE_DOCTOR_DIRECT_ANSWER,
+  PRIMARY_CARE,
+  PRIMARY_CARE_DIRECT_ANSWER,
 } from '@/data/content';
 import {
   ELK_GROVE_CHOOSING_ANSWER,
@@ -62,6 +64,7 @@ const ALL_SETS = [
   ['languages', LANGUAGES_PAGE.faqs],
   ['sports-physical', SPORTS_PHYSICAL.faqs],
   ['well-child', WELL_CHILD.faqs],
+  ['primary-care', PRIMARY_CARE.faqs],
   ['choose-doctor', CHOOSE_DOCTOR.faqs],
 ] as const;
 
@@ -83,6 +86,7 @@ const DIRECT_ANSWERS = [
   ['languages', SEARCH_SNIPPETS.languages.opening],
   ['sports-physical', SPORTS_PHYSICAL_DIRECT_ANSWER],
   ['well-child', WELL_CHILD_DIRECT_ANSWER],
+  ['primary-care', PRIMARY_CARE_DIRECT_ANSWER],
   ['choose-doctor', CHOOSE_DOCTOR_DIRECT_ANSWER],
 ] as const;
 

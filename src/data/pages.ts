@@ -82,7 +82,7 @@ export const PAGE_META = {
   },
   services: {
     path: '/services',
-    lastModified: '2026-12-03',
+    lastModified: '2026-12-12',
     title: 'Family Medicine Services in Sacramento | Open Saturdays',
     description: `Physicals, vaccinations, and diabetes and blood pressure care in South Sacramento. Saturday hours and telemedicine across California. Call ${PHONES.main.display}.`,
     clinical: true,
@@ -129,9 +129,15 @@ export const PAGE_META = {
     title: 'Punjabi/Hindi-Speaking Doctor Sacramento | Open Saturdays',
     description: `Family doctor who speaks Punjabi, Hindi and English in South Sacramento, near Elk Grove. Board certified, new patients, open Saturdays. Call ${PHONES.main.display}.`,
   },
+  primaryCare: {
+    path: '/primary-care-sacramento',
+    lastModified: '2026-12-12',
+    title: 'Primary Care Doctor in Sacramento, CA | Apollo Physicians',
+    description: `Need a primary care doctor in Sacramento? How to name Dr. Panesar as your PCP, what to book and bring, and the neighborhoods we serve. Call ${PHONES.main.display}.`,
+  },
   sportsPhysical: {
     path: '/sports-physical-sacramento',
-    lastModified: '2026-11-14',
+    lastModified: '2026-12-12',
     title: 'Sports Physical in Sacramento, CA | Apollo Physicians',
     description: `School and sports physical forms completed in South Sacramento by Dr. Paramjit Panesar, MD. What to bring and how to book online. Please call ${PHONES.main.display}.`,
     clinical: true,
@@ -148,11 +154,10 @@ export const PAGE_META = {
   chooseDoctor: {
     path: '/choosing-a-family-doctor-sacramento',
     lastModified: '2026-12-12',
-    // The page for "best family physicians Sacramento" searches (docs/APOLLO_KEYWORD_URL_MAPPING.md). Plural and
-    // "compare" match that comparison intent without saying "best" (banned by claims-guard.test.ts), and keep the
-    // singular "Family Physician in Sacramento" for the home page alone.
-    title: 'Compare Family Physicians in Sacramento | Apollo Physicians',
-    description: `Compare family physicians in Sacramento: board certification, insurance, languages, hours and reviews, with Apollo Physicians' facts. Call ${PHONES.main.display}.`,
+    // The page for "best family physician in Sacramento" searches. This title is the only place the site says "best":
+    // it names the search, and the page answers it with criteria anyone can check (claims-guard.test.ts exempts it alone).
+    title: 'How to Choose the Best Family Physician in Sacramento',
+    description: `To choose a family doctor in Sacramento, check board certification, insurance, location, hours and languages. Use this free checklist or call ${PHONES.main.display}.`,
   },
   contact: {
     path: '/contact',

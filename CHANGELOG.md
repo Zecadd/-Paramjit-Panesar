@@ -35,3 +35,25 @@ Home title note (13 Dec 2026): Home title changed from the live "Family Physicia
 - **Share images** redrawn for `/`, `/medicare-doctor-sacramento` and `/faq` to match their titles.
 - **Tests.** `site-html.test.ts` checks the finished HTML of every page. Pins updated on purpose for the changes above: home title, plan list, `/llms.txt` link format, 48px bar.
 - The old `scripts/verify-day*.mjs` scripts compare the live site with November and early December copy, so they will report these changes as differences.
+
+## Phase 3: stronger pages (13 Dec 2026)
+
+### Titles, H1s and openings
+
+| Page | Item | Old | New | Reason |
+|---|---|---|---|---|
+| `/choosing-a-family-doctor-sacramento` | Title | Compare Family Physicians in Sacramento \| Apollo Physicians | How to Choose the Best Family Physician in Sacramento | Names the search it answers. The only place the site says "best" |
+| same | H1 | How to Compare Family Physicians in Sacramento | How to Choose a Family Doctor in Sacramento | Plan wording |
+| same | Opening | "To compare family physicians in Sacramento, check five things: ..." | "To choose a family doctor in Sacramento, check five things: ..." | Matches the H1 |
+| same | Meta description | "Compare family physicians in Sacramento: ..." | "To choose a family doctor in Sacramento, check board certification, ..." | Answer first |
+| same | Breadcrumb, footer label | Compare family physicians | Choosing a family doctor; How to choose a family doctor | Match the H1 |
+
+### New and changed
+
+- **New page `/primary-care-sacramento`**: what to book, naming Dr. Panesar as a PCP, referrals by plan type, "Neighborhoods we serve" (Florin, Valley Hi, Meadowview) and 5 FAQs. In the sitemap, footer, `/llms.txt` and home page.
+- **Guide**: sources from the National Institute on Aging and Medicare.gov.
+- **911 note**: one shared component at the end of every page (was on health pages only).
+- **Home**: the "Looking for a family doctor near you in South Sacramento?" line is gone, because the opening now says it.
+- **`/services`**: "his credentials" is now "the doctor's credentials".
+- **`/sports-physical-sacramento`** (still held, answers 404): school form section and two sources added for the doctor's review.
+- **Tests**: `site-content.test.ts` covers uniqueness, FAQs, the 911 note, similarity, word floor, citations, wording, distances and held pages. The superiority-word test exempts the guide's exact title and nothing else.

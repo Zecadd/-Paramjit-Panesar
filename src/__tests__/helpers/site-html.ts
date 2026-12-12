@@ -17,6 +17,7 @@ import * as newPatients from '@/app/new-patients/page';
 import * as nivano from '@/app/nivano-physicians-doctor-sacramento/page';
 import * as home from '@/app/page';
 import * as languages from '@/app/punjabi-hindi-speaking-doctor-sacramento/page';
+import * as primaryCare from '@/app/primary-care-sacramento/page';
 import * as services from '@/app/services/page';
 import * as sportsPhysical from '@/app/sports-physical-sacramento/page';
 import * as wellChild from '@/app/well-child-exam-sacramento/page';
@@ -29,7 +30,7 @@ import { PAGE_META, type PageKey } from '@/data/pages';
 
 const ROUTES: Record<PageKey, { default: ComponentType; metadata: Metadata }> = {
   home, newPatients, annualPhysical, elkGrove, panesar, services, insurance, medicare, selfPay, mediCal, nivano, languages,
-  sportsPhysical, wellChild, chooseDoctor, contact, faq,
+  primaryCare, sportsPhysical, wellChild, chooseDoctor, contact, faq,
 };
 
 export interface SitePage {

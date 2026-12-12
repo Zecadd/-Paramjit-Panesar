@@ -35,7 +35,8 @@ const PAGES = [
   ['languages', 'Punjabi/Hindi-Speaking Doctor Sacramento'],
   ['sportsPhysical', 'Sports Physical in Sacramento, CA'],
   ['wellChild', 'Well-Child Exam in Sacramento, CA'],
-  ['chooseDoctor', 'Compare Family Physicians in Sacramento'],
+  ['primaryCare', 'Primary Care Doctor in Sacramento, CA'],
+  ['chooseDoctor', 'How to Choose the Best Family Physician in Sacramento'],
   ['contact', 'Contact and Directions in Sacramento'],
   ['faq', 'Common Patient Questions, Sacramento'],
 ];

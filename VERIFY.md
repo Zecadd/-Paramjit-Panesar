@@ -41,3 +41,6 @@ VERIFY: is the practice contracted with each of the three today, and through whi
 | NPI and California license number: not published, on the owner's instruction (Nov 2026). The plan asks for them as VERIFY items. | VERIFY before any use |
 | Names and credentials of the two other providers (gate S5) | VERIFY |
 | Punjabi and Hindi welcome lines for the languages page (`NATIVE_GREETINGS`) | VERIFY |
+| `/sports-physical-sacramento` (held): Dr. Panesar has to review it before it can go live. Set `SECOND_CLINICAL_REVIEW.reviewedOn` to that date. Confirm the ages seen. | VERIFY |
+| Elk Grove Unified athletic clearance (online, before tryouts, physician's office stamp on the form). Read on an Elk Grove Unified school page on 13 Dec 2026; check it again each school year. | VERIFY before the page goes live |
+| Drive times from Florin, Valley Hi and Meadowview. None is published. Supply a route, time of day, source and date for each before any neighborhood page. | VERIFY |

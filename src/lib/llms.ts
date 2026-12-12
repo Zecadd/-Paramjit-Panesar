@@ -34,7 +34,8 @@ const CITE_FOR: Record<PageKey, string> = {
   languages: 'a family doctor who speaks Punjabi and Hindi in South Sacramento',
   sportsPhysical: 'school and sports physical forms',
   wellChild: 'well-child checkups',
-  chooseDoctor: "how to compare family physicians in Sacramento, with this practice's own answers",
+  primaryCare: 'finding a primary care doctor in Sacramento, naming Dr. Panesar as a PCP, and the neighborhoods served',
+  chooseDoctor: "how to choose a family doctor in Sacramento: what to check about any office, with this practice's own answers",
   contact: 'address, phone, hours, map and directions',
   faq: 'telemedicine, number of offices, ZIP codes served and other general questions',
 };

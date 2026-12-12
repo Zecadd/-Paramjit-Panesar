@@ -33,7 +33,7 @@ export function PageHero({ title, subtitle, eyebrow, afterSubtitle, children }: 
           </p>
         ) : null}
         {afterSubtitle}
-        {children ? <div className="mt-8 flex flex-wrap gap-3">{children}</div> : null}
+        {children ? <div data-boilerplate className="mt-8 flex flex-wrap gap-3">{children}</div> : null}
         <VisitBadges />
       </Container>
     </div>

@@ -54,6 +54,12 @@ function strings(value: unknown): string[] {
 
 const contentStrings = Object.values(content).flatMap(strings);
 
+/**
+ * The one title allowed to say "best" (SEO_PLAN.md, Phase 3): it names the search, and the page answers with criteria
+ * anyone can check. Only this exact string is exempt, wherever the title is printed; every other string is still scanned.
+ */
+const GUIDE_TITLE = 'How to Choose the Best Family Physician in Sacramento';
+
 const dataStrings = [
   ...Object.values(PAGE_META).flatMap((p) => [p.title, p.description]),
   ...Object.values(SEARCH_SNIPPETS).flatMap((p) => [p.description, p.opening]),
@@ -67,7 +73,7 @@ const dataStrings = [
   ...[...HOME_FAQS, ...ELK_GROVE_FAQS, ...PANESAR_FAQS].flatMap((f) => [f.question, f.answer]),
   ...contentStrings,
   buildLlmsTxt(),
-];
+].map((s) => s.replace(GUIDE_TITLE, ''));
 
 const jsxStrings = files('src')
   .filter((f) => /\.tsx$/.test(f) && !f.includes('__tests__'))

@@ -60,17 +60,18 @@ describe('pages that already rank keep their targeting', () => {
   });
 });
 
-describe('the comparison guide answers "best family physicians Sacramento" searches without a "best" claim', () => {
-  it('targets the plural comparison wording in the title, H1, crumb and first answer', () => {
-    expect(PAGE_META.chooseDoctor.title).toBe('Compare Family Physicians in Sacramento | Apollo Physicians');
-    expect(CHOOSE_DOCTOR.h1).toBe('How to Compare Family Physicians in Sacramento');
-    expect(BREADCRUMBS.chooseDoctor[1].name).toBe('Compare family physicians');
-    expect(CHOOSE_DOCTOR_DIRECT_ANSWER.startsWith('To compare family physicians in Sacramento')).toBe(true);
+describe('the guide answers "best family physician in Sacramento" searches without a "best" claim', () => {
+  it('names the search in the title, and how to choose in the H1, crumb and first answer (P3-8)', () => {
+    expect(PAGE_META.chooseDoctor.title).toMatch(/best family physician in sacramento/i);
+    expect(PAGE_META.chooseDoctor.title.length).toBeLessThanOrEqual(60);
+    expect(CHOOSE_DOCTOR.h1).toBe('How to Choose a Family Doctor in Sacramento');
+    expect(BREADCRUMBS.chooseDoctor[1].name).toBe('Choosing a family doctor');
+    expect(CHOOSE_DOCTOR_DIRECT_ANSWER.startsWith('To choose a family doctor in Sacramento')).toBe(true);
   });
 
-  it('does not compete with the home page for the singular "Family Physician in Sacramento"', () => {
-    expect(PAGE_META.chooseDoctor.title).not.toContain('Family Physician in Sacramento');
-    expect(CHOOSE_DOCTOR.h1).not.toContain('Family Physician in Sacramento');
+  it('is framed as a how-to, so it does not compete with the home page', () => {
+    expect(PAGE_META.chooseDoctor.title.startsWith('How to Choose')).toBe(true);
+    expect(PAGE_META.home.title).not.toMatch(/best|choose/i);
   });
 
   it('covers what people comparing doctors look for: hours, reviews and where ratings appear', () => {

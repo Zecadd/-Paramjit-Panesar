@@ -128,10 +128,11 @@ describe('after the owner sets the review date', () => {
 });
 
 describe('every health page names its reviewer', () => {
-  it('shows the "not medical advice" line, the reviewer and the date placeholder logic in the template', async () => {
+  it('shows the reviewer and the date placeholder logic in the template, and the "not medical advice" line from the layout', async () => {
     const { readFileSync } = await import('node:fs');
     const template = readFileSync('src/components/page/ContentPage.tsx', 'utf8');
-    expect(template).toContain('NOT_MEDICAL_ADVICE');
+    expect(readFileSync('src/app/layout.tsx', 'utf8')).toContain('<EmergencyNote />');
+    expect(readFileSync('src/components/page/EmergencyNote.tsx', 'utf8')).toContain('{NOT_MEDICAL_ADVICE}');
     expect(template).toContain('CLINICAL_REVIEW.reviewer');
     expect(template).toContain('Last reviewed');
     for (const route of CLINICAL_PATHS.map((path) => path.slice(1))) {
