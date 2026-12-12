@@ -42,3 +42,9 @@ docs/raw-exports/
 docs/stage-0-preflight.*
 docs/stage-a-*
 docs/seo-geo-aeo/
+
+# SEO sprint 2026-12: the plan quotes Search Console positions and this repository is public; raw tool output stays local
+SEO_PLAN.md
+/reports/
+*.docx
+docs/APOLLO_GSC_DEEP_AUDIT.md

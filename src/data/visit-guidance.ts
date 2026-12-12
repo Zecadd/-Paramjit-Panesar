@@ -81,7 +81,7 @@ export const SERVICES_SUMMARY: readonly { title: string; scope: string; detail?:
 export const ELK_GROVE_ROUTES = [
   { zip: '95624', route: `About ${ELK_GROVE_DRIVE.minutes} minutes via ${ELK_GROVE_DRIVE.routeFrom95624} (6.8 miles).` },
   { zip: '95757', route: 'Use the directions link for an estimate from your starting address.' },
-  { zip: '95758', route: `About ${ELK_GROVE_DRIVE.minutes} minutes via ${ELK_GROVE_DRIVE.routeFrom95758} (${ELK_GROVE_DRIVE.milesFrom95758} miles), or via ${ELK_GROVE_DRIVE.altRouteFrom95758} (6.2 miles).` },
+  { zip: '95758', route: `About ${ELK_GROVE_DRIVE.minutes} minutes via ${ELK_GROVE_DRIVE.routeFrom95758} (${ELK_GROVE_DRIVE.milesFrom95758} miles), or via ${ELK_GROVE_DRIVE.altRouteFrom95758}.` },
 ] as const;
 
 export const ELK_GROVE_ROUTE_QUALIFICATION = `Route estimates from Google Maps in usual traffic, checked ${ELK_GROVE_DRIVE.checked}. Actual drive time depends on your starting point and traffic.`;
