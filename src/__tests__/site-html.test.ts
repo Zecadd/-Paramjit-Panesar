@@ -6,7 +6,7 @@ import { ACCEPTING_NEW_PATIENTS, INSURANCE_ACCEPTED, LANGUAGES_SENTENCE, MEDICAL
 import { BOOKING_URL, DIRECTIONS_URL, DISAMBIGUATION, OFFICE, OFFICE_HOURS, PHONES, absoluteUrl } from '@/data/site';
 import { buildEvent, classifyLink, emitEvent, registerAnalyticsSink } from '@/lib/analytics';
 import { formatHoursRow } from '@/lib/content-utils';
-import { GA4_CONFIG, ga4ClickSink, sendVital } from '@/lib/ga4';
+import { GA4_CONFIG, ga4ClickSink, sendPageView, sendVital } from '@/lib/ga4';
 import { buildLlmsTxt } from '@/lib/llms';
 import { buildLlmsFullTxt } from '@/lib/llms-full';
 import { hrefs, renderSitePage, tagTexts, textLines, toText } from './helpers/site-html';
@@ -126,6 +126,15 @@ describe('call and booking clicks reach Google Analytics without personal data (
     const gtag = vi.fn();
     sendVital(gtag, { name: 'CLS', value: 0.0123, rating: 'good' }, '/');
     expect(gtag.mock.calls[0]?.[2]).toMatchObject({ page_path: '/', value: 12 });
+  });
+
+  it('replaces the address and referrer Google would add by itself, so no query string is sent with any event', () => {
+    const gtag = vi.fn();
+    sendPageView(gtag, 'https://www.apollophysicians.com', '/contact', 'https://example.com/?name=Jane&symptom=x');
+    expect(gtag.mock.calls).toEqual([
+      ['set', { page_location: 'https://www.apollophysicians.com/contact', page_referrer: 'https://example.com' }],
+      ['event', 'page_view', { page_path: '/contact' }],
+    ]);
   });
 
   it('loads no Google script in a build without NEXT_PUBLIC_GA_ID', () => {

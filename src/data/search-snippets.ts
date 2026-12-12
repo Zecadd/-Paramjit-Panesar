@@ -13,7 +13,7 @@ export const SEARCH_SNIPPETS = {
     opening: `Dr. Paramjit Panesar, MD, practices family medicine at Apollo Physicians, ${OFFICE.line}. Dr. Panesar speaks English, Punjabi, and Hindi with patients. The profile explains training and credentials. Call ${PHONES.main.display} to ask about a first visit, verify your plan, or schedule care at the office.`,
   },
   insurance: {
-    description: `Check insurance and payment options at Apollo Physicians. Have your exact plan and network name ready and call ${PHONES.main.display} before booking.`,
+    description: `Check insurance and payment options at Apollo Physicians in Sacramento. Have your exact plan and network name ready and call ${PHONES.main.display} before booking.`,
     opening: `Apollo Physicians helps patients check insurance for visits at ${OFFICE.street}, Sacramento. Have the exact plan and network name from your card ready. Call ${PHONES.main.display} before booking to ask whether the practice can see you under that plan. You can ask how visits without insurance are handled.`,
   },
   languages: {

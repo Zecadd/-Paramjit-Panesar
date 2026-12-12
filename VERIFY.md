@@ -43,4 +43,5 @@ VERIFY: is the practice contracted with each of the three today, and through whi
 | Punjabi and Hindi welcome lines for the languages page (`NATIVE_GREETINGS`) | VERIFY |
 | `/sports-physical-sacramento` (held): Dr. Panesar has to review it before it can go live. Set `SECOND_CLINICAL_REVIEW.reviewedOn` to that date. Confirm the ages seen. | VERIFY |
 | Elk Grove Unified athletic clearance (online, before tryouts, physician's office stamp on the form). Read on an Elk Grove Unified school page on 13 Dec 2026; check it again each school year. | VERIFY before the page goes live |
+| `https://benefitscal.com/`, linked from the insurance pages: it answered 403 to the link check and to a browser on 13 Dec 2026. Open it from a US connection. | VERIFY |
 | Drive times from Florin, Valley Hi and Meadowview. None is published. Supply a route, time of day, source and date for each before any neighborhood page. | VERIFY |

@@ -11,11 +11,11 @@ Short running log for the sprint in `SEO_PLAN.md` (local file, untracked). Claud
 | 2 Home page and technical | DONE | see `git log` | 13 Dec 2026 |
 | 3 Strengthen pages | DONE | see `git log` | 13 Dec 2026 |
 | 4 Separate aesthetics | DONE (P4-2, P4-4 have no page to test, see D2) | see `git log` | 13 Dec 2026 |
-| 5 Linking, local, reviews, QA, handoff | IN PROGRESS | | |
+| 5 Linking, local, reviews, QA, handoff | DONE | see `git log` | 13 Dec 2026 |
 
 States: NOT STARTED, IN PROGRESS, DONE (all Done-when IDs passed), BLOCKED (name the gate or item).
 
-Test baseline (Phase 0): 383 passing. Current: 629 passing. The count may never drop.
+Test baseline (Phase 0): 383 passing. Current: 666 passing. The count may never drop.
 
 ## DECISIONS
 
@@ -40,7 +40,11 @@ Test baseline (Phase 0): 383 passing. Current: 629 passing. The count may never 
 - D19 `/sports-physical-sacramento` stays held (404) until Dr. Panesar reviews it; a test checks the page as it will look when published.
 - D20 Provider stubs. No name is known for either provider, so there is no URL to create. The empty slots in `practice.ts` (`OTHER_CLINICIANS`) stand in for them.
 - D21 "Best" guide title. An existing test banned the word everywhere. It now exempts this one exact title, as the plan orders.
+- D22 P5-5. Vitest here has no browser, so axe runs in `scripts/verify-seo-geo.mjs` (headless Chrome) on every page: 0 critical or serious issues.
+- D23 External links. All answer 200 except benefitscal.com and certificationmatters.org, which refuse automated requests (403). The certification page opens in a browser. benefitscal.com refused the browser here too, so it is **not verified**: open it from a US connection.
+- D24 `local-seo-audit` checklist applied by hand to the on-site part: name, address and phone as text, `tel:` links, map, LocalBusiness subtype, `areaServed`, `geo` and hours are all present. The off-site part is `OFFSITE_CHECKLIST.md`. `localseodata-tool` skipped (D7).
+- D25 The "Book online" target is the CHCA home page, which an earlier check found has no booking form. Left unchanged (the plan protects the booking link); it is the first item in `DEPLOY_CHECKLIST.md`.
 
 ## NEXT
 
-- Phase 5: linking, reviews, checklists, link and accessibility checks, Lighthouse.
+- Owner: work through `DEPLOY_CHECKLIST.md`, then `OFFSITE_CHECKLIST.md`. After deploying, re-run the live audits and re-check on days 7, 14 and 28.

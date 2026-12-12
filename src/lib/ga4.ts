@@ -25,6 +25,15 @@ export function ga4ClickSink(gtag: Gtag): AnalyticsSink {
   return ({ name, path, placement }) => gtag('event', GA4_NAME[name], { page_path: path, placement });
 }
 
+/**
+ * Google's script adds the browser's full address and referrer to every event that does not name its own, query string
+ * included. `set` replaces both for all later events, clicks and web vitals as well, with the bare path and origin.
+ */
+export function sendPageView(gtag: Gtag, origin: string, path: string, referrer: string): void {
+  gtag('set', { page_location: `${origin}${path === 'other' ? '/other' : path}`, page_referrer: referrer ? new URL(referrer).origin : '' });
+  gtag('event', 'page_view', { page_path: path });
+}
+
 export interface Vital {
   name: string;
   value: number;

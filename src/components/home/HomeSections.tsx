@@ -1,5 +1,6 @@
 import Link from 'next/link';
-import { CheckCircle2, MapPin, Phone, Star, Stethoscope } from 'lucide-react';
+import { CheckCircle2, MapPin, Phone, Stethoscope } from 'lucide-react';
+import { ReviewButton, ReviewsSection } from '@/components/home/Reviews';
 import { FaqList } from '@/components/page/FaqList';
 import { ButtonLink } from '@/components/ui/Button';
 import { BookOnlineButton } from '@/components/ui/BookOnlineButton';
@@ -22,7 +23,7 @@ import {
   WHY_FAMILIES_CHOOSE,
 } from '@/data/practice';
 import { AREAS_SERVED, DIRECTIONS_URL, LOCATION, OFFICE, PHONES } from '@/data/site';
-import { mapsPlaceUrl, telHref } from '@/lib/utils';
+import { telHref } from '@/lib/utils';
 
 /** Cards that point visitors to the right next page. A card appears only when its page is live. */
 const HELP_CARDS: readonly { key: PageKey; title: string; text: string }[] = [
@@ -232,35 +233,14 @@ export function HomeSections() {
                 Call {PHONES.main.display}
               </ButtonLink>
               <BookOnlineButton />
+              <ReviewButton />
             </div>
           </div>
           <MapEmbed query={OFFICE.line} title={`Map of the Apollo Physicians office at ${OFFICE.line}`} />
         </div>
       </Section>
 
-      <Section id="reviews" headingId="home-reviews-heading" title="Patient reviews">
-        <div className="card flex max-w-3xl flex-col gap-3">
-          <p className="flex items-center gap-2 font-semibold text-navy-900">
-            <Star className="h-5 w-5 text-teal-700" aria-hidden="true" />
-            Read what patients say on Google
-          </p>
-          <p className="text-navy-800">
-            Patients share their experience on Google. Read the reviews there, and if you have been to the office you are welcome to leave one of your own. Reviews are
-            written by patients, and the office does not choose or edit them.
-          </p>
-          <p>
-            <a
-              href={mapsPlaceUrl(`Apollo Physicians, ${OFFICE.line}`)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-[44px] items-center font-semibold text-teal-800 hover:underline"
-            >
-              Read and write reviews on Google
-              <span className="sr-only"> (opens in a new tab)</span>
-            </a>
-          </p>
-        </div>
-      </Section>
+      <ReviewsSection />
 
       <FaqList idPrefix="home" faqs={HOME_FAQS} tone="muted" />
 

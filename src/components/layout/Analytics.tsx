@@ -4,7 +4,7 @@ import { usePathname } from 'next/navigation';
 import { useReportWebVitals } from 'next/web-vitals';
 import { useCallback, useEffect, useRef } from 'react';
 import { registerAnalyticsSink, visitorOptedOut } from '@/lib/analytics';
-import { GA4_CONFIG, ga4ClickSink, sendVital, type Gtag, type Vital } from '@/lib/ga4';
+import { GA4_CONFIG, ga4ClickSink, sendPageView, sendVital, type Gtag, type Vital } from '@/lib/ga4';
 
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
 
@@ -38,7 +38,7 @@ function Ga4({ id, knownPaths }: { id: string; knownPaths: readonly string[] }) 
   }, [id]);
 
   useEffect(() => {
-    if (!optedOut()) gtag('event', 'page_view', { page_path: path, page_location: `${window.location.origin}${path === 'other' ? '/other' : path}` });
+    if (!optedOut()) sendPageView(gtag, window.location.origin, path, document.referrer);
   }, [path]);
 
   // Stable on purpose: useReportWebVitals registers its observers again each time the callback changes.

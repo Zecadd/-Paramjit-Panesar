@@ -62,3 +62,11 @@ Home title note (13 Dec 2026): Home title changed from the live "Family Physicia
 
 - No page changed. `/service/hydrafacial` and `/service/injectables` are retired and keep answering 410.
 - **Tests**: `aesthetics-separation.test.ts` keeps those URLs out of every link, and their terms out of every title and H1.
+
+## Phase 5: links, reviews, checks and handoff (13 Dec 2026)
+
+- **Reviews (home page).** The "Patient reviews" block, which only linked to Google, is gone. A new section shows real reviews from `data/reviews.json` and stays hidden while that file is empty. "Leave a Google review" appears only when `NEXT_PUBLIC_GOOGLE_REVIEW_URL` is set.
+- **`/insurance-accepted` meta description:** "at Apollo Physicians" is now "at Apollo Physicians in Sacramento" (it was 139 characters, under the site's own minimum).
+- **Analytics.** Every event now sends the bare page address and the referring site only. Without this, Google's script would add the full address, query string included.
+- **Tests and scripts.** `linking-and-reviews.test.ts` covers links, footer and reviews. `verify-seo-geo.mjs` also runs axe on every page. `crawl-check.mjs --external` lists outbound links.
+- **New files.** `DEPLOY_CHECKLIST.md`, `OFFSITE_CHECKLIST.md`.
