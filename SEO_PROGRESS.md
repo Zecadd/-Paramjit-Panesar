@@ -10,12 +10,12 @@ Short running log for the sprint in `SEO_PLAN.md` (local file, untracked). Claud
 | 1 Audit | DONE | see `git log` | 13 Dec 2026 |
 | 2 Home page and technical | DONE | see `git log` | 13 Dec 2026 |
 | 3 Strengthen pages | DONE | see `git log` | 13 Dec 2026 |
-| 4 Separate aesthetics | IN PROGRESS | | |
-| 5 Linking, local, reviews, QA, handoff | NOT STARTED | | |
+| 4 Separate aesthetics | DONE (P4-2, P4-4 have no page to test, see D2) | see `git log` | 13 Dec 2026 |
+| 5 Linking, local, reviews, QA, handoff | IN PROGRESS | | |
 
 States: NOT STARTED, IN PROGRESS, DONE (all Done-when IDs passed), BLOCKED (name the gate or item).
 
-Test baseline (Phase 0): 383 passing. Current: 626 passing. The count may never drop.
+Test baseline (Phase 0): 383 passing. Current: 629 passing. The count may never drop.
 
 ## DECISIONS
 
@@ -43,4 +43,4 @@ Test baseline (Phase 0): 383 passing. Current: 626 passing. The count may never 
 
 ## NEXT
 
-- Phase 4: tests that keep aesthetics terms out of family medicine pages.
+- Phase 5: linking, reviews, checklists, link and accessibility checks, Lighthouse.

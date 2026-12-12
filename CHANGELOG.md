@@ -57,3 +57,8 @@ Home title note (13 Dec 2026): Home title changed from the live "Family Physicia
 - **`/services`**: "his credentials" is now "the doctor's credentials".
 - **`/sports-physical-sacramento`** (still held, answers 404): school form section and two sources added for the doctor's review.
 - **Tests**: `site-content.test.ts` covers uniqueness, FAQs, the 911 note, similarity, word floor, citations, wording, distances and held pages. The superiority-word test exempts the guide's exact title and nothing else.
+
+## Phase 4: aesthetics kept apart (13 Dec 2026)
+
+- No page changed. `/service/hydrafacial` and `/service/injectables` are retired and keep answering 410.
+- **Tests**: `aesthetics-separation.test.ts` keeps those URLs out of every link, and their terms out of every title and H1.
