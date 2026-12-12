@@ -1,7 +1,7 @@
 import type { ContentBlock } from '@/data/content';
 import { CLINICAL_REVIEW } from '@/data/pages';
-import { LANGUAGES_SENTENCE, PROVIDER, TELEMEDICINE, insuranceSentence } from '@/data/practice';
-import { BOOKING_URL, BRAND, OFFICE, OFFICE_HOURS, PHONES, type OfficeHoursRow } from '@/data/site';
+import { ACCEPTING_NEW_PATIENTS, CONFIRM_PLAN_LINE, LANGUAGES_SENTENCE, MEDICAL_GROUPS, PROVIDER, TELEMEDICINE, insuranceSentence } from '@/data/practice';
+import { BOOKING_URL, BRAND, DIRECTIONS_URL, OFFICE, OFFICE_HOURS, PHONES, type OfficeHoursRow } from '@/data/site';
 import type { FaqItem } from '@/types';
 
 /** True once Dr. Panesar has reviewed the health content, so clinical items may be shown. */
@@ -45,6 +45,7 @@ export function quickFacts(): QuickFact[] {
   const facts: QuickFact[] = [
     { label: 'Practice', value: `${BRAND.name}, a family medicine practice` },
     { label: 'Address', value: OFFICE.line, href: '/contact' },
+    { label: 'Directions', value: 'Open directions in Google Maps', href: DIRECTIONS_URL },
     { label: 'Phone', value: PHONES.main.display, href: `tel:${PHONES.main.tel}` },
   ];
   if (OFFICE_HOURS) facts.push({ label: 'Hours', value: OFFICE_HOURS.map(formatHoursRow).join('; ') });
@@ -52,10 +53,11 @@ export function quickFacts(): QuickFact[] {
     { label: 'Provider', value: PROVIDER.name, href: '/dr-paramjit-panesar-md' },
     { label: 'Languages', value: `Dr. Panesar speaks ${LANGUAGES_SENTENCE}`, href: '/punjabi-hindi-speaking-doctor-sacramento' },
     { label: 'Insurance', value: insuranceSentence(), href: '/insurance-accepted' },
+    { label: 'Medical groups and networks', value: `${MEDICAL_GROUPS.join(', ')} networks. ${CONFIRM_PLAN_LINE}` },
     { label: 'Appointments', value: BOOKING_URL ? 'Book online or by phone' : 'By phone', href: BOOKING_URL ?? undefined },
     { label: 'Telemedicine', value: TELEMEDICINE },
-    { label: 'New patients', value: 'Accepted', href: '/new-patients' },
   );
+  if (ACCEPTING_NEW_PATIENTS) facts.push({ label: 'New patients', value: 'Accepted', href: '/new-patients' });
   return facts;
 }
 

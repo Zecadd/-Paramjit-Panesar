@@ -30,7 +30,7 @@ import {
   type ContentBlock,
 } from '@/data/content';
 import { CLINICAL_REVIEW, PAGE_META, isLive, reviewedOnLabel, type PageKey } from '@/data/pages';
-import { ELK_GROVE_DIRECT_ANSWER, ELK_GROVE_FAQS, HOME_DIRECT_ANSWER, HOME_FAQS, PANESAR_DIRECT_ANSWER, PANESAR_FAQS } from '@/data/practice';
+import { ELK_GROVE_DIRECT_ANSWER, ELK_GROVE_FAQS, HOME_DIRECT_ANSWER, HOME_FAQS, NAMES_MEDICAL_GROUP, PANESAR_DIRECT_ANSWER, PANESAR_FAQS } from '@/data/practice';
 import { BOOKING_URL, BRAND, DISAMBIGUATION, absoluteUrl } from '@/data/site';
 import { quickFacts, visibleBlocks, visibleFaqs } from '@/lib/content-utils';
 import { searchOpening, visitGuidance } from '@/lib/llms-guidance';
@@ -91,7 +91,8 @@ export function buildLlmsFullTxt(): string {
     const meta = PAGE_META[key];
     if (!isLive(meta)) continue;
     const page = PAGE_TEXT[key];
-    const parts = [`## ${meta.title}\n\nURL: ${absoluteUrl(meta.path)}`, searchOpening(key) ?? page.directAnswer];
+    const heading = NAMES_MEDICAL_GROUP.test(meta.title) ? `${meta.title} (physician network)` : meta.title;
+    const parts = [`## ${heading}\n\nURL: ${absoluteUrl(meta.path)}`, searchOpening(key) ?? page.directAnswer];
     const guidance = visitGuidance(key);
     if (guidance) parts.push(`### ${guidance}`);
     for (const block of visibleBlocks(page.blocks ?? [])) parts.push(blockText(block));

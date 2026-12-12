@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
+import { Analytics } from '@/components/layout/Analytics';
 import { ClickTracker } from '@/components/layout/ClickTracker';
 import { Footer } from '@/components/layout/Footer';
 import { Header } from '@/components/layout/Header';
@@ -61,6 +62,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <Footer />
         <MobileCallBar />
         <ClickTracker knownPaths={KNOWN_PATHS} />
+        <Analytics knownPaths={KNOWN_PATHS} />
       </body>
     </html>
   );

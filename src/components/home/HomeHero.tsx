@@ -3,10 +3,10 @@ import { CheckCircle2, MapPin, Phone, Stethoscope } from 'lucide-react';
 import { ButtonLink } from '@/components/ui/Button';
 import { BookOnlineButton } from '@/components/ui/BookOnlineButton';
 import { InsurancePills } from '@/components/ui/InsurancePills';
-import { APPOINTMENT_AVAILABILITY, CREDENTIALS, PROVIDER } from '@/data/practice';
+import { ACCEPTING_NEW_PATIENTS, APPOINTMENT_AVAILABILITY, CREDENTIALS, PROVIDER } from '@/data/practice';
 import { SEARCH_SNIPPETS } from '@/data/search-snippets';
-import { OFFICE, PHONES } from '@/data/site';
-import { mapsDirectionsUrl, telHref } from '@/lib/utils';
+import { DIRECTIONS_URL, OFFICE, PHONES } from '@/data/site';
+import { telHref } from '@/lib/utils';
 
 /**
  * Home hero. The H1 is the target phrase for the home page, and the 40 to 60 word direct answer sits right
@@ -32,7 +32,7 @@ export function HomeHero() {
               Call {PHONES.main.display}
             </ButtonLink>
             <BookOnlineButton className="border-white bg-transparent text-white hover:bg-white/10" />
-            <ButtonLink href={mapsDirectionsUrl(OFFICE.line)} variant="outline" external className="border-white bg-transparent text-white hover:bg-white/10">
+            <ButtonLink href={DIRECTIONS_URL} variant="outline" external className="border-white bg-transparent text-white hover:bg-white/10">
               <MapPin className="h-5 w-5" aria-hidden="true" />
               Get directions
             </ButtonLink>
@@ -45,10 +45,12 @@ export function HomeHero() {
               <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-teal-300" aria-hidden="true" />
               <span>{APPOINTMENT_AVAILABILITY}</span>
             </li>
-            <li className="flex items-start gap-2">
-              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-teal-300" aria-hidden="true" />
-              <span>New patients welcome</span>
-            </li>
+            {ACCEPTING_NEW_PATIENTS ? (
+              <li className="flex items-start gap-2">
+                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-teal-300" aria-hidden="true" />
+                <span>New patients welcome</span>
+              </li>
+            ) : null}
           </ul>
         </div>
 

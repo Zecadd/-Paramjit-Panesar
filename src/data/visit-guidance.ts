@@ -25,11 +25,11 @@ export const PLAN_CHECKS = {
       guide: { href: PAGE_META.mediCal.path, label: 'Medi-Cal PCP assignment' },
     },
     {
-      label: 'IPA assignment (Nivano Physicians)',
-      check: 'Ask whether your plan assigns your PCP through Nivano Physicians and which doctor is assigned.',
+      label: 'IPA assignment (Nivano Physicians network)',
+      check: 'Ask whether your plan assigns your PCP through the Nivano Physicians network and which doctor is assigned.',
       contact: 'Ask your health plan about the medical group and assignment.',
       bring: 'Insurance card and photo ID.',
-      guide: { href: PAGE_META.nivano.path, label: 'Choosing a PCP through Nivano Physicians' },
+      guide: { href: PAGE_META.nivano.path, label: 'Choosing a PCP through the Nivano Physicians network' },
     },
   ],
   medicare: [
@@ -56,7 +56,7 @@ export const PLAN_CHECKS = {
   ],
   nivano: [
     {
-      label: 'IPA assignment (Nivano Physicians)',
+      label: 'IPA assignment (Nivano Physicians network)',
       check: `Confirm that your coverage uses the Nivano Physicians network and whether you can choose ${PROVIDER.name} as your PCP.`,
       contact: 'Ask your health plan to confirm the medical group, assigned PCP, and effective date. Then call Apollo Physicians to book.',
       bring: 'The insurance card for the plan that assigns your PCP and photo ID.',

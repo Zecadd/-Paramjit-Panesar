@@ -29,7 +29,7 @@ function PlanVerification() {
         <li>Check the exact plan name and medical group or network on your insurance card.</li>
         <li>
           Check eligibility separately for <strong>Original Medicare</strong>, <strong>Medicare Advantage</strong>,{' '}
-          <strong>Medi-Cal managed-care plans</strong>, and <strong>IPA assignment</strong> (such as Nivano Physicians).
+          <strong>Medi-Cal managed-care plans</strong>, and <strong>IPA assignment</strong> (such as the Nivano Physicians network).
         </li>
         <li>
           Call <a href={telHref(PHONES.main.tel)} className="whitespace-nowrap font-semibold text-teal-800 underline">{PHONES.main.display}</a>{' '}

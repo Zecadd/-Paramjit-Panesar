@@ -1,5 +1,5 @@
 import type { FaqItem } from '@/types';
-import { CREDENTIALS, INSURANCE_ACCEPTED, INSURANCE_GROUPS, LANGUAGES_SENTENCE, PROVIDER, TELEMEDICINE, VERIFY_LINKS, insuranceSentence } from './practice';
+import { CONFIRM_PLAN_LINE, CREDENTIALS, INSURANCE_ACCEPTED, INSURANCE_GROUPS, LANGUAGES_SENTENCE, MEDICAL_GROUPS_SENTENCE, PROVIDER, TELEMEDICINE, VERIFY_LINKS, insuranceSentence } from './practice';
 import { ELK_GROVE_DRIVE, HOURS_SENTENCE, LOCATION, OFFICE, PHONES } from './site';
 import { mapsPlaceUrl } from '@/lib/utils';
 
@@ -83,7 +83,8 @@ export const NEW_PATIENTS: PageContent = {
       id: 'paying',
       heading: 'Paying for your first visit',
       paragraphs: [
-        `Apollo Physicians accepts ${insuranceSentence()}. Call ${CALL} with your plan name before you book so the office can confirm your coverage.`,
+        `Apollo Physicians accepts ${insuranceSentence()}.`,
+        `${MEDICAL_GROUPS_SENTENCE} ${CONFIRM_PLAN_LINE}`,
         'If you do not use insurance, tell the office when you call and ask about a self-pay visit.',
       ],
       links: [{ label: 'See the insurance page', href: '/insurance-accepted' }],
@@ -138,7 +139,7 @@ export const NEW_PATIENTS: PageContent = {
     },
     {
       question: 'What insurance does Apollo Physicians accept for new patients?',
-      answer: `New patients at Apollo Physicians can use ${insuranceSentence()}. Plans and networks can change, so call ${CALL} with your plan name before you book and the office can confirm your coverage.`,
+      answer: `New patients at Apollo Physicians can use ${insuranceSentence()}. ${MEDICAL_GROUPS_SENTENCE} ${CONFIRM_PLAN_LINE} Have your insurance card in hand when you call.`,
     },
     {
       question: 'Where is the office and how do I get there?',
@@ -159,7 +160,7 @@ export const NEW_PATIENTS: PageContent = {
  * Insurance
  * ----------------------------------------------------------------------------------------------- */
 
-export const INSURANCE_DIRECT_ANSWER = `Apollo Physicians accepts Medicare, most Medi-Cal plans and these health plans: Aetna, Anthem Blue Cross, Blue Shield of California, Cigna, Health Net and UnitedHealthcare. It also accepts patients from the Sutter Health, Hill Physicians and Nivano Physicians medical groups. Patients without insurance can pay themselves. Call ${CALL} to confirm your plan.`;
+export const INSURANCE_DIRECT_ANSWER = `Apollo Physicians accepts Medicare, most Medi-Cal plans and these health plans: Aetna, Anthem Blue Cross, Blue Shield of California, Cigna, Health Net and UnitedHealthcare. ${MEDICAL_GROUPS_SENTENCE} Patients without insurance can pay themselves. ${CONFIRM_PLAN_LINE}`;
 
 export const INSURANCE: PageContent = {
   h1: 'Insurance and Payment Options',
@@ -199,7 +200,7 @@ export const INSURANCE: PageContent = {
       ],
       links: [
         { label: 'Medi-Cal patients', href: '/medi-cal-doctor-sacramento' },
-        { label: 'Nivano Physicians patients', href: '/nivano-physicians-doctor-sacramento' },
+        { label: 'Nivano Physicians network patients', href: '/nivano-physicians-doctor-sacramento' },
       ],
     },
     VERIFY_BLOCK,
@@ -207,7 +208,7 @@ export const INSURANCE: PageContent = {
   faqs: [
     {
       question: 'What insurance does Apollo Physicians accept?',
-      answer: `Apollo Physicians accepts ${insuranceSentence()}. Sutter Health and Hill Physicians are medical groups and networks rather than insurance companies. Call ${CALL} to confirm your specific plan before your first visit, because plans and networks can change over time.`,
+      answer: `Apollo Physicians accepts ${insuranceSentence()}. ${MEDICAL_GROUPS_SENTENCE} These are not insurance companies: your health plan decides which one you use. ${CONFIRM_PLAN_LINE}`,
     },
     {
       question: 'Does Apollo Physicians accept Medicare?',
@@ -226,8 +227,8 @@ export const INSURANCE: PageContent = {
       answer: `Yes. Apollo Physicians accepts Cigna, Health Net and UnitedHealthcare. Coverage depends on your specific plan and network, so call ${CALL} with the plan name from your card before you book. The office can confirm your coverage and tell you about any copay.`,
     },
     {
-      question: 'Does Apollo Physicians accept Sutter Health and Hill Physicians?',
-      answer: `Apollo Physicians accepts Sutter Health and Hill Physicians. These are medical groups and networks rather than insurance companies, so your coverage also depends on your health plan. Call ${CALL} with your plan name and medical group, and the office will confirm that you can be seen.`,
+      question: 'Does Apollo Physicians accept the Sutter Health and Hill Physicians medical groups?',
+      answer: `Apollo Physicians accepts patients from the Sutter Health and Hill Physicians medical groups and networks. They are not insurance companies, so your coverage also depends on your health plan. ${CONFIRM_PLAN_LINE} Give your plan name and medical group, and the office will check that you can be seen.`,
     },
     {
       question: 'What if my insurance plan is not listed?',
@@ -240,15 +241,15 @@ export const INSURANCE: PageContent = {
     },
     {
       schema: false,
-      question: 'Does Apollo Physicians accept Nivano Physicians?',
-      answer: `Yes. Apollo Physicians accepts patients from Nivano Physicians, a Sacramento independent physician association that some health plans use to assign doctors. If your card names Nivano Physicians, ask your plan to assign ${DOC}, as your primary care doctor. ${VERIFY_PLAN_LINE}`,
+      question: 'Does Apollo Physicians accept the Nivano Physicians network?',
+      answer: `Yes. Apollo Physicians accepts patients from the Nivano Physicians network, a Sacramento independent physician association that some health plans use to assign doctors. If your card names Nivano Physicians, ask your plan to assign ${DOC}, as your primary care doctor. ${VERIFY_PLAN_LINE}`,
     },
     {
       question: 'Can I see a doctor at Apollo Physicians without insurance?',
       answer: `Yes. Apollo Physicians sees patients who pay for their own visit instead of using insurance. When you call ${CALL} to book with ${DOC}, say you will pay yourself and ask what the visit includes. You can also book online.`,
     },
     {
-      question: 'How do I make Dr. Panesar my primary care doctor with Hill Physicians or Sutter Health?',
+      question: 'How do I make Dr. Panesar my primary care doctor through the Hill Physicians or Sutter Health medical group?',
       answer: `If your health plan is an HMO, it usually assigns you a primary care doctor through a medical group such as Sutter Health or Hill Physicians. To choose ${DOC}, at Apollo Physicians, call the member services number on your insurance card or use your plan's website, then call ${CALL} to book.`,
     },
   ],
@@ -283,10 +284,10 @@ export const INSURANCE_LOOKUP = [
   },
   {
     id: 'medical-group',
-    type: 'Medical group or IPA',
+    type: 'Medical groups and networks',
     names: INSURANCE_GROUPS[3].names,
     next: `These are medical groups, not insurers. Your HMO assigns your doctor through one of them: ask the plan to choose ${DOC}, at Apollo Physicians, and the date the change starts.`,
-    link: { label: 'Nivano Physicians patients', href: '/nivano-physicians-doctor-sacramento' },
+    link: { label: 'Nivano Physicians network patients', href: '/nivano-physicians-doctor-sacramento' },
   },
   {
     id: 'self-pay',
@@ -413,7 +414,9 @@ export const ANNUAL_PHYSICAL: PageContent = {
       id: 'paying',
       heading: 'Insurance and cost',
       paragraphs: [
-        `Apollo Physicians accepts ${insuranceSentence()}. Call ${CALL} to confirm your plan. If you do not use insurance, ask about a self-pay visit.`,
+        `Apollo Physicians accepts ${insuranceSentence()}.`,
+        `${MEDICAL_GROUPS_SENTENCE} ${CONFIRM_PLAN_LINE}`,
+        'If you do not use insurance, ask about a self-pay visit.',
       ],
       links: [{ label: 'See the insurance page', href: '/insurance-accepted' }],
     },
@@ -810,23 +813,23 @@ export const MEDI_CAL: PageContent = {
  * Which plans route through Nivano at this office was not supplied, so none is named.
  * ----------------------------------------------------------------------------------------------- */
 
-export const NIVANO_DIRECT_ANSWER = `Apollo Physicians in Sacramento accepts patients from Nivano Physicians, a Sacramento independent physician association. If your health plan assigns your doctor through Nivano Physicians, ask the plan to choose ${DOC}, at Apollo Physicians. ${VERIFY_PLAN_LINE}`;
+export const NIVANO_DIRECT_ANSWER = `Apollo Physicians in Sacramento accepts patients from the Nivano Physicians network, a Sacramento independent physician association. If your health plan assigns your doctor through Nivano Physicians, ask the plan to choose ${DOC}, at Apollo Physicians. ${VERIFY_PLAN_LINE}`;
 
 export const NIVANO: PageContent = {
   h1: 'Nivano Physicians Doctor in Sacramento',
-  eyebrow: 'Nivano Physicians',
+  eyebrow: 'Nivano Physicians network',
   blocks: [
     {
       id: 'what-is-nivano',
-      heading: 'What is Nivano Physicians?',
+      heading: 'What is the Nivano Physicians network?',
       paragraphs: [
         'Nivano Physicians is an independent physician association (IPA) based in Sacramento. An IPA is a network of independent doctors that health plans use, mainly HMO plans. If your insurance card names Nivano Physicians, your plan assigns your primary care doctor through that network.',
-        `Apollo Physicians accepts patients from Nivano Physicians. Ask the office which plans that applies to when you call ${CALL}.`,
+        `Apollo Physicians accepts patients from the Nivano Physicians network. ${CONFIRM_PLAN_LINE}`,
       ],
     },
     {
       id: 'choose-dr-panesar',
-      heading: 'How to choose Dr. Panesar through Nivano Physicians',
+      heading: 'How to choose Dr. Panesar through the Nivano Physicians network',
       steps: [
         "Call the member services number on your insurance card, or use your plan's website.",
         `Ask to change your primary care doctor to ${DOC}, at Apollo Physicians, in the Nivano Physicians network.`,
@@ -847,7 +850,7 @@ export const NIVANO: PageContent = {
       id: 'elk-grove-patients',
       heading: 'For Elk Grove patients in the Nivano Physicians network',
       paragraphs: [
-        `If your plan assigns your doctor through Nivano Physicians and you live in Elk Grove, you can ask your plan to choose Dr. Panesar at Apollo Physicians. The office is ${DRIVE} by car from ZIP codes 95758 and 95624 with usual traffic. Call ${CALL} before you travel to confirm your plan and your appointment.`,
+        `If your plan assigns your doctor through the Nivano Physicians network and you live in Elk Grove, you can ask your plan to choose Dr. Panesar at Apollo Physicians. The office is ${DRIVE} by car from ZIP codes 95758 and 95624 with usual traffic. Call ${CALL} before you travel to confirm your plan and your appointment.`,
       ],
       links: [{ label: 'Family physician for Elk Grove patients', href: '/family-physician-elk-grove' }],
     },
@@ -867,20 +870,20 @@ export const NIVANO: PageContent = {
   ],
   faqs: [
     {
-      question: 'Does Apollo Physicians accept Nivano Physicians?',
-      answer: `Yes. Apollo Physicians accepts patients from Nivano Physicians, a Sacramento independent physician association that some health plans use to assign doctors. If your card names Nivano Physicians, ask your plan to assign ${DOC}, as your primary care doctor. ${VERIFY_PLAN_LINE}`,
+      question: 'Does Apollo Physicians accept the Nivano Physicians network?',
+      answer: `Yes. Apollo Physicians accepts patients from the Nivano Physicians network, a Sacramento independent physician association that some health plans use to assign doctors. If your card names Nivano Physicians, ask your plan to assign ${DOC}, as your primary care doctor. ${VERIFY_PLAN_LINE}`,
     },
     {
       question: 'What is an independent physician association?',
       answer: `An independent physician association, or IPA, is a network of independent doctors that health plans, mainly HMOs, use to provide care. Nivano Physicians is one in Sacramento. Apollo Physicians accepts patients from Nivano Physicians, so your plan can assign ${DOC}, as your doctor.`,
     },
     {
-      question: 'How do I choose Dr. Panesar through Nivano Physicians?',
+      question: 'How do I choose Dr. Panesar through the Nivano Physicians network?',
       answer: `Ask your health plan to change your primary care doctor. Call the member services number on your card, or use the plan's website, and ask for ${DOC}, at Apollo Physicians, in the Nivano Physicians network. Ask the date the change starts, then call ${CALL} to book.`,
     },
     {
-      question: 'Can Nivano Physicians patients book online?',
-      answer: `Yes. Every Apollo Physicians patient, including people whose doctor is assigned through Nivano Physicians, can book online or by calling ${CALL}. Bring your insurance card and a photo ID, and ask the office if you need help choosing a time.`,
+      question: 'Can Nivano Physicians network patients book online?',
+      answer: `Yes. Every Apollo Physicians patient, including people whose doctor is assigned through the Nivano Physicians network, can book online or by calling ${CALL}. Bring your insurance card and a photo ID, and ask the office if you need help choosing a time.`,
     },
   ],
 };
@@ -964,7 +967,7 @@ export const SERVICES: PageContent = {
 export const FAQ_DIRECT_ANSWER = `These are common questions about Apollo Physicians, a family medicine practice at ${ADDRESS}. They cover new patients, insurance, appointments, the physician and how to get here. For anything not answered, call ${CALL}. In an emergency, call 911.`;
 
 export const FAQ_HUB: PageContent = {
-  h1: 'Family Doctor Questions in Sacramento',
+  h1: 'Common Questions from Sacramento Patients',
   eyebrow: 'Frequently asked questions',
   blocks: [
     {
@@ -998,7 +1001,7 @@ export const FAQ_HUB: PageContent = {
     },
     {
       question: 'How can I check Dr. Panesar\'s board certification?',
-      answer: `${DOC}, is board certified in family medicine by the ${CREDENTIALS.boardBody}. You can check any physician's board certification on the ABMS Verify Certification page, a free public tool from the American Board of Medical Specialties, before you book an appointment.`,
+      answer: `${DOC}, is board certified in family medicine by the ${CREDENTIALS.boardBody}. You can check any physician's board certification on the Certification Matters page, a free public tool from the American Board of Medical Specialties, before you book an appointment.`,
     },
     {
       question: 'How do I choose a primary care physician?',
@@ -1070,7 +1073,8 @@ export const SPORTS_PHYSICAL: PageContent = {
       id: 'paying',
       heading: 'Insurance and cost',
       paragraphs: [
-        `Apollo Physicians accepts ${insuranceSentence()}. Plans differ on whether a sports physical is covered, so call ${CALL} with your plan name. If you do not use insurance, ask about a self-pay visit.`,
+        `Apollo Physicians accepts ${insuranceSentence()}. ${MEDICAL_GROUPS_SENTENCE}`,
+        `Plans differ on whether a sports physical is covered. ${CONFIRM_PLAN_LINE} If you do not use insurance, ask about a self-pay visit.`,
       ],
       links: [{ label: 'Insurance and payment options', href: '/insurance-accepted' }],
     },
@@ -1161,7 +1165,8 @@ export const WELL_CHILD: PageContent = {
       id: 'paying',
       heading: 'Insurance and cost',
       paragraphs: [
-        `Apollo Physicians accepts ${insuranceSentence()}. Many plans cover well-child visits as preventive care, but check yours by calling ${CALL}. If you do not use insurance, ask about a self-pay visit.`,
+        `Apollo Physicians accepts ${insuranceSentence()}. ${MEDICAL_GROUPS_SENTENCE}`,
+        `Many plans cover well-child visits as preventive care. ${CONFIRM_PLAN_LINE} If you do not use insurance, ask about a self-pay visit.`,
       ],
       links: [{ label: 'Insurance and payment options', href: '/insurance-accepted' }],
     },
@@ -1210,8 +1215,8 @@ export const CHOOSE_DOCTOR: PageContent = {
         caption: 'Checklist for choosing a family doctor, with the facts for Apollo Physicians',
         head: ['What to check', 'How to check it', 'Apollo Physicians'],
         rows: [
-          ['Board certification', 'Search the doctor on ABMS Verify Certification', `${DOC}, board certified in family medicine by the ${CREDENTIALS.boardBody}`],
-          ['Insurance', 'Call the office with your plan name, and check your plan directory', `${insuranceSentence()}`],
+          ['Board certification', 'Search the doctor on Certification Matters, the free ABMS lookup', `${DOC}, board certified in family medicine by the ${CREDENTIALS.boardBody}`],
+          ['Insurance', 'Call the office with your plan name, and check your plan directory', `${insuranceSentence()}. ${MEDICAL_GROUPS_SENTENCE}`],
           ['New patients', 'Ask the office directly', 'Accepting new patients'],
           ['How soon you can be seen', 'Ask for the next opening when you call', 'Book online or call'],
           ['Location', 'Check the drive time from home or work', `${ADDRESS}; ${DRIVE} from Elk Grove`],
@@ -1277,7 +1282,7 @@ export const CHOOSE_DOCTOR: PageContent = {
     },
     {
       question: 'How can I check if a Sacramento doctor is board certified?',
-      answer: `Search the doctor's name on ABMS Verify Certification, a free online tool from the American Board of Medical Specialties. For Apollo Physicians, ${DOC}, is board certified in family medicine by the ${CREDENTIALS.boardBody}. You can check it before you book.`,
+      answer: `Search the doctor's name on Certification Matters, a free online tool from the American Board of Medical Specialties. For Apollo Physicians, ${DOC}, is board certified in family medicine by the ${CREDENTIALS.boardBody}. You can check it before you book.`,
     },
     {
       question: 'What is the difference between a family physician and a primary care physician?',
@@ -1363,7 +1368,8 @@ export const LANGUAGES_PAGE: PageContent = {
       id: 'paying',
       heading: 'Insurance and cost',
       paragraphs: [
-        `Apollo Physicians accepts ${insuranceSentence()}. If you do not use insurance, ask about a self-pay visit. ${VERIFY_PLAN_LINE}`,
+        `Apollo Physicians accepts ${insuranceSentence()}. ${MEDICAL_GROUPS_SENTENCE}`,
+        `${CONFIRM_PLAN_LINE} If you do not use insurance, ask about a self-pay visit.`,
       ],
       links: [{ label: 'Insurance and payment options', href: '/insurance-accepted' }],
     },

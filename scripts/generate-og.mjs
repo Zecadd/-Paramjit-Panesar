@@ -21,14 +21,14 @@ const OUT = join(ROOT, 'public', 'og');
 
 /** Page key and the headline shown on the image: the page title without the brand suffix. */
 const PAGES = [
-  ['home', 'Family Physician in Sacramento, CA'],
+  ['home', 'Family Doctor in Sacramento, CA'],
   ['newPatients', 'Doctor Accepting New Patients Sacramento'],
   ['annualPhysical', 'Annual Physical in Sacramento, CA'],
   ['elkGrove', 'Family Physician Near Elk Grove, CA'],
   ['panesar', 'Dr. Paramjit Panesar, Family Doctor'],
   ['services', 'Family Medicine Services in Sacramento'],
   ['insurance', 'Insurance & Payment Options, Sacramento'],
-  ['medicare', 'Medicare Family Doctor in Sacramento'],
+  ['medicare', 'Medicare Doctor in Sacramento, CA'],
   ['mediCal', 'Medi-Cal Doctor in South Sacramento'],
   ['nivano', 'Nivano Physicians Doctor, Sacramento'],
   ['selfPay', 'Doctor Without Insurance in Sacramento'],
@@ -37,7 +37,7 @@ const PAGES = [
   ['wellChild', 'Well-Child Exam in Sacramento, CA'],
   ['chooseDoctor', 'Compare Family Physicians in Sacramento'],
   ['contact', 'Contact and Directions in Sacramento'],
-  ['faq', 'Family Doctor Questions, Sacramento'],
+  ['faq', 'Common Patient Questions, Sacramento'],
 ];
 
 const BRAND = 'Apollo Physicians';

@@ -12,3 +12,32 @@ Source records live in `src/data/local-facts.ts`. A figure with no record is rem
 | About 12 minutes by car (6.6 miles) | Elk Grove 95758 to the office, via Laguna Blvd and Franklin Blvd | Not recorded ("leave now", usual traffic) | Google Maps (`client-confirmations.md`, item 20) | 6 Nov 2026 | Live; record exists. VERIFY: re-read at a named time of day |
 | About 12 minutes by car (6.8 miles) | Elk Grove 95624 to the office, via Bond Rd and CA-99 North | Not recorded ("leave now", usual traffic) | Google Maps (`client-confirmations.md`, item 20) | 6 Nov 2026 | Live; record exists. VERIFY: re-read at a named time of day |
 | 6.2 miles via Bruceville Rd | Elk Grove 95758 to the office | none | none found | none | REMOVED 13 Dec 2026 (no source record); the route name stays |
+
+## Medical group and network mentions (gate S3, PENDING)
+
+The owner still has to confirm the exact plans and networks. Until then these names are never shown as insurers, and each line that names one also says "network" or "medical group". Every place they appear:
+
+| Where | What it says |
+|---|---|
+| `src/data/practice.ts` `MEDICAL_GROUPS` (the one list) | Sutter Health, Hill Physicians, Nivano Physicians |
+| Every page: footer link | "Nivano Physicians network patients" |
+| `/` | Hero plan line, Quick Facts row, insurance section, link to the Nivano page, insurance answer in the FAQ |
+| `/family-physician-elk-grove` | Hero plan line, link to the Nivano page |
+| `/insurance-accepted` | "Medical groups and networks" lookup row, plan check table, how-to-confirm steps, link to the Nivano page, four FAQ answers |
+| `/new-patients` | Paying section, switching-doctor section, insurance answer |
+| `/medicare-doctor-sacramento` | Medicare Advantage section and answer (Sutter Health, Hill Physicians as example medical groups) |
+| `/annual-physical-sacramento`, `/choosing-a-family-doctor-sacramento`, `/punjabi-hindi-speaking-doctor-sacramento` | One "Medical groups and networks" line each |
+| `/nivano-physicians-doctor-sacramento` | The whole page, including its title, H1, meta description, WebPage and breadcrumb data |
+| `/llms.txt`, `/llms-full.txt` | The same lines as the pages |
+| Held pages (not published) | `/sports-physical-sacramento`, `/well-child-exam-sacramento`: one line each |
+
+VERIFY: is the practice contracted with each of the three today, and through which health plans?
+
+## Other items to confirm
+
+| Item | Status |
+|---|---|
+| `public/images/clinic-interior.jpg` on the home page is a generic clinical interior, marked decorative. Supply a real photo of the office. | VERIFY |
+| NPI and California license number: not published, on the owner's instruction (Nov 2026). The plan asks for them as VERIFY items. | VERIFY before any use |
+| Names and credentials of the two other providers (gate S5) | VERIFY |
+| Punjabi and Hindi welcome lines for the languages page (`NATIVE_GREETINGS`) | VERIFY |

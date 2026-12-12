@@ -1,4 +1,4 @@
-import { BOOKING_URL } from '@/data/site';
+import { BOOKING_URL, DIRECTIONS_URL } from '@/data/site';
 
 /**
  * Click events with no health information (HIPAA guard).
@@ -7,9 +7,9 @@ import { BOOKING_URL } from '@/data/site';
  * page. Nothing else can be sent: no URL, query string, link text, referrer, form value, identifier or
  * free text. Every field is checked against an allow-list, and anything that is not on it is dropped.
  *
- * No analytics vendor is installed (docs/seo/analytics-decision.md). Events are published as a
- * `apollo:track` browser event, and to any sink registered with registerAnalyticsSink(). With no sink
- * and no listener, nothing is recorded or sent anywhere.
+ * Events are published as an `apollo:track` browser event, and to any sink registered with registerAnalyticsSink().
+ * The only sink is Google Analytics 4 (src/lib/ga4.ts), which exists only in builds with NEXT_PUBLIC_GA_ID set.
+ * Without it nothing is recorded or sent anywhere.
  */
 
 export const EVENT_NAMES = ['call_click', 'directions_click', 'booking_click'] as const;
@@ -42,7 +42,7 @@ export function classifyLink(href: string | null | undefined): EventName | null 
   if (!href) return null;
   if (href.startsWith('tel:')) return 'call_click';
   if (BOOKING_URL && href === BOOKING_URL) return 'booking_click';
-  if (/^https:\/\/www\.google\.com\/maps\/dir\//.test(href)) return 'directions_click';
+  if (href === DIRECTIONS_URL || /^https:\/\/www\.google\.com\/maps\/dir\//.test(href)) return 'directions_click';
   return null;
 }
 

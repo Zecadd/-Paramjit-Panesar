@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { INSURANCE_ACCEPTED } from '@/data/practice';
+import { CONFIRM_PLAN_LINE, INSURANCE_ACCEPTED, MEDICAL_GROUPS_SENTENCE } from '@/data/practice';
 import { cn } from '@/lib/utils';
 
 interface InsurancePillsProps {
@@ -32,6 +32,9 @@ export function InsurancePills({ href, tone = 'dark', className }: InsurancePill
           </li>
         ))}
       </ul>
+      <p className={cn('mt-3 text-sm', dark ? 'text-navy-100' : 'text-navy-800')}>
+        {MEDICAL_GROUPS_SENTENCE} {CONFIRM_PLAN_LINE}
+      </p>
       <Link
         href={href}
         className={cn(

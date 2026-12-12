@@ -111,7 +111,7 @@ describe('entity disambiguation', () => {
   it('tells answer engines which page to cite for what', () => {
     const text = buildLlmsTxt();
     const live = Object.values(PAGE_META).filter(isLive);
-    for (const page of live) expect(text).toContain(`- ${absoluteUrl(page.path)} (`);
+    for (const page of live) expect(text).toContain(`](${absoluteUrl(page.path)}): cite for`);
     expect(text.match(/: cite for /g)?.length).toBe(live.length);
   });
 

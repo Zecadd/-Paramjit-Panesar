@@ -3,7 +3,7 @@ import robots, { buildRobotsRules } from '@/app/robots';
 import sitemap from '@/app/sitemap';
 import { AI_CRAWLER_POLICY, AI_SEARCH_AND_USER_AGENTS, AI_TRAINING_AGENTS } from '@/data/crawlers';
 import { isLive, livePages, PAGE_META } from '@/data/pages';
-import { INSURANCE_ACCEPTED } from '@/data/practice';
+import { INSURANCE_ACCEPTED, MEDICAL_GROUPS } from '@/data/practice';
 import { OFFICE, PHONES, absoluteUrl } from '@/data/site';
 import { buildLlmsTxt } from '@/lib/llms';
 import { buildLlmsFullTxt } from '@/lib/llms-full';
@@ -110,7 +110,7 @@ describe('llms.txt', () => {
     expect(text).toContain('Dr. Paramjit Panesar, MD');
     expect(text).toContain('American Board of Family Medicine');
     expect(text).not.toMatch(/NPI|licen[sc]e|USCIS|civil surgeon|immigration|\$\d/i);
-    for (const plan of INSURANCE_ACCEPTED) expect(text).toContain(plan);
+    for (const plan of [...INSURANCE_ACCEPTED, ...MEDICAL_GROUPS]) expect(text).toContain(plan);
   });
 
   it('states the confirmed hours, telemedicine and physician languages, and never staff languages or 24/7 support', () => {
@@ -137,13 +137,13 @@ describe('llms.txt', () => {
     const text = buildLlmsTxt();
     for (const page of Object.values(PAGE_META)) {
       const clinical = 'clinical' in page && page.clinical;
-      const listed = text.includes(`- ${absoluteUrl(page.path)}\n`) || text.includes(`- ${absoluteUrl(page.path)}`);
+      const listed = text.includes(`](${absoluteUrl(page.path)}): cite for`);
       expect(listed, page.path).toBe(isLive(page));
     }
   });
 
   it('links only to the site pages that exist', () => {
-    const urls = buildLlmsTxt().match(/https:\/\/www\.apollophysicians\.com[^\s;]*/g) ?? [];
+    const urls = buildLlmsTxt().match(/https:\/\/www\.apollophysicians\.com[^\s;)]*/g) ?? [];
     const allowed = new Set([absoluteUrl('/'), absoluteUrl('/llms-full.txt'), ...Object.values(PAGE_META).map((p) => absoluteUrl(p.path))]);
     for (const url of urls) expect(allowed.has(url.replace(/\/$/, '')) || allowed.has(url), url).toBe(true);
   });

@@ -12,10 +12,10 @@ import { NOT_MEDICAL_ADVICE, type PageContent } from '@/data/content';
 import { BREADCRUMBS } from '@/data/navigation';
 import { CLINICAL_REVIEW, livePages, PAGE_META, reviewedOnLabel, type PageKey } from '@/data/pages';
 import { PROVIDER } from '@/data/practice';
-import { OFFICE, PHONES } from '@/data/site';
+import { DIRECTIONS_URL, PHONES } from '@/data/site';
 import { visibleBlocks, visibleFaqs } from '@/lib/content-utils';
 import { pageGraph } from '@/lib/structured-data';
-import { mapsDirectionsUrl, telHref } from '@/lib/utils';
+import { telHref } from '@/lib/utils';
 import type { FaqItem } from '@/types';
 
 interface ContentPageProps {
@@ -64,7 +64,7 @@ export function ContentPage({ pageKey, content, directAnswer, afterOpening, befo
           Call {PHONES.main.display}
         </ButtonLink>
         <BookOnlineButton className="border-white bg-transparent text-white hover:bg-white/10" />
-        <ButtonLink href={mapsDirectionsUrl(OFFICE.line)} variant="outline" external className="border-white bg-transparent text-white hover:bg-white/10">
+        <ButtonLink href={DIRECTIONS_URL} variant="outline" external className="border-white bg-transparent text-white hover:bg-white/10">
           <MapPin className="h-5 w-5" aria-hidden="true" />
           Get directions
         </ButtonLink>

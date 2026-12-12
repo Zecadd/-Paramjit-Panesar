@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { PAGE_META } from '@/data/pages';
-import { LANGUAGES_SENTENCE } from '@/data/practice';
+import { ACCEPTING_NEW_PATIENTS, LANGUAGES_SENTENCE } from '@/data/practice';
 import { OFFICE_HOURS } from '@/data/site';
 import { formatHoursRow } from '@/lib/content-utils';
 
@@ -12,7 +12,7 @@ import { formatHoursRow } from '@/lib/content-utils';
 export function VisitBadges() {
   const saturday = OFFICE_HOURS?.find((row) => row.days.includes('Saturday'));
   const items = [
-    { label: 'Accepting new patients', href: PAGE_META.newPatients.path },
+    ...(ACCEPTING_NEW_PATIENTS ? [{ label: 'Accepting new patients', href: PAGE_META.newPatients.path }] : []),
     ...(saturday ? [{ label: `Open ${formatHoursRow(saturday)}`, href: PAGE_META.contact.path }] : []),
     { label: `Doctor speaks ${LANGUAGES_SENTENCE}`, href: PAGE_META.languages.path },
     { label: 'First-visit checklist', href: `${PAGE_META.newPatients.path}#what-to-bring` },

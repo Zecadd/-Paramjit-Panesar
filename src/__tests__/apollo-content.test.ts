@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { ELK_GROVE_FAQS, HOME_FAQS, INSURANCE_ACCEPTED, INSURANCE_GROUPS } from '@/data/practice';
+import { ELK_GROVE_FAQS, HOME_FAQS, INSURANCE_ACCEPTED, INSURANCE_GROUPS, MEDICAL_GROUPS } from '@/data/practice';
 import { PAGE_META } from '@/data/pages';
 import { BRAND, GEO, OFFICE, OFFICE_HOURS, PHONES, PHYSICIAN_PROFILES, SITE_URL } from '@/data/site';
 import { DESCRIPTION_MAX, DESCRIPTION_MIN, TITLE_MAX, TITLE_MIN } from '@/lib/seo-fit';
@@ -17,8 +17,8 @@ describe('page titles and descriptions', () => {
     expect(page.description.length).toBeLessThanOrEqual(DESCRIPTION_MAX);
   });
 
-  it('only the home page targets "Family Physician in Sacramento" in its title', () => {
-    const targeting = PAGES.filter((p) => p.title.includes('Family Physician in Sacramento'));
+  it('only the home page targets "Family Doctor in Sacramento" in its title', () => {
+    const targeting = PAGES.filter((p) => p.title.includes('Family Doctor in Sacramento'));
     expect(targeting.map((p) => p.path)).toEqual(['/']);
   });
 
@@ -35,7 +35,7 @@ describe('page titles and descriptions', () => {
 });
 
 describe('verified facts', () => {
-  it('lists exactly the insurance the practice confirmed (6 Nov 2026, plus Medi-Cal and Nivano on 11 Nov 2026)', () => {
+  it('lists exactly the insurance the practice confirmed (6 Nov 2026, plus Medi-Cal on 11 Nov 2026), and the medical groups apart from them', () => {
     expect([...INSURANCE_ACCEPTED]).toEqual([
       'Aetna',
       'Anthem Blue Cross',
@@ -43,12 +43,10 @@ describe('verified facts', () => {
       'Cigna',
       'Health Net',
       'UnitedHealthcare',
-      'Sutter Health',
-      'Hill Physicians',
-      'Nivano Physicians',
       'Medicare',
       'Medi-Cal',
     ]);
+    expect([...MEDICAL_GROUPS]).toEqual(['Sutter Health', 'Hill Physicians', 'Nivano Physicians']);
   });
 
   it('does not list plans or groups the practice still has to confirm', () => {
