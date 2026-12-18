@@ -1,0 +1,25 @@
+name: Deploy main to Vercel
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: vercel-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main' && !github.event.deleted
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Request production build of main
+        env:
+          DEPLOY_HOOK: ${{ secrets.VERCEL_MAIN_DEPLOY_HOOK }}
+        run: |
+          curl --silent --show-error --fail --max-time 30 --retry 2 \
+            --request POST "$DEPLOY_HOOK" | jq -e '.job.id'
