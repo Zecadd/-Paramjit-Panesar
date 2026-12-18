@@ -152,7 +152,7 @@ describe('every key page has 8 or more questions', () => {
 
 describe('payment pages', () => {
   it('end every insurance page with the owner-required "verify your plan" line', () => {
-    expect(VERIFY_PLAN_LINE).toBe(`Call ${PHONES.main.display} to verify your exact plan, because networks change.`);
+    expect(VERIFY_PLAN_LINE).toBe(`Accepted plans vary by provider. Please call ${PHONES.main.display} to confirm coverage and provider availability before your visit.`);
     for (const page of [INSURANCE, MEDICARE, MEDI_CAL, NIVANO]) {
       expect(page.blocks.at(-1)?.paragraphs?.at(-1), page.h1).toBe(VERIFY_PLAN_LINE);
     }

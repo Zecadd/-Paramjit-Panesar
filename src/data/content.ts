@@ -42,7 +42,7 @@ const DRIVE = `about ${ELK_GROVE_DRIVE.minutes} minutes`;
 export const NOT_MEDICAL_ADVICE = `This page is general information, not medical advice. For advice about your own health, talk to a clinician or call ${CALL}. In an emergency, call 911.`;
 
 /** Required at the end of every insurance page, word for word (owner brief, 11 Nov 2026, rule 3). */
-export const VERIFY_PLAN_LINE = `Call ${CALL} to verify your exact plan, because networks change.`;
+export const VERIFY_PLAN_LINE = `Accepted plans vary by provider. Please call ${CALL} to confirm coverage and provider availability before your visit.`;
 
 /** Closing block for every insurance page, so each one ends with the verify line. */
 const VERIFY_BLOCK: ContentBlock = { id: 'verify-your-plan', heading: 'Verify your plan', paragraphs: [VERIFY_PLAN_LINE] };
@@ -1391,7 +1391,7 @@ export const LANGUAGES_PAGE: PageContent = {
     },
     {
       question: 'Can I see a Punjabi or Hindi speaking primary care doctor with Medicare or Medi-Cal?',
-      answer: `Yes. Apollo Physicians accepts Original Medicare and most Medi-Cal plans, and ${DOC}, speaks Punjabi and Hindi. If your Medi-Cal plan assigns a primary care doctor, ask the plan to assign Dr. Panesar. Call ${CALL} to verify your exact plan, because networks change.`,
+      answer: `Yes. Apollo Physicians accepts Original Medicare and most Medi-Cal plans, and ${DOC}, speaks Punjabi and Hindi. If your Medi-Cal plan assigns a primary care doctor, ask the plan to assign Dr. Panesar. ${VERIFY_PLAN_LINE}`,
     },
     {
       question: 'Do the front desk staff speak Punjabi or Hindi?',

@@ -225,7 +225,8 @@ describe('source tree is free of the previous organisation', () => {
 
   it('contains none of the previous clinic names or domains', () => {
     const hits: string[] = [];
-    for (const file of files('src').filter((f) => /\.(ts|tsx|css|mjs)$/.test(f) && !f.includes('__tests__'))) {
+    // src/data/transition.ts holds the practice-requested CHCA transition notice (18 Dec 2026); it is the one exemption.
+    for (const file of files('src').filter((f) => /\.(ts|tsx|css|mjs)$/.test(f) && !f.includes('__tests__') && !/transition\.ts$/.test(f))) {
       const text = readFileSync(file, 'utf8');
       // The owner asked (18 Nov 2026) for online booking to go to chcahealth.org. That URL lives only in BOOKING_URL.
       const checked = file.replace(/\\/g, '/').endsWith('src/data/site.ts') ? text.replace(/BOOKING_URL: string \| null = 'https:\/\/www\.chcahealth\.org\/'/, '') : text;
