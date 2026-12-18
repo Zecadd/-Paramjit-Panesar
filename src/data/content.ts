@@ -1,5 +1,16 @@
 import type { FaqItem } from '@/types';
-import { CREDENTIALS, INSURANCE_ACCEPTED, INSURANCE_GROUPS, LANGUAGES_SENTENCE, PROVIDER, TELEMEDICINE, VERIFY_LINKS, insuranceSentence } from './practice';
+import {
+  CREDENTIALS,
+  INSURANCE_ACCEPTED,
+  INSURANCE_GROUPS,
+  INTERPRETER_LINE,
+  LANGUAGES_SENTENCE,
+  PROVIDER,
+  TELEMEDICINE,
+  UNINSURED_LINE,
+  VERIFY_LINKS,
+  insuranceSentence,
+} from './practice';
 import { ELK_GROVE_DRIVE, HOURS_SENTENCE, LOCATION, OFFICE, PHONES } from './site';
 import { mapsPlaceUrl } from '@/lib/utils';
 
@@ -51,7 +62,7 @@ const VERIFY_BLOCK: ContentBlock = { id: 'verify-your-plan', heading: 'Verify yo
  * New patients
  * ----------------------------------------------------------------------------------------------- */
 
-export const NEW_PATIENTS_DIRECT_ANSWER = `Apollo Physicians is accepting new patients at ${ADDRESS}. To become a patient, call ${CALL} and book an appointment with ${DOC}. You can also book online. The office accepts Medicare and several major health plans, and welcomes patients who pay for their own visit.`;
+export const NEW_PATIENTS_DIRECT_ANSWER = `Apollo Physicians is accepting new patients at ${ADDRESS}. To become a patient, call ${CALL} and book an appointment with ${DOC}. You can also book online. The office accepts Medicare, Medi-Cal and dual-eligible plans, and uninsured patients can ask about a sliding-fee discount.`;
 
 export const NEW_PATIENTS: PageContent = {
   h1: 'Doctor Accepting New Patients in Sacramento',
@@ -92,7 +103,7 @@ export const NEW_PATIENTS: PageContent = {
       id: 'switch-doctor',
       heading: 'Switching to Dr. Panesar from another doctor',
       paragraphs: [
-        `HMO plans usually assign each member a primary care doctor, often through a medical group such as Sutter Health or Hill Physicians. If you have an HMO, change your assigned doctor before your first visit. With other plans, or if you are unsure, call ${CALL} with your plan name and the office will tell you what to do.`,
+        `Medi-Cal and Medicare Advantage plans often assign each member a primary care doctor, sometimes through a medical group such as Nivano Physicians. If your plan assigns one, change your assigned doctor before your first visit. With other plans, or if you are unsure, call ${CALL} with your plan name and the office will tell you what to do.`,
       ],
       steps: [
         `Call the member services number on your insurance card, or use your plan's website, and ask to change your primary care doctor to ${DOC}, at Apollo Physicians.`,
@@ -138,7 +149,7 @@ export const NEW_PATIENTS: PageContent = {
     },
     {
       question: 'What insurance does Apollo Physicians accept for new patients?',
-      answer: `New patients at Apollo Physicians can use ${insuranceSentence()}. Plans and networks can change, so call ${CALL} with your plan name before you book and the office can confirm your coverage.`,
+      answer: `New patients at Apollo Physicians can use ${insuranceSentence()}. Uninsured patients can ask about a sliding-fee discount. Call ${CALL} with your plan name before you book, and the office can confirm your coverage.`,
     },
     {
       question: 'Where is the office and how do I get there?',
@@ -150,7 +161,7 @@ export const NEW_PATIENTS: PageContent = {
     },
     {
       question: 'Can I become a new patient without insurance?',
-      answer: `Yes. Apollo Physicians welcomes new patients who pay for their own visit instead of using insurance. Call ${CALL}, say you will pay yourself, and ask what the first visit includes. You can also book online. Bring a photo ID and a list of your current medicines.`,
+      answer: `Yes. Apollo Physicians welcomes new patients without insurance. Call ${CALL}, ask about the Sliding-Fee Discount Program, managed through CHCA, and ask what the first visit includes. You can also book online. Bring a photo ID and a list of your current medicines.`,
     },
   ],
 };
@@ -159,7 +170,7 @@ export const NEW_PATIENTS: PageContent = {
  * Insurance
  * ----------------------------------------------------------------------------------------------- */
 
-export const INSURANCE_DIRECT_ANSWER = `Apollo Physicians accepts Medicare, most Medi-Cal plans and these health plans: Aetna, Anthem Blue Cross, Blue Shield of California, Cigna, Health Net and UnitedHealthcare. It also accepts patients from the Sutter Health, Hill Physicians and Nivano Physicians medical groups. Patients without insurance can pay themselves. Call ${CALL} to confirm your plan.`;
+export const INSURANCE_DIRECT_ANSWER = `Apollo Physicians accepts Medicare, most Medi-Cal plans and dual-eligible plans for people with both Medicare and Medi-Cal. It also accepts patients from the Nivano Physicians medical group. Patients without insurance can ask about the Sliding-Fee Discount Program, managed through CHCA. Accepted plans vary by provider, so call ${CALL} to confirm coverage.`;
 
 export const INSURANCE: PageContent = {
   h1: 'Insurance and Payment Options',
@@ -177,17 +188,14 @@ export const INSURANCE: PageContent = {
       ],
       links: [
         { label: 'Medicare patients', href: '/medicare-doctor-sacramento' },
-        { label: 'Aetna doctor search', href: 'https://www.aetna.com/dsepublic/', external: true },
-        { label: 'Anthem Blue Cross doctor search', href: 'https://findcare.anthem.com/', external: true },
-        { label: 'Blue Shield of California doctor search', href: 'https://www.blueshieldca.com/fad/home', external: true },
-        { label: 'Cigna doctor search', href: 'https://hcpdirectory.cigna.com/', external: true },
+        { label: 'Medi-Cal patients', href: '/medi-cal-doctor-sacramento' },
       ],
     },
     {
       id: 'self-pay',
-      heading: 'Self-pay doctor visits without insurance',
+      heading: 'Doctor visits without insurance',
       paragraphs: [
-        `Self-pay means you pay the office directly instead of billing insurance. When you call ${CALL}, say you will pay yourself and ask what the visit includes.`,
+        `${UNINSURED_LINE} When you call ${CALL}, say you do not have insurance and ask what the visit includes and what you may owe.`,
       ],
       links: [{ label: 'Seeing a doctor without insurance', href: '/doctor-without-insurance-sacramento' }],
     },
@@ -195,43 +203,32 @@ export const INSURANCE: PageContent = {
       id: 'plan-not-listed',
       heading: 'If your plan is not on the list',
       paragraphs: [
-        `Plans and networks change. Only the plans above have been confirmed by the practice. If yours is not listed, call ${CALL} and give the office your plan name, or ask about a self-pay visit.`,
+        `Plans and networks change. Only the plans above have been confirmed by the practice. Commercial PPO and HMO plans are not currently listed. If yours is not listed, call ${CALL} and give the office your plan name, or ask about the sliding-fee discount.`,
       ],
-      links: [
-        { label: 'Medi-Cal patients', href: '/medi-cal-doctor-sacramento' },
-        { label: 'Nivano Physicians patients', href: '/nivano-physicians-doctor-sacramento' },
-      ],
+      links: [{ label: 'Nivano Physicians patients', href: '/nivano-physicians-doctor-sacramento' }],
     },
     VERIFY_BLOCK,
   ],
   faqs: [
     {
       question: 'What insurance does Apollo Physicians accept?',
-      answer: `Apollo Physicians accepts ${insuranceSentence()}. Sutter Health and Hill Physicians are medical groups and networks rather than insurance companies. Call ${CALL} to confirm your specific plan before your first visit, because plans and networks can change over time.`,
+      answer: `Apollo Physicians accepts ${insuranceSentence()}. Nivano Physicians is a medical group rather than an insurance company. Patients without insurance can ask about the Sliding-Fee Discount Program, managed through CHCA. ${VERIFY_PLAN_LINE}`,
     },
     {
       question: 'Does Apollo Physicians accept Medicare?',
       answer: `Yes. Apollo Physicians accepts Medicare. If you have a Medicare Advantage plan, call ${CALL} to confirm that your specific plan is accepted. Bring your Medicare card and a photo ID to your appointment with ${DOC}. Medicare.gov explains your benefits and the Annual Wellness Visit.`,
     },
     {
-      question: 'Does Apollo Physicians accept Blue Shield of California?',
-      answer: `Yes. Apollo Physicians accepts Blue Shield of California. Blue Shield offers several plan types and networks, so call ${CALL} with the name of your specific plan before you book. The office can confirm your coverage and tell you what to bring to your first visit.`,
+      question: 'Does Apollo Physicians accept patients with both Medicare and Medi-Cal?',
+      answer: `Yes. Apollo Physicians accepts dual-eligible plans for people who have both Medicare and Medi-Cal, sometimes called Medi-Medi. Bring your Medicare card, your Medi-Cal card and any plan card to the visit with ${DOC}. ${VERIFY_PLAN_LINE}`,
     },
     {
-      question: 'Does Apollo Physicians accept Aetna and Anthem Blue Cross?',
-      answer: `Yes. Apollo Physicians accepts Aetna and Anthem Blue Cross. Each insurer has several plans and networks, so call ${CALL} with the exact plan name on your card before you book. The office can confirm your coverage and explain what to bring to your appointment.`,
-    },
-    {
-      question: 'Does Apollo Physicians accept Cigna, Health Net and UnitedHealthcare?',
-      answer: `Yes. Apollo Physicians accepts Cigna, Health Net and UnitedHealthcare. Coverage depends on your specific plan and network, so call ${CALL} with the plan name from your card before you book. The office can confirm your coverage and tell you about any copay.`,
-    },
-    {
-      question: 'Does Apollo Physicians accept Sutter Health and Hill Physicians?',
-      answer: `Apollo Physicians accepts Sutter Health and Hill Physicians. These are medical groups and networks rather than insurance companies, so your coverage also depends on your health plan. Call ${CALL} with your plan name and medical group, and the office will confirm that you can be seen.`,
+      question: 'Does Apollo Physicians accept commercial PPO or HMO plans?',
+      answer: `Commercial PPO and HMO plans are not currently listed at Apollo Physicians. The office features Medicare, Medi-Cal and dual-eligible plans, and a sliding-fee discount for patients without insurance. If you have another plan, call ${CALL} before you book to ask whether you can be seen.`,
     },
     {
       question: 'What if my insurance plan is not listed?',
-      answer: `If your plan is not listed, call Apollo Physicians at ${CALL} and give the office your plan name. Plans and networks change, and only the plans on the insurance page have been confirmed by the practice. The office can tell you whether your coverage works, or you can ask about a self-pay visit.`,
+      answer: `If your plan is not listed, call Apollo Physicians at ${CALL} and give the office your plan name. Plans and networks change, and only the plans on the insurance page have been confirmed by the practice. The office can tell you whether your coverage works, or you can ask about the sliding-fee discount.`,
     },
     {
       schema: false,
@@ -245,11 +242,11 @@ export const INSURANCE: PageContent = {
     },
     {
       question: 'Can I see a doctor at Apollo Physicians without insurance?',
-      answer: `Yes. Apollo Physicians sees patients who pay for their own visit instead of using insurance. When you call ${CALL} to book with ${DOC}, say you will pay yourself and ask what the visit includes. You can also book online.`,
+      answer: `Yes. Apollo Physicians sees patients without insurance. ${UNINSURED_LINE} When you call ${CALL} to book with ${DOC}, say you do not have insurance and ask what the visit includes. You can also book online.`,
     },
     {
-      question: 'How do I make Dr. Panesar my primary care doctor with Hill Physicians or Sutter Health?',
-      answer: `If your health plan is an HMO, it usually assigns you a primary care doctor through a medical group such as Sutter Health or Hill Physicians. To choose ${DOC}, at Apollo Physicians, call the member services number on your insurance card or use your plan's website, then call ${CALL} to book.`,
+      question: 'How do I make Dr. Panesar my primary care doctor with a Medi-Cal or Medicare plan?',
+      answer: `If your Medi-Cal or Medicare Advantage plan assigns you a primary care doctor, choose ${DOC}, at Apollo Physicians: call the member services number on your insurance card or use your plan's website, then call ${CALL} to book.`,
     },
   ],
   sources: [VERIFY_LINKS.medicare],
@@ -261,38 +258,38 @@ export const INSURANCE: PageContent = {
  */
 export const INSURANCE_LOOKUP = [
   {
-    id: 'commercial',
-    type: 'Commercial health plan',
-    names: INSURANCE_GROUPS[0].names,
-    next: `Call ${CALL} with the plan name on your card, and the office confirms your network and any copay. With an HMO, ask the plan to assign ${DOC}, before your first visit.`,
-    link: { label: 'How to switch to Dr. Panesar', href: '/new-patients#switch-doctor' },
-  },
-  {
     id: 'medicare',
     type: 'Medicare',
-    names: INSURANCE_GROUPS[1].names,
+    names: INSURANCE_GROUPS[0].names,
     next: `Original Medicare is accepted. With a Medicare Advantage plan, call ${CALL} to confirm your specific plan. Bring your Medicare card and any supplement card.`,
     link: { label: 'Medicare patients', href: '/medicare-doctor-sacramento' },
   },
   {
     id: 'medi-cal',
     type: 'Medi-Cal',
-    names: INSURANCE_GROUPS[2].names,
+    names: INSURANCE_GROUPS[1].names,
     next: `If your Medi-Cal plan assigns you a primary care doctor, ask the plan to assign Dr. Panesar, then call ${CALL} to book. Bring your Benefits Identification Card and plan card.`,
     link: { label: 'Medi-Cal patients', href: '/medi-cal-doctor-sacramento' },
+  },
+  {
+    id: 'dual-eligible',
+    type: 'Dual-eligible (Medicare and Medi-Cal)',
+    names: INSURANCE_GROUPS[2].names,
+    next: `If you have both Medicare and Medi-Cal, bring both cards and any plan card. Call ${CALL} with your plan name so the office can confirm how your coverage applies.`,
+    link: { label: 'Medicare patients', href: '/medicare-doctor-sacramento' },
   },
   {
     id: 'medical-group',
     type: 'Medical group or IPA',
     names: INSURANCE_GROUPS[3].names,
-    next: `These are medical groups, not insurers. Your HMO assigns your doctor through one of them: ask the plan to choose ${DOC}, at Apollo Physicians, and the date the change starts.`,
+    next: `This is a medical group, not an insurer. If your plan assigns your doctor through it, ask the plan to choose ${DOC}, at Apollo Physicians, and the date the change starts.`,
     link: { label: 'Nivano Physicians patients', href: '/nivano-physicians-doctor-sacramento' },
   },
   {
     id: 'self-pay',
-    type: 'Self-pay (no insurance)',
-    names: ['No insurance needed'],
-    next: `Say you will pay yourself when you call ${CALL} or book online, and ask what the visit includes and what it costs before you book.`,
+    type: 'No insurance',
+    names: INSURANCE_GROUPS[4].names,
+    next: `Ask about the Sliding-Fee Discount Program, managed through CHCA, when you call ${CALL} or book online. Ask what the visit includes and what you may owe before you book.`,
     link: { label: 'Seeing a doctor without insurance', href: '/doctor-without-insurance-sacramento' },
   },
 ] as const;
@@ -441,7 +438,7 @@ export const ANNUAL_PHYSICAL: PageContent = {
     {
       question: 'Does insurance cover an annual physical?',
       clinical: true,
-      answer: `Many plans cover a yearly preventive visit, but coverage depends on your specific plan. Apollo Physicians accepts Medicare, Aetna, Anthem Blue Cross, Blue Shield of California, Cigna, Health Net and UnitedHealthcare. Call ${CALL} to confirm your plan, or ask about a self-pay visit.`,
+      answer: `Many plans cover a yearly preventive visit, but coverage depends on your specific plan. Apollo Physicians accepts Medicare, Medi-Cal and dual-eligible plans. Call ${CALL} to confirm your plan, or ask about the sliding-fee discount if you do not have any insurance.`,
     },
     {
       question: 'Can my child get a school or sports physical at Apollo Physicians?',
@@ -494,7 +491,7 @@ export const MEDICARE: PageContent = {
       id: 'medicare-advantage',
       heading: 'If you have a Medicare Advantage plan',
       paragraphs: [
-        `Medicare Advantage plans are Medicare plans run by private companies. Many are HMOs that assign each member a primary care doctor, often through a medical group such as Sutter Health or Hill Physicians. Apollo Physicians accepts both of those medical groups. Call ${CALL} with the name of your plan before you book, so the office can confirm that your plan is accepted.`,
+        `Medicare Advantage plans are Medicare plans run by private companies. Many are HMOs that assign each member a primary care doctor, sometimes through a medical group. Accepted plans vary by provider. Call ${CALL} with the name of your plan before you book, so the office can confirm that your plan is accepted.`,
       ],
       links: [{ label: 'How to switch to Dr. Panesar from another doctor', href: '/new-patients' }],
     },
@@ -555,7 +552,7 @@ export const MEDICARE: PageContent = {
     },
     {
       question: 'What if I have a Medicare Advantage plan?',
-      answer: `If you have a Medicare Advantage plan, call Apollo Physicians at ${CALL} before you book to confirm that your specific plan is accepted. Many Medicare Advantage HMOs assign members a doctor through a medical group, such as Sutter Health or Hill Physicians, and Apollo Physicians accepts both of those groups.`,
+      answer: `If you have a Medicare Advantage plan, call Apollo Physicians at ${CALL} before you book to confirm that your specific plan is accepted. Many Medicare Advantage HMOs assign members a doctor through a medical group, so ask your plan to assign Dr. Panesar. People with both Medicare and Medi-Cal can use a dual-eligible plan.`,
     },
     {
       question: 'I also have a Medicare supplement plan. What should I bring?',
@@ -579,7 +576,7 @@ export const MEDICARE: PageContent = {
  * No price is published (owner instruction, Nov 2026). Not stated: payment methods, any discount.
  * ----------------------------------------------------------------------------------------------- */
 
-export const SELF_PAY_DIRECT_ANSWER = `Apollo Physicians in South Sacramento sees patients without insurance, with ${DOC}, a board-certified family physician. Ask what the visit includes and what to bring when you call. You can also book online. Call ${CALL} to book a self-pay visit.`;
+export const SELF_PAY_DIRECT_ANSWER = `Apollo Physicians in South Sacramento sees patients without insurance, with ${DOC}, a board-certified family physician. Ask about the Sliding-Fee Discount Program, managed through CHCA, and what the visit includes when you call. You can also book online. Call ${CALL} to book.`;
 
 export const SELF_PAY: PageContent = {
   h1: 'Doctor Without Insurance in Sacramento',
@@ -652,7 +649,7 @@ export const SELF_PAY: PageContent = {
   faqs: [
     {
       question: 'Can I see a doctor without insurance in Sacramento?',
-      answer: `Yes. Apollo Physicians in South Sacramento sees patients who pay for their own visit, with ${DOC}. Say you will pay for yourself when you call ${CALL}, and ask what the visit includes. You can also book online.`,
+      answer: `Yes. Apollo Physicians in South Sacramento sees patients without insurance, with ${DOC}. Ask about the Sliding-Fee Discount Program, managed through CHCA, when you call ${CALL}, and ask what the visit includes. You can also book online at any time.`,
     },
     {
       question: 'Can I book online without insurance?',
@@ -790,7 +787,7 @@ export const MEDI_CAL: PageContent = {
     },
     {
       question: 'Which Medi-Cal plans does Apollo Physicians accept?',
-      answer: `Apollo Physicians accepts most Medi-Cal plans. Plan names and networks change, so the office checks your specific plan when you call. Have your Medi-Cal card and plan card ready, give the plan name, and ask whether ${DOC}, can be your primary care doctor. ${VERIFY_PLAN_LINE}`,
+      answer: `Apollo Physicians accepts most Medi-Cal plans, and the office checks your specific plan when you call. Have your Medi-Cal card and plan card ready, give the plan name, and ask whether ${DOC}, can be your primary care doctor. ${VERIFY_PLAN_LINE}`,
     },
     {
       question: 'What should I bring to my first Medi-Cal visit?',
@@ -798,7 +795,7 @@ export const MEDI_CAL: PageContent = {
     },
     {
       question: 'Can I see a doctor while my Medi-Cal application is pending?',
-      answer: `Yes, as a self-pay patient. Apollo Physicians sees patients who pay for their own visit while an application is pending. Ask what the visit includes when you call ${CALL}. You can apply for Medi-Cal at BenefitsCal.com or through Sacramento County, and use your Medi-Cal plan once you are enrolled.`,
+      answer: `Yes. Apollo Physicians sees patients without insurance while an application is pending, and you can ask about the sliding-fee discount. Ask what the visit includes when you call ${CALL}. You can apply for Medi-Cal at BenefitsCal.com or through Sacramento County, and use your Medi-Cal plan once you are enrolled.`,
     },
   ],
   sources: [{ label: 'BenefitsCal', href: 'https://benefitscal.com/' }],
@@ -952,7 +949,7 @@ export const SERVICES: PageContent = {
     },
     {
       question: 'Is Apollo Physicians accepting new patients for these services?',
-      answer: `Yes. Apollo Physicians is accepting new patients, and the office accepts Medicare and several major health plans. Patients without insurance are welcome. Call ${CALL} to become a patient, and see the new patients page for what to bring to your first visit.`,
+      answer: `Yes. Apollo Physicians is accepting new patients, and the office accepts Medicare, Medi-Cal and dual-eligible plans. Patients without insurance can ask about a sliding-fee discount. Call ${CALL} to become a patient, and see the new patients page for what to bring to your first visit.`,
     },
   ],
 };
@@ -1003,7 +1000,7 @@ export const FAQ_HUB: PageContent = {
     {
       question: 'How do I choose a primary care physician?',
       clinical: true,
-      answer: `Choose a doctor your insurance accepts, whose office is easy to reach, who offers appointments when you need them, and who listens to your questions. Apollo Physicians accepts several major health plans and Medicare, takes bookings online, and is next to Highway 99. Call ${CALL} to ask whether the office fits your needs.`,
+      answer: `Choose a doctor your insurance accepts, whose office is easy to reach, who offers appointments when you need them, and who listens to your questions. Apollo Physicians accepts Medicare, Medi-Cal and dual-eligible plans, takes bookings online, and is next to Highway 99. Call ${CALL} to ask whether the office fits your needs.`,
     },
     {
       question: 'What is the difference between family medicine, internal medicine and pediatrics?',
@@ -1319,6 +1316,7 @@ export const LANGUAGES_PAGE: PageContent = {
       paragraphs: [
         `${DOC}, speaks ${LANGUAGES_SENTENCE}. You can describe your symptoms, ask questions and go over your medicines with the doctor in the language you are most comfortable with.`,
         'Family members are welcome to come with you, but they do not have to interpret for you during the visit with the doctor.',
+        INTERPRETER_LINE,
       ],
     },
     {

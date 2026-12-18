@@ -46,21 +46,21 @@ export const PAGE_META = {
     path: '/',
     lastModified: '2026-12-03',
     title: 'Family Physician in Sacramento, CA | Apollo Physicians',
-    description: `Accepting new patients, open Saturdays. Board-certified family physician at ${OFFICE.street}, Sacramento. Book online or call ${PHONES.main.display}.`,
+    description: `Accepting new patients, open weekdays. Board-certified family physician at ${OFFICE.street}, Sacramento. Book online or call ${PHONES.main.display}.`,
     navLabel: 'Home',
   },
   newPatients: {
     path: '/new-patients',
     lastModified: '2026-12-03',
     title: 'Doctor Accepting New Patients Sacramento | Apollo Physicians',
-    description: `Accepting new patients, with Saturday hours, at ${OFFICE.street}, Sacramento. Medicare, most Medi-Cal and major plans. Call ${PHONES.main.display}.`,
+    description: `Accepting new patients at ${OFFICE.street}, Sacramento. Medicare, Medi-Cal, dual-eligible plans and uninsured patients. Call ${PHONES.main.display}.`,
     navLabel: 'New patients',
   },
   annualPhysical: {
     path: '/annual-physical-sacramento',
     lastModified: '2026-12-03',
-    title: 'Annual Physical in Sacramento, CA | Open Saturdays',
-    description: `Annual physicals with a board-certified family doctor at ${OFFICE.street}, Sacramento. Saturday visits, Medicare accepted. ${PHONES.main.display}.`,
+    title: 'Annual Physical in Sacramento, CA | New Patients Welcome',
+    description: `Annual physicals with a board-certified family doctor at ${OFFICE.street}, Sacramento. Weekday visits and Medicare accepted. ${PHONES.main.display}.`,
     clinical: true,
     navLabel: 'Annual physical',
   },
@@ -70,7 +70,7 @@ export const PAGE_META = {
     // "Near" and "for" are accurate: the one office is in South Sacramento, about 12 minutes from Elk Grove. ", CA"
     // separates Elk Grove, California from Elk Grove Village, Illinois, which shares the search results.
     title: 'Family Physician Near Elk Grove, CA | Apollo Physicians',
-    description: `Family doctor for Elk Grove, CA, about 12 minutes away at ${OFFICE.street}, Sacramento. Open Saturdays, Punjabi and Hindi. ${PHONES.main.display}.`,
+    description: `Family doctor for Elk Grove, CA, about 12 minutes away at ${OFFICE.street}, Sacramento. Open on weekdays, Punjabi and Hindi. ${PHONES.main.display}.`,
     navLabel: 'Elk Grove patients',
   },
   panesar: {
@@ -83,8 +83,8 @@ export const PAGE_META = {
   services: {
     path: '/services',
     lastModified: '2026-12-03',
-    title: 'Family Medicine Services in Sacramento | Open Saturdays',
-    description: `Physicals, vaccinations, and diabetes and blood pressure care in South Sacramento. Saturday hours and telemedicine across California. Call ${PHONES.main.display}.`,
+    title: 'Family Medicine Services in Sacramento | Apollo Physicians',
+    description: `Physicals, vaccinations, and diabetes and blood pressure care in South Sacramento. Weekday hours and telemedicine across California. Call ${PHONES.main.display}.`,
     clinical: true,
     navLabel: 'Services',
   },
@@ -92,28 +92,28 @@ export const PAGE_META = {
     path: '/insurance-accepted',
     lastModified: '2026-12-03',
     title: 'Insurance & Payment Options, Sacramento: Medi-Cal, Medicare',
-    description: `Look up your plan: Medicare, most Medi-Cal plans, Aetna, Anthem, Blue Shield, Cigna, Health Net, UnitedHealthcare, IPAs or self-pay. Call ${PHONES.main.display}.`,
+    description: `Look up your coverage: Medicare, Medi-Cal, dual-eligible plans, Nivano Physicians, or no insurance with a sliding-fee discount program. Call ${PHONES.main.display}.`,
     navLabel: 'Insurance',
   },
   medicare: {
     path: '/medicare-doctor-sacramento',
     lastModified: '2026-12-03',
     title: 'Medicare Family Doctor in Sacramento | New Patients Welcome',
-    description: `Original Medicare accepted by a board-certified family doctor in Sacramento who speaks Punjabi and Hindi. New patients, Saturday hours. Call ${PHONES.main.display}.`,
+    description: `Original Medicare accepted by a board-certified family doctor in Sacramento who speaks Punjabi and Hindi. New patients are welcome. Call ${PHONES.main.display}.`,
     clinical: true,
   },
   selfPay: {
     path: '/doctor-without-insurance-sacramento',
     lastModified: '2026-12-03',
     title: 'Doctor Without Insurance in Sacramento | Self-Pay Visits',
-    description: `No insurance? See a board-certified family doctor in South Sacramento as a self-pay patient. Saturday hours, book online, what to ask first. ${PHONES.main.display}.`,
+    description: `No insurance? See a board-certified family doctor in South Sacramento. Ask about the sliding-fee discount, book online, what to ask first. ${PHONES.main.display}.`,
     clinical: true,
   },
   mediCal: {
     path: '/medi-cal-doctor-sacramento',
     lastModified: '2026-12-03',
     title: 'Medi-Cal Doctor in South Sacramento | New Patients Welcome',
-    description: `Most Medi-Cal plans accepted in South Sacramento. Steps to make Dr. Panesar your Medi-Cal primary doctor, what to bring, Saturday hours. ${PHONES.main.display}.`,
+    description: `Most Medi-Cal plans accepted in South Sacramento. Steps to make Dr. Panesar your Medi-Cal primary doctor, what to bring, and office hours. ${PHONES.main.display}.`,
     clinical: true,
   },
   nivano: {
@@ -126,8 +126,8 @@ export const PAGE_META = {
   languages: {
     path: '/punjabi-hindi-speaking-doctor-sacramento',
     lastModified: '2026-12-03',
-    title: 'Punjabi/Hindi-Speaking Doctor Sacramento | Open Saturdays',
-    description: `Family doctor who speaks Punjabi, Hindi and English in South Sacramento, near Elk Grove. Board certified, new patients, open Saturdays. Call ${PHONES.main.display}.`,
+    title: 'Punjabi/Hindi-Speaking Doctor Sacramento | Apollo Physicians',
+    description: `Family doctor who speaks Punjabi, Hindi and English in South Sacramento, near Elk Grove. Board certified, new patients, open weekdays. Call ${PHONES.main.display}.`,
   },
   sportsPhysical: {
     path: '/sports-physical-sacramento',
@@ -157,8 +157,8 @@ export const PAGE_META = {
   contact: {
     path: '/contact',
     lastModified: '2026-12-03',
-    title: 'Contact and Directions in Sacramento | Open Saturdays',
-    description: `Apollo Physicians, ${OFFICE.line}, next to Highway 99. Open Saturdays. Directions from Elk Grove. Call ${PHONES.main.display}.`,
+    title: 'Contact and Directions in Sacramento | Apollo Physicians',
+    description: `Apollo Physicians, ${OFFICE.line}, next to Highway 99. Open weekdays. Directions from Elk Grove. Call ${PHONES.main.display}.`,
     navLabel: 'Contact',
   },
   faq: {

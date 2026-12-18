@@ -5,15 +5,15 @@ import { OFFICE_HOURS } from '@/data/site';
 import { formatHoursRow } from '@/lib/content-utils';
 
 /**
- * The facts searchers compare before they click, under the buttons of every inner-page hero: new patients, Saturday
- * hours, the doctor's languages and the first-visit checklist. Each links to the page that proves it. All values come
- * from the shared data, so a change to the hours or languages reaches every page at once.
+ * The facts searchers compare before they click, under the buttons of every inner-page hero: new patients, the late
+ * Wednesday hours, the doctor's languages and the first-visit checklist. Each links to the page that proves it. All
+ * values come from the shared data, so a change to the hours or languages reaches every page at once.
  */
 export function VisitBadges() {
-  const saturday = OFFICE_HOURS?.find((row) => row.days.includes('Saturday'));
+  const wednesday = OFFICE_HOURS?.find((row) => row.days.includes('Wednesday'));
   const items = [
     { label: 'Accepting new patients', href: PAGE_META.newPatients.path },
-    ...(saturday ? [{ label: `Open ${formatHoursRow(saturday)}`, href: PAGE_META.contact.path }] : []),
+    ...(wednesday ? [{ label: `Open ${formatHoursRow(wednesday)}`, href: PAGE_META.contact.path }] : []),
     { label: `Doctor speaks ${LANGUAGES_SENTENCE}`, href: PAGE_META.languages.path },
     { label: 'First-visit checklist', href: `${PAGE_META.newPatients.path}#what-to-bring` },
   ];

@@ -28,7 +28,10 @@ export interface QuickFact {
 /** "Mon to Fri 8:30 am to 5:00 pm" style text for one row of office hours. */
 export function formatHoursRow(row: OfficeHoursRow): string {
   const short = (day: string) => day.slice(0, 3);
-  const days = row.days.length > 1 ? `${short(row.days[0] ?? '')} to ${short(row.days[row.days.length - 1] ?? '')}` : short(row.days[0] ?? '');
+  const days =
+    row.days.length > 1
+      ? `${short(row.days[0] ?? '')} ${row.days.length === 2 ? 'and' : 'to'} ${short(row.days[row.days.length - 1] ?? '')}`
+      : short(row.days[0] ?? '');
   const time = (value: string) => {
     const [h = '0', m = '00'] = value.split(':');
     const hour = Number(h);

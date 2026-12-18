@@ -25,7 +25,7 @@ import { mapsDirectionsUrl, mapsPlaceUrl, telHref } from '@/lib/utils';
 const HELP_CARDS: readonly { key: PageKey; title: string; text: string }[] = [
   { key: 'newPatients', title: 'New patients', text: 'Apollo Physicians is accepting new patients. See how to book and what to bring.' },
   { key: 'annualPhysical', title: 'Annual physical', text: 'A yearly preventive visit with a physical exam. See what to expect and bring.' },
-  { key: 'insurance', title: 'Insurance accepted', text: 'Medicare and several major health plans, and self-pay patients are welcome.' },
+  { key: 'insurance', title: 'Insurance accepted', text: 'Medicare, Medi-Cal and dual-eligible plans, with a sliding-fee discount for uninsured patients.' },
   { key: 'elkGrove', title: 'Family physician near Elk Grove, CA', text: 'About 12 minutes from Elk Grove by car, with drive times and routes.' },
   { key: 'contact', title: 'Contact and directions', text: 'Address, phone, a map and directions to the South Sacramento office.' },
 ];
@@ -146,7 +146,7 @@ export function HomeSections() {
         id="insurance"
         headingId="home-insurance-heading"
         title="Insurance we accept"
-        description={`Medicare and several major health plans. Call ${PHONES.main.display} to confirm your plan before your visit.`}
+        description={`Medicare, Medi-Cal and dual-eligible plans. Call ${PHONES.main.display} to confirm your plan before your visit.`}
         tone="muted"
       >
         <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
