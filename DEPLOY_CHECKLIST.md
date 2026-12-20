@@ -18,7 +18,7 @@ Only the owner can clear a gate.
 
 ## Before deploying
 
-- [ ] **Booking link.** "Book online" opens `https://www.chcahealth.org/`, the CHCA home page. An earlier check found no booking form there. Confirm the right page and set `NEXT_PUBLIC_BOOKING_URL`.
+- [x] **Booking link.** The owner confirmed on 20 Dec 2026 that "Book online" stays `https://www.chcahealth.org/`, the CHCA home page. No `NEXT_PUBLIC_BOOKING_URL` needed. An earlier check found no booking form on that page, so patients may still need to call.
 - [ ] Read the new text on `/`, `/primary-care-sacramento` and `/choosing-a-family-doctor-sacramento`.
 - [ ] `npm test`, `npm run typecheck`, `npm run lint`, `npm run build`, `npm run validate:schema` all pass.
 

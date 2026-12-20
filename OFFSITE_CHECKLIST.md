@@ -20,7 +20,7 @@ Use exactly this on every listing, character for character:
 - [ ] Primary category: Family practice physician. Add a secondary category only if it is true.
 - [ ] Hours match the table above, with holiday hours added.
 - [ ] Services: only those on the website's services page.
-- [ ] Appointment link: the real booking page, not a home page. See "Booking link" in `DEPLOY_CHECKLIST.md`.
+- [ ] Appointment link: `https://www.chcahealth.org/`, the same link as "Book online" on the website (owner, 20 Dec 2026).
 - [ ] Photos: your own pictures of the entrance, waiting room, exam room and team, with permission. No stock photos, no patients.
 - [ ] Languages: English, Punjabi and Hindi (Dr. Panesar).
 - [ ] Copy the "Ask for reviews" short link and the Maps link, and send both to whoever deploys the site.

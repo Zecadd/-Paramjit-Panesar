@@ -43,7 +43,7 @@ Test baseline (Phase 0): 383 passing. Current: 666 passing. The count may never 
 - D22 P5-5. Vitest here has no browser, so axe runs in `scripts/verify-seo-geo.mjs` (headless Chrome) on every page: 0 critical or serious issues.
 - D23 External links. All answer 200 except benefitscal.com and certificationmatters.org, which refuse automated requests (403). The certification page opens in a browser. benefitscal.com refused the browser here too, so it is **not verified**: open it from a US connection.
 - D24 `local-seo-audit` checklist applied by hand to the on-site part: name, address and phone as text, `tel:` links, map, LocalBusiness subtype, `areaServed`, `geo` and hours are all present. The off-site part is `OFFSITE_CHECKLIST.md`. `localseodata-tool` skipped (D7).
-- D25 The "Book online" target is the CHCA home page, which an earlier check found has no booking form. Left unchanged (the plan protects the booking link); it is the first item in `DEPLOY_CHECKLIST.md`.
+- D25 The "Book online" target is the CHCA home page, which an earlier check found has no booking form. Left unchanged (the plan protects the booking link). The owner confirmed it on 20 Dec 2026.
 
 ## NEXT
 
