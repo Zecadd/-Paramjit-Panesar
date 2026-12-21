@@ -43,7 +43,7 @@ export const metadata = buildMetadata({
  */
 const CHECKLIST = [
   ['Board certification', `${PROVIDER.name}, board certified in family medicine by the ${CREDENTIALS.boardBody}`],
-  ['Your insurance plan', 'Medicare, most Medi-Cal plans and several major health plans. Self-pay patients are welcome. Confirm your plan by phone.'],
+  ['Your insurance plan', 'Medicare, most Medi-Cal plans and dual-eligible plans. Uninsured patients can ask about a sliding-fee discount. Confirm your plan by phone.'],
   ['The drive', `One office, in South Sacramento: about ${ELK_GROVE_DRIVE.minutes} minutes by car from ZIP codes 95758 and 95624 (Google Maps, usual traffic)`],
   ['Visits without the drive', `${TELEMEDICINE} Ask whether your visit can be done this way.`],
   ['Language', `Dr. Panesar speaks ${LANGUAGES_SENTENCE}`],

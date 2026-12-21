@@ -118,12 +118,14 @@ describe('llms.txt', () => {
     expect(text).toContain('## Hours');
     expect(text).toContain('Telemedicine visits for patients in California.');
     expect(text).toContain('Medi-Cal: most plans.');
-    // Item 40 is open: Community Health Centers of America lists this office on chcahealth.org (checked 18 Nov 2026), so
-    // llms.txt says nothing either way about being, or not being, a community health center.
-    expect(text).not.toMatch(/community health center|free clinic|FQHC/i);
+    // Item 40, answered 18 Dec 2026: CHCA owns and operates the clinic. llms.txt names CHCA but never calls Apollo an FQHC.
+    expect(text).toContain('Community Health Centers of America (CHCA)');
+    expect(text).toContain('Sliding-Fee Discount Program');
+    expect(text).toContain('LanguageLine');
+    expect(text).not.toMatch(/free clinic|FQHC/i);
     expect(text).toContain('Speaks English, Punjabi and Hindi with patients.');
     for (const flags of [none, all]) {
-      expect(buildLlmsTxt(flags)).not.toMatch(/bilingual|spanish|staff speak|telehealth|24\/7|sliding|Vivant|River City/i);
+      expect(buildLlmsTxt(flags)).not.toMatch(/bilingual|staff speak|telehealth|24\/7|Vivant|River City/i);
     }
   });
 

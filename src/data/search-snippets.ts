@@ -5,7 +5,7 @@ import { OFFICE, PHONES } from '@/data/site';
  */
 export const SEARCH_SNIPPETS = {
   home: {
-    description: `Need a family doctor in Sacramento? Dr. Panesar is accepting new patients. Medicare, most Medi-Cal and major plans, Saturday hours. Call ${PHONES.main.display}.`,
+    description: `Need a family doctor in Sacramento? Dr. Panesar accepts new patients. Medicare, most Medi-Cal and dual-eligible plans, weekday hours. Call ${PHONES.main.display}.`,
     opening: `Apollo Physicians provides family medicine and primary care at ${OFFICE.street}, in South Sacramento. If you need a family doctor in Sacramento, Dr. Paramjit Panesar, MD, sees new patients for preventive visits and ongoing care. Call ${PHONES.main.display} to check your insurance or ask about paying without it, or book a visit online.`,
   },
   panesar: {

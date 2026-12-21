@@ -89,7 +89,7 @@ describe('client chunks carry no page copy (deploy-skew fix for the "Application
 describe('one source for the hours', () => {
   it('builds the sentence from OFFICE_HOURS', () => {
     expect(OFFICE_HOURS).not.toBeNull();
-    expect(HOURS_SENTENCE).toBe('Monday to Friday from 8:30 a.m. to 5:30 p.m. and Saturday from 9:00 a.m. to 2:00 p.m.');
+    expect(HOURS_SENTENCE).toBe('Monday and Tuesday from 8:00 a.m. to 5:00 p.m., Wednesday from 9:00 a.m. to 6:00 p.m. and Thursday and Friday from 8:00 a.m. to 5:00 p.m.');
   });
 
   it('writes no hours by hand anywhere else', () => {
@@ -103,7 +103,8 @@ describe('entity disambiguation', () => {
   it('is in the clinic schema, the footer and both llms files', () => {
     expect(clinicNode().disambiguatingDescription).toBe(DISAMBIGUATION);
     expect(DISAMBIGUATION).toMatch(/not affiliated with Apollo Hospitals in India/);
-    expect(DISAMBIGUATION).not.toMatch(/independent/i); // TODO_VERIFY: client-confirmations item 40
+    expect(DISAMBIGUATION).not.toMatch(/independent/i); // CHCA owns and operates the clinic (owner, 18 Dec 2026)
+    expect(DISAMBIGUATION).toMatch(/Community Health Centers of America \(CHCA\)/);
     expect(readFileSync('src/components/layout/Footer.tsx', 'utf8')).toContain('{DISAMBIGUATION}');
     expect(buildLlmsTxt()).toContain('not affiliated with Apollo Hospitals');
     expect(buildLlmsFullTxt()).toContain(DISAMBIGUATION);

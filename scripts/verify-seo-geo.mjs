@@ -26,7 +26,8 @@ import { join } from 'node:path';
 const BASE = (process.argv[2] ?? 'http://localhost:3100').replace(/\/$/, '');
 const SITE = 'https://www.apollophysicians.com';
 const AXE = readFileSync(new URL('../node_modules/axe-core/axe.min.js', import.meta.url), 'utf8');
-const LEGACY_NAP = [/916[-. )]*824[-. ]*3278/, /Saturday:?\s*Closed/i, /Sat(urday)?\s+closed/i, /5:00\s*(pm|p\.m\.)/i];
+// The hours before 18 Dec 2026 (8:30 to 5:30, Saturday 9 to 2) are legacy now; closed Saturday and 5:00 p.m. are current.
+const LEGACY_NAP = [/916[-. )]*824[-. ]*3278/, /8:30\s*(am|a\.m\.)/i, /5:30\s*(pm|p\.m\.)/i, /Saturday (from )?9/i, /open Saturdays?/i];
 const REDIRECTS = {
   '/locations': '/contact',
   '/locations/sacramento': '/contact',

@@ -156,7 +156,7 @@ describe('every key page has 8 or more questions', () => {
 
 describe('payment pages', () => {
   it('end every insurance page with the owner-required "verify your plan" line', () => {
-    expect(VERIFY_PLAN_LINE).toBe(`Call ${PHONES.main.display} to verify your exact plan, because networks change.`);
+    expect(VERIFY_PLAN_LINE).toBe(`Accepted plans vary by provider. Please call ${PHONES.main.display} to confirm coverage and provider availability before your visit.`);
     for (const page of [INSURANCE, MEDICARE, MEDI_CAL, NIVANO]) {
       expect(page.blocks.at(-1)?.paragraphs?.at(-1), page.h1).toBe(VERIFY_PLAN_LINE);
     }
@@ -165,12 +165,13 @@ describe('payment pages', () => {
   it('never calls the practice a community health center, FQHC or free clinic', () => {
     const text = JSON.stringify([INSURANCE, MEDICARE, MEDI_CAL, NIVANO, SELF_PAY, MEDI_CAL_DIRECT_ANSWER, NIVANO_DIRECT_ANSWER]);
     expect(text).not.toMatch(/\b(is|are) (an? )?(FQHC|community health center|free clinic)/i);
-    expect(text).not.toMatch(/Vivant|River City|sliding/i);
+    expect(text).not.toMatch(/Vivant|River City/i);
   });
 
-  it('make no claim the practice has not confirmed (assignment, Advantage plan names, discounts)', () => {
+  it('make no claim the practice has not confirmed (assignment, Advantage plan names, FQHC)', () => {
+    // The sliding-fee discount through CHCA was supplied by the owner on 18 Dec 2026, so "sliding" and "discount" are allowed.
     const text = JSON.stringify([MEDICARE, SELF_PAY, MEDICARE_DIRECT_ANSWER, SELF_PAY_DIRECT_ANSWER]);
-    expect(text).not.toMatch(/accepts? (Medicare )?assignment|sliding|discount|community health|FQHC|free clinic/i);
+    expect(text).not.toMatch(/accepts? (Medicare )?assignment|FQHC|free clinic/i);
     expect(text).not.toMatch(/SCAN|Molina|Humana|Kaiser/);
   });
 });
@@ -184,9 +185,11 @@ describe('only confirmed facts are answered', () => {
     expect(text).not.toMatch(/bilingual|telehealth|walk-in|24\/7|years of experience/i);
   });
 
-  it('states the confirmed hours exactly', () => {
-    expect(text).toContain('Monday to Friday from 8:30 a.m. to 5:30 p.m. and Saturday from 9:00 a.m. to 2:00 p.m.');
-    expect(text).not.toMatch(/5:00 p\.m\.|Saturday closed/i);
+  it('states the owner hours of 18 Dec 2026 exactly', () => {
+    expect(text).toContain(
+      'Monday and Tuesday from 8:00 a.m. to 5:00 p.m., Wednesday from 9:00 a.m. to 6:00 p.m. and Thursday and Friday from 8:00 a.m. to 5:00 p.m.',
+    );
+    expect(text).not.toMatch(/8:30 a\.m\.|5:30 p\.m\.|Saturday from|Saturday visit/i);
   });
 
   it('answers the owner-confirmed questions: new patients, board certification, insurance, online booking', () => {

@@ -8,9 +8,9 @@ Only the owner can clear a gate.
 
 | Gate | Waiting for | Status | What the site does until then |
 |---|---|---|---|
-| S1 Hours | Dr. Panesar confirms the hours | PENDING | Shows the hours in `src/data/site.ts`; no page writes its own |
+| S1 Hours | Dr. Panesar confirms the hours | PENDING | Shows the owner's 18 Dec 2026 hours from `src/data/site.ts` (weekdays, later on Wednesday, closed Saturday and Sunday); no page writes its own |
 | S2 Google listings | Who owns the profile, the Maps link and the review link | PENDING | No Google or social links in `sameAs`; no review button; directions go to the address |
-| S3 Plans and networks | The exact plans and networks | PENDING | Sutter Health, Hill Physicians and Nivano Physicians appear only as medical groups or networks, with "confirm your plan" |
+| S3 Plans and networks | The exact plans and networks | PENDING | Shows the owner's 18 Dec 2026 list: Medicare, Medi-Cal and dual-eligible plans, plus a sliding-fee discount through CHCA. Nivano Physicians appears only as a medical group, with "confirm your plan". Sutter Health, Hill Physicians and the commercial plans were removed |
 | S4 Self-pay prices | A fee sheet | PENDING | No dollar amount anywhere |
 | S5 Other two providers | Names and credentials | PENDING | No page, name or schema for them |
 | S6 Redirects | A test on the live domain | PENDING | Implemented and unit-tested, **unverified in production** |

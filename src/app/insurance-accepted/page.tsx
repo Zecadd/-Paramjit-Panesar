@@ -46,7 +46,7 @@ function PlansTable() {
     <Section id="plans" headingId="insurance-plans-heading" title="Look up your plan" description={`Provided by the practice on ${INSURANCE_LIST_DATE}.`}>
       <InsuranceLookup rows={INSURANCE_LOOKUP} />
       <p className="mt-4 max-w-3xl text-navy-800">
-        Plans and networks change, so confirm yours before your visit. Call {PHONES.main.display} with your plan name.
+        Accepted plans vary by provider. Please call {PHONES.main.display} to confirm coverage and provider availability before your visit.
       </p>
       <div className="mt-6 flex flex-wrap gap-3">
         <ButtonLink href={telHref(PHONES.main.tel)} variant="primary">

@@ -74,3 +74,12 @@ Home title note (13 Dec 2026): Home title changed from the live "Family Physicia
 ## Home title restored (21 Dec 2026)
 
 - `/` title is back to `Family Physician in Sacramento, CA | Apollo Physicians`, and its share image to the matching headline. The owner made "family physician in sacramento" the main target, and the home page already ranked for the "physician" wording. "Family doctor in Sacramento" stays in the meta description and the opening paragraph. "Best" stays on the guide only (California B&P §651 risk, and the two pages would compete). This replaces the Phase 2 title change, which was never deployed.
+
+## Merged with main: CHCA transition (21 Dec 2026)
+
+`main` gained the owner's 18 Dec 2026 facts: new hours (closed Saturday and Sunday), CHCA owning and running the clinic, a new coverage list, a site-wide notice and an interpreter line. They now replace this branch's older facts.
+
+- **Coverage.** Medicare, Medi-Cal and dual-eligible plans, plus CHCA's sliding-fee discount. Nivano Physicians is shown only as a medical group (gate S3). Sutter Health, Hill Physicians and the commercial plans are gone everywhere.
+- **Saturday removed.** The home meta description ("Saturday hours") and the "Why families choose" points ("Saturday hours", "six major health plans") were rewritten. The titles from `main` already used weekday wording.
+- **`/insurance-accepted` meta description.** It no longer lists Nivano with the insurers.
+- **Sitemap dates** moved to 18 Dec 2026, because hours and coverage changed on every page.

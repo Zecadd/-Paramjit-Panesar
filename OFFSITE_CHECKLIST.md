@@ -10,11 +10,11 @@ Use exactly this on every listing, character for character:
 | Address | 8191 Timberlake Way, Suite 200, Sacramento, CA 95823 |
 | Phone | 916-236-5800 |
 | Website | https://www.apollophysicians.com |
-| Hours | Monday to Friday 8:30 a.m. to 5:30 p.m., Saturday 9:00 a.m. to 2:00 p.m., Sunday closed. **Dr. Panesar confirms these first (gate S1):** in November 2026 the Google listing and the CHCA page each showed different hours |
+| Hours | Monday, Tuesday, Thursday and Friday 8:00 a.m. to 5:00 p.m.; Wednesday 9:00 a.m. to 6:00 p.m.; closed Saturday and Sunday. These are the hours the owner gave on 18 Dec 2026 for the CHCA transition. **Dr. Panesar confirms them before any listing changes (gate S1)** |
 
 ## 1. Google Business Profile
 
-- [ ] Confirm who owns the profile, and that at least two people are owners (gate S2).
+- [ ] Confirm who owns the profile, and that at least two people are owners (gate S2). CHCA now owns and runs the clinic, so agree with CHCA which listing is the practice's and who manages it.
 - [ ] Find every listing for this address or for Dr. Panesar. Keep one for the practice and report true duplicates. Do not create an Elk Grove listing.
 - [ ] Website field: `https://www.apollophysicians.com`. In November 2026 it pointed to another domain.
 - [ ] Primary category: Family practice physician. Add a secondary category only if it is true.
@@ -42,7 +42,7 @@ Claim or correct each one, using the table above.
 - [ ] Yelp, Superpages, MapQuest. One of them showed a wrong phone number in November 2026
 - [ ] NPPES: Dr. Panesar updates the practice address. Many directories copy it
 - [ ] CAQH ProView, which many health plans read
-- [ ] Each health plan's directory, and the Hill Physicians, Sutter Health and Nivano Physicians network directories. Write down the exact plans that list Dr. Panesar and the date. That answers gate S3
+- [ ] Each health plan's directory (Medicare Advantage and Medi-Cal plans), and the Nivano Physicians directory. Write down the exact plans that list Dr. Panesar and the date. That answers gate S3
 - [ ] Ask for the old staging copy at `apollophysicians.riolabz.com` to be taken down. It shows an old suite and phone number
 
 ## 4. Local links

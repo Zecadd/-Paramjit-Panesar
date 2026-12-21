@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { Clock, MapPin, Phone } from 'lucide-react';
 import { FOOTER_COLUMNS } from '@/data/navigation';
 import { ACCEPTING_NEW_PATIENTS, CONFIRM_PLAN_LINE } from '@/data/practice';
-import { BOOKING_URL, BRAND, DIRECTIONS_URL, DISAMBIGUATION, OFFICE, OFFICE_HOURS, PHONES } from '@/data/site';
+import { BOOKING_URL, BRAND, CLOSED_DAYS, DIRECTIONS_URL, DISAMBIGUATION, OFFICE, OFFICE_HOURS, PHONES } from '@/data/site';
 import { formatHoursRow } from '@/lib/content-utils';
 import { telHref } from '@/lib/utils';
 
@@ -43,7 +43,7 @@ export function Footer() {
               <p className="flex items-start gap-2">
                 <Clock className="mt-0.5 h-4 w-4 shrink-0 text-teal-300" aria-hidden="true" />
                 <span>
-                  {OFFICE_HOURS.map(formatHoursRow).join('; ')}. Closed Sunday.
+                  {OFFICE_HOURS.map(formatHoursRow).join('; ')}. Closed {CLOSED_DAYS}.
                 </span>
               </p>
             ) : null}

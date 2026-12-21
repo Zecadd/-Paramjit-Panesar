@@ -20,46 +20,45 @@ import { ELK_GROVE_DRIVE, HOURS_SENTENCE, LOCATION, OFFICE, PHONES } from './sit
 export const ACCEPTING_NEW_PATIENTS: boolean = true;
 
 /**
- * OWNER. The accepted health plans, in the owner's order. Medi-Cal was confirmed on 11 Nov 2026 ("most plans"; the plan
- * names were not supplied, so the copy says "most Medi-Cal plans" and asks people to call).
+ * OWNER, 18 Dec 2026 (CHCA transition request): Medicare, Medi-Cal and dual-eligible plans are featured; Hill
+ * Physicians, Sutter Health and the commercial plans (Aetna, Anthem Blue Cross, Blue Shield of California, Cigna,
+ * Health Net, UnitedHealthcare) were removed. Nivano Physicians (confirmed 11 Nov 2026) was not named for removal; it is a
+ * medical group, so it sits in MEDICAL_GROUPS, not here (gate S3).
+ * Uninsured patients are offered CHCA's sliding-fee discount program (UNINSURED_LINE).
  */
-export const INSURANCE_ACCEPTED: readonly string[] = [
-  'Aetna',
-  'Anthem Blue Cross',
-  'Blue Shield of California',
-  'Cigna',
-  'Health Net',
-  'UnitedHealthcare',
-  'Medicare',
-  'Medi-Cal',
-];
+export const INSURANCE_ACCEPTED: readonly string[] = ['Medicare', 'Medi-Cal', 'dual-eligible (Medicare and Medi-Cal) plans'];
 
 /**
  * OWNER. Medical groups and networks, never listed with the insurers (gate S3, pending the owner's carrier roster). Each
  * mention sits in a line that says "network" or "medical group", and none appears in JSON-LD, meta tags or titles; the
  * Nivano page alone may name Nivano there.
  */
-export const MEDICAL_GROUPS = ['Sutter Health', 'Hill Physicians', 'Nivano Physicians'] as const;
-export const NAMES_MEDICAL_GROUP = /Sutter|Hill Physicians|Nivano/;
-export const MEDICAL_GROUPS_SENTENCE = `Medical groups and networks: ${MEDICAL_GROUPS[0]}, ${MEDICAL_GROUPS[1]} and ${MEDICAL_GROUPS[2]}.`;
+export const MEDICAL_GROUPS = ['Nivano Physicians'] as const;
+export const NAMES_MEDICAL_GROUP = /Nivano/;
+export const MEDICAL_GROUPS_SENTENCE = `Medical group: ${MEDICAL_GROUPS[0]} (not an insurance company).`;
 export const CONFIRM_PLAN_LINE = `Please confirm your plan with our office at ${PHONES.main.display}.`;
 
 /** The same list split by type, for the insurance page. */
 export const INSURANCE_GROUPS = [
-  {
-    type: 'Health plan',
-    names: ['Aetna', 'Anthem Blue Cross', 'Blue Shield of California', 'Cigna', 'Health Net', 'UnitedHealthcare'],
-  },
   { type: 'Medicare', names: ['Medicare'] },
   { type: 'Medi-Cal', names: ['Medi-Cal (most plans)'] },
-  {
-    type: 'Medical groups and networks',
-    names: ['Sutter Health (medical group network)', 'Hill Physicians (medical group)', 'Nivano Physicians (physician network)'],
-  },
+  { type: 'Dual-eligible', names: ['Medicare and Medi-Cal (Medi-Medi) plans'] },
+  { type: 'Medical group or network', names: ['Nivano Physicians (physician network)'] },
+  { type: 'No insurance', names: ['Sliding-Fee Discount Program (through CHCA)'] },
 ] as const;
 
 /** Date the practice last supplied the plan list. Shown on the insurance page. */
-export const INSURANCE_LIST_DATE = '11 November 2026';
+export const INSURANCE_LIST_DATE = '18 December 2026';
+
+/** OWNER, 18 Dec 2026: uninsured patients use CHCA's sliding-fee discount program. */
+export const UNINSURED_LINE = 'Patients without insurance can ask about the Sliding-Fee Discount Program, managed through CHCA.';
+
+/** OWNER, 18 Dec 2026: interpretation offered at the clinic, in the practice's own words. */
+export const INTERPRETER_LINE = 'Free professional medical interpretation in Spanish and 240+ languages is available for all visits via LanguageLine.';
+
+/** OWNER, 18 Dec 2026: who runs the clinic. Used in the footer, FAQs and llms.txt. */
+export const OPERATOR_LINE =
+  'Apollo Physicians provides contracted physician and nurse practitioner care at the South Sacramento clinic of Community Health Centers of America (CHCA), which owns and operates the clinic.';
 
 /** CONFIRMED 11 Nov 2026 (item 27): telemedicine for patients in California. Visit types were not supplied. */
 export const TELEMEDICINE = 'Telemedicine visits for patients in California.';
@@ -167,7 +166,7 @@ export const WHY_FAMILIES_CHOOSE: readonly { title: string; text: string; link: 
     link: { label: 'Dr. Panesar’s training and credentials', href: '/dr-paramjit-panesar-md' },
   },
   {
-    title: 'Saturday hours',
+    title: 'Later hours on Wednesdays',
     text: `The office is open ${HOURS_SENTENCE}`,
     link: { label: 'Hours, map and directions', href: '/contact' },
   },
@@ -177,8 +176,8 @@ export const WHY_FAMILIES_CHOOSE: readonly { title: string; text: string; link: 
     link: { label: 'Punjabi and Hindi speaking doctor', href: '/punjabi-hindi-speaking-doctor-sacramento' },
   },
   {
-    title: 'Medicare, Medi-Cal and major plans',
-    text: 'Medicare, most Medi-Cal plans and six major health plans are accepted, and people without insurance can pay for their own visit.',
+    title: 'Medicare, Medi-Cal and dual-eligible plans',
+    text: 'Medicare, most Medi-Cal plans and dual-eligible (Medi-Medi) plans are accepted, and people without insurance can ask about the sliding-fee discount.',
     link: { label: 'Insurance and payment options', href: '/insurance-accepted' },
   },
   {
@@ -205,7 +204,7 @@ export const LLMS_CONFIRMED = {
   appointmentAvailability: true,
 } as const;
 
-/** Printed insurance list in reading order, e.g. "Aetna, Cigna, and Medicare". */
+/** Printed insurance list in reading order, e.g. "Medicare, Medi-Cal, and Nivano Physicians". */
 export function insuranceSentence(): string {
   const list = [...INSURANCE_ACCEPTED];
   const last = list.pop() ?? '';
@@ -221,7 +220,7 @@ const ELK_DRIVE = `about ${ELK_GROVE_DRIVE.minutes} minutes`;
  */
 
 /** 40 to 60 words, directly under the home page H1. Quotable on its own. */
-export const HOME_DIRECT_ANSWER = `Apollo Physicians is a family medicine and primary care practice at ${OFFICE.line}, led by ${PROVIDER.name}, who is board certified in family medicine. New patients are welcome, and the office accepts Medicare and several major health plans. Patients without insurance are welcome too. Book online or call ${CALL}.`;
+export const HOME_DIRECT_ANSWER = `Apollo Physicians is a family medicine and primary care practice at ${OFFICE.line}, led by ${PROVIDER.name}, who is board certified in family medicine. New patients are welcome, and the office accepts Medicare, Medi-Cal and dual-eligible plans. Uninsured patients can ask about a sliding-fee discount. Book online or call ${CALL}.`;
 
 /**
  * 40 to 60 words, directly under the Elk Grove page H1. It answers "who, where, how far, how qualified" in that
@@ -254,7 +253,7 @@ export const HOME_FAQS: readonly FaqItem[] = [
   {
     schema: false,
     question: 'What insurance does Apollo Physicians accept?',
-    answer: `Apollo Physicians accepts ${insuranceSentence()}. ${MEDICAL_GROUPS_SENTENCE} ${CONFIRM_PLAN_LINE} Plans and networks can change, so ask before your first visit.`,
+    answer: `Apollo Physicians accepts ${insuranceSentence()}. ${MEDICAL_GROUPS_SENTENCE} ${UNINSURED_LINE} ${CONFIRM_PLAN_LINE} Plans can change, so ask before your first visit.`,
   },
   {
     question: 'Can I book an appointment online?',
@@ -289,8 +288,12 @@ export const HOME_FAQS: readonly FaqItem[] = [
     answer: `Apollo Physicians offers family medicine and primary care in South Sacramento with ${PROVIDER.name}: ${servicesSentence()}. Telemedicine visits are available for patients in California. Call ${CALL} to ask whether a service fits your needs.`,
   },
   {
+    question: 'Who runs the clinic where Apollo Physicians sees patients?',
+    answer: `${OPERATOR_LINE} The clinic is at ${OFFICE.line}. Online appointments and clinic operations are managed through CHCA. Call ${CALL} with any question about your visit.`,
+  },
+  {
     question: 'What are the office hours at Apollo Physicians?',
-    answer: `Apollo Physicians is open ${HOURS_SENTENCE} Pacific time. The South Sacramento office is closed on Sunday. You can book online at any time, or call ${CALL} while the office is open.`,
+    answer: `Apollo Physicians is open ${HOURS_SENTENCE} Pacific time. The South Sacramento office is closed on Saturday and Sunday. You can book online at any time, or call ${CALL} while the office is open.`,
   },
 ];
 
@@ -301,7 +304,7 @@ export const PANESAR_FAQS: readonly FaqItem[] = [
   },
   {
     question: 'What languages does Dr. Panesar speak?',
-    answer: `${PROVIDER.name}, speaks ${LANGUAGES_SENTENCE} with patients at Apollo Physicians, ${OFFICE.street}, in South Sacramento. Patients can have the whole visit with the doctor in Punjabi or Hindi. Mention your language when you call ${CALL} to book, so the office can note it.`,
+    answer: `${PROVIDER.name}, speaks ${LANGUAGES_SENTENCE} with patients at Apollo Physicians, ${OFFICE.street}, in South Sacramento. Patients can have the whole visit with the doctor in Punjabi or Hindi. ${INTERPRETER_LINE} Mention your language when you call ${CALL}.`,
   },
   {
     question: 'Who is Dr. Paramjit Panesar?',
@@ -328,7 +331,7 @@ export const PANESAR_FAQS: readonly FaqItem[] = [
 export const ELK_GROVE_FAQS: readonly FaqItem[] = [
   {
     question: 'Does Apollo Physicians serve patients from Elk Grove?',
-    answer: `Yes. Elk Grove patients are seen at the one Apollo Physicians office, ${OFFICE.street}, in South Sacramento. You can book online, new patients are welcome, and the office accepts Medicare and several major health plans. Call ${CALL} to book your first visit.`,
+    answer: `Yes. Elk Grove patients are seen at the one Apollo Physicians office, ${OFFICE.street}, in South Sacramento. You can book online, new patients are welcome, and the office accepts Medicare, Medi-Cal and dual-eligible plans. Call ${CALL} to book your first visit.`,
   },
   {
     question: 'Who is the family doctor at Apollo Physicians for Elk Grove patients?',
@@ -340,8 +343,8 @@ export const ELK_GROVE_FAQS: readonly FaqItem[] = [
     answer: `Elk Grove patients get the same family medicine care as every Apollo Physicians patient: ${servicesSentence()}. Some visits can be done by telemedicine. Call ${CALL} to ask which kind of visit fits your needs.`,
   },
   {
-    question: 'Is the office open on Saturday for Elk Grove patients?',
-    answer: `Yes. Apollo Physicians is open ${HOURS_SENTENCE} Pacific time, and closed on Sunday, so Elk Grove patients who work weekdays can ask for a Saturday visit. Book online at any time or call ${CALL}.`,
+    question: 'What are the office hours for Elk Grove patients?',
+    answer: `Apollo Physicians is open ${HOURS_SENTENCE} Pacific time, and closed on Saturday and Sunday. Elk Grove patients can book online at any time, or call ${CALL} while the office is open.`,
   },
   {
     question: 'How long is the drive from Elk Grove?',
@@ -365,7 +368,7 @@ export const ELK_GROVE_FAQS: readonly FaqItem[] = [
   },
   {
     question: 'Can Elk Grove patients without insurance be seen?',
-    answer: `Yes. Apollo Physicians sees patients without insurance at its South Sacramento office, including patients from Elk Grove. Say you will pay for yourself when you call ${CALL}, ask what the visit includes, or book online. The office is ${ELK_DRIVE} by car from Elk Grove.`,
+    answer: `Yes. Apollo Physicians sees patients without insurance at its South Sacramento office, including patients from Elk Grove. When you call ${CALL}, ask about the Sliding-Fee Discount Program, managed through CHCA, or book online. The office is ${ELK_DRIVE} by car from Elk Grove.`,
   },
   {
     question: 'Is the office near a hospital?',

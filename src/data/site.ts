@@ -50,7 +50,7 @@ export const PHYSICIAN_PROFILES: readonly string[] = PHYSICIAN_PROFILE_LIST.map(
  * office, its phone 916-236-5800 and the corrected hours. Nothing here is published while the list is empty.
  * TODO_VERIFY Google Business Profile: the claimed "Apollo Physicians" place is CID 1496030574359273550
  *   (https://www.google.com/maps?cid=1496030574359273550, read 21 Nov 2026); add it once the owner confirms the
- *   listing is theirs (client-confirmations item 33) and its Saturday hours are fixed.
+ *   listing is theirs (client-confirmations item 33) and its hours match OFFICE_HOURS.
  * TODO_VERIFY Yelp: claimed, but still shows the legacy phone number (21 Nov 2026). Add after the phone is corrected.
  * TODO_VERIFY Healthgrades: not checked (blocked from our connection).
  * TODO_VERIFY NPI Registry: the owner told us not to publish the NPI (Nov 2026). Leave out unless that changes.
@@ -82,17 +82,18 @@ export const BRAND: { readonly name: string; readonly legalName: string | null }
  * the Philippines, Malaysia and Pakistan were 7.7% of AI-search impressions (Search Console, 24 to 30 Nov 2026).
  * Shown in the footer of every page and used as the clinic's schema.org disambiguatingDescription and in llms.txt.
  * Non-affiliation stated by the site owner in the 3 Dec 2026 brief.
- * TODO_VERIFY: do not call the practice "independent" until client-confirmations item 40 (who operates the office,
- * and its link to the online booking provider) is answered.
+ * Item 40 answered by the site owner on 18 Dec 2026: Community Health Centers of America (CHCA) owns and operates the
+ * clinic, and Apollo Physicians provides contracted physician and nurse practitioner care there. Never call the
+ * practice "independent".
  */
 export const DISAMBIGUATION =
-  'Apollo Physicians Medical Group is a family medicine practice in South Sacramento, California, United States. It is not affiliated with Apollo Hospitals in India.';
+  'Apollo Physicians Medical Group provides contracted family medicine care at the Community Health Centers of America (CHCA) clinic in South Sacramento, California, United States. It is not affiliated with Apollo Hospitals in India.';
 
 /**
- * Office hours. CONFIRMED by the practice on 11 Nov 2026 (client-confirmations.md, item 6): Monday to Friday
- * 8:30 to 5:30, Saturday 9:00 to 2:00, Sunday closed. The contact page, Quick Facts, llms.txt and the schema
- * `openingHoursSpecification` all read this one value. Google Business Profile, WebMD and Vitals still show
- * 8:30 to 5:00 with Saturday closed and must be corrected to match.
+ * Office hours. Given by the site owner on 18 Dec 2026 for the CHCA transition (replaces the 11 Nov 2026 hours):
+ * Monday, Tuesday, Thursday and Friday 8:00 to 5:00, Wednesday 9:00 to 6:00, Saturday and Sunday closed. The contact
+ * page, Quick Facts, llms.txt and the schema `openingHoursSpecification` all read this one value. Google Business
+ * Profile, WebMD and Vitals must be corrected to match.
  */
 export interface OfficeHoursRow {
   /** schema.org day names, for example ["Monday", "Tuesday"]. */
@@ -102,9 +103,13 @@ export interface OfficeHoursRow {
   closes: string;
 }
 export const OFFICE_HOURS: readonly OfficeHoursRow[] | null = [
-  { days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '08:30', closes: '17:30' },
-  { days: ['Saturday'], opens: '09:00', closes: '14:00' },
+  { days: ['Monday', 'Tuesday'], opens: '08:00', closes: '17:00' },
+  { days: ['Wednesday'], opens: '09:00', closes: '18:00' },
+  { days: ['Thursday', 'Friday'], opens: '08:00', closes: '17:00' },
 ];
+
+/** Days the office is closed, for copy such as "Closed Saturday and Sunday." */
+export const CLOSED_DAYS = 'Saturday and Sunday';
 
 /** "8:30 a.m." from "08:30". */
 function clock(hhmm: string): string {
@@ -113,12 +118,17 @@ function clock(hhmm: string): string {
 }
 
 /**
- * The hours as a sentence fragment, for copy: "Monday to Friday from 8:30 a.m. to 5:30 p.m. and Saturday from 9:00 a.m.
- * to 2:00 p.m." Every FAQ and page that states the hours uses this, so a change to OFFICE_HOURS reaches all of them.
+ * The hours as a sentence fragment, for copy: "Monday and Tuesday from 8:00 a.m. to 5:00 p.m., Wednesday from 9:00 a.m.
+ * to 6:00 p.m. and Thursday and Friday from 8:00 a.m. to 5:00 p.m." Every FAQ and page that states the hours uses this,
+ * so a change to OFFICE_HOURS reaches all of them. Two days read "X and Y"; three or more read "X to Y".
  */
-export const HOURS_SENTENCE = (OFFICE_HOURS ?? [])
-  .map((row) => `${row.days.length > 1 ? `${row.days[0]} to ${row.days[row.days.length - 1]}` : row.days[0]} from ${clock(row.opens)} to ${clock(row.closes)}`)
-  .join(' and ');
+function dayRange(days: readonly string[]): string {
+  if (days.length === 1) return days[0] ?? '';
+  return `${days[0]} ${days.length === 2 ? 'and' : 'to'} ${days[days.length - 1]}`;
+}
+const HOURS_PARTS = (OFFICE_HOURS ?? []).map((row) => `${dayRange(row.days)} from ${clock(row.opens)} to ${clock(row.closes)}`);
+export const HOURS_SENTENCE =
+  HOURS_PARTS.length > 1 ? `${HOURS_PARTS.slice(0, -1).join(', ')} and ${HOURS_PARTS[HOURS_PARTS.length - 1]}` : (HOURS_PARTS[0] ?? '');
 
 /** Areas served, as given by the owner on 6 Nov 2026. Shown on the home and contact pages and in the schema. */
 export const AREAS_SERVED = {

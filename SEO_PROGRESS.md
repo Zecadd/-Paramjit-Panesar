@@ -45,6 +45,7 @@ Test baseline (Phase 0): 383 passing. Current: 666 passing. The count may never 
 - D24 `local-seo-audit` checklist applied by hand to the on-site part: name, address and phone as text, `tel:` links, map, LocalBusiness subtype, `areaServed`, `geo` and hours are all present. The off-site part is `OFFSITE_CHECKLIST.md`. `localseodata-tool` skipped (D7).
 - D25 The "Book online" target is the CHCA home page, which an earlier check found has no booking form. Left unchanged (the plan protects the booking link). The owner confirmed it on 20 Dec 2026.
 - D26 Home title (21 Dec 2026). The owner made "family physician in sacramento" the main target and "best family physician in sacramento" the second; the home title goes back to the physician variant, "best" stays on the guide only, and the other keywords keep their pages. This overrides `HOME_TITLE_VARIANT: doctor`.
+- D27 Merge with `main` (21 Dec 2026). `main`'s 18 Dec owner facts (hours, CHCA, coverage) win over the branch. Nivano Physicians stays in `MEDICAL_GROUPS`, not in the insurer list, so the S3 rule still holds. Gates S1 and S3 stay PENDING: the new facts came through a website request, and only the owner can clear a gate.
 
 ## NEXT
 

@@ -149,7 +149,7 @@ export function clinicNode(): Node {
     areaServed: areaServed(),
     isAcceptingNewPatients: ACCEPTING_NEW_PATIENTS,
     // The plans are listed on the insurance page. paymentAccepted means payment methods, so it says only that.
-    paymentAccepted: 'Health insurance, self-pay',
+    paymentAccepted: 'Medicare, Medi-Cal, sliding-fee discount (uninsured)',
     ...(hours ? { openingHoursSpecification: hours } : {}),
     ...(services.length ? { availableService: services } : {}),
     employee: { '@id': PHYSICIAN_ID },

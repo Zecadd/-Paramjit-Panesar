@@ -25,7 +25,8 @@ describe('home page (P2-1 to P2-3)', () => {
     expect(home.title.length).toBeLessThanOrEqual(60);
     expect(home.description.length).toBeGreaterThanOrEqual(150);
     expect(home.description.length).toBeLessThanOrEqual(160);
-    for (const fact of ['Sacramento', 'Dr. Panesar', 'Medicare', 'Saturday', PHONES.main.display]) expect(home.description).toContain(fact);
+    for (const fact of ['Sacramento', 'Dr. Panesar', 'Medicare', PHONES.main.display]) expect(home.description).toContain(fact);
+    expect(home.description).not.toMatch(/Saturday/); // closed Saturdays since 18 Dec 2026
   });
 
   it('has one H1 and says "family doctor in Sacramento" in the first 100 words', () => {

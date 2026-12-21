@@ -49,7 +49,7 @@ describe('Elk Grove page targets Elk Grove, California, honestly', () => {
   it('answers who the doctor is and when the office is open', () => {
     const questions = ELK_GROVE_FAQS.map((f) => f.question).join('\n');
     expect(questions).toMatch(/Who is the family doctor/);
-    expect(questions).toMatch(/Saturday/);
+    expect(questions).toMatch(/office hours/);
   });
 });
 

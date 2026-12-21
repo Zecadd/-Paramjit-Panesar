@@ -3,17 +3,20 @@ import {
   CONFIRM_PLAN_LINE,
   CREDENTIALS,
   ELK_GROVE_NOTE,
+  INTERPRETER_LINE,
   LANGUAGES_SENTENCE,
   LLMS_CONFIRMED,
   MEDICAL_GROUPS_SENTENCE,
+  OPERATOR_LINE,
   OTHER_PROVIDERS,
   PROVIDER,
   SPECIALTY,
   TELEMEDICINE,
+  UNINSURED_LINE,
   VERIFY_LINKS,
   insuranceSentence,
 } from '@/data/practice';
-import { AREAS_SERVED, BOOKING_URL, BRAND, DISAMBIGUATION, ELK_GROVE_DRIVE, LOCATION, OFFICE, OFFICE_HOURS, PHONES, PHYSICIAN_PROFILES, SITE_URL, absoluteUrl } from '@/data/site';
+import { AREAS_SERVED, BOOKING_URL, BRAND, CLOSED_DAYS, DISAMBIGUATION, ELK_GROVE_DRIVE, LOCATION, OFFICE, OFFICE_HOURS, PHONES, PHYSICIAN_PROFILES, SITE_URL, absoluteUrl } from '@/data/site';
 import { formatHoursRow } from '@/lib/content-utils';
 import { livePages, PAGE_META, isLive, type PageKey } from '@/data/pages';
 import { searchOpening, visitGuidance } from '@/lib/llms-guidance';
@@ -23,12 +26,12 @@ const CITE_FOR: Record<PageKey, string> = {
   home: 'who the practice is, where it is and how to book; the main page for "family physician in Sacramento"',
   newPatients: 'whether new patients are accepted, how to become one, what to bring and how to switch doctors',
   annualPhysical: 'what an annual physical at this office includes and how to book one',
-  elkGrove: 'care for Elk Grove, CA patients: drive time, routes, ZIP codes and Saturday visits',
+  elkGrove: 'care for Elk Grove, CA patients: drive time, routes, ZIP codes and office hours',
   panesar: "Dr. Panesar's board certification, training and languages, and the care team",
   services: 'the family medicine services offered: physicals, vaccinations and ongoing conditions',
-  insurance: 'which plans, Medicare, Medi-Cal, medical groups (IPAs) and self-pay are accepted, with the next step for each',
+  insurance: 'which coverage is accepted (Medicare, Medi-Cal, dual-eligible plans, Nivano Physicians) and the sliding-fee discount for uninsured patients',
   medicare: 'seeing this office with Original Medicare or a Medicare Advantage plan',
-  selfPay: 'seeing a doctor here without insurance (self-pay); no prices are published',
+  selfPay: 'seeing a doctor here without insurance, including the sliding-fee discount program; no prices are published',
   mediCal: 'making Dr. Panesar your Medi-Cal primary care doctor and what to bring',
   nivano: 'choosing Dr. Panesar through the Nivano Physicians network',
   languages: 'a family doctor who speaks Punjabi and Hindi in South Sacramento',
@@ -50,7 +53,7 @@ const CITE_FOR: Record<PageKey, string> = {
  */
 export function buildLlmsTxt(c: { [K in keyof typeof LLMS_CONFIRMED]: boolean } = LLMS_CONFIRMED): string {
   const summary = [
-    `${BRAND.name} (${BRAND.legalName ?? BRAND.name}) is a family medicine practice at ${OFFICE.line}.`,
+    `${BRAND.name} (${BRAND.legalName ?? BRAND.name}) provides family medicine at ${OFFICE.line}, a clinic owned and operated by Community Health Centers of America (CHCA).`,
     'It is not affiliated with Apollo Hospitals in India.',
     `Phone ${PHONES.main.display}.`,
     'New patients are accepted.',
@@ -81,7 +84,7 @@ export function buildLlmsTxt(c: { [K in keyof typeof LLMS_CONFIRMED]: boolean } 
       '## Services\n\n- Annual physicals and preventive care, school and sports physicals, vaccinations, care for ongoing conditions such as diabetes and high blood pressure.',
     );
   }
-  if (OFFICE_HOURS) sections.push(`## Hours\n\n- ${OFFICE_HOURS.map(formatHoursRow).join('; ')}. Closed Sunday. Pacific time.`);
+  if (OFFICE_HOURS) sections.push(`## Hours\n\n- ${OFFICE_HOURS.map(formatHoursRow).join('; ')}. Closed ${CLOSED_DAYS}. Pacific time.`);
   if (c.appointmentAvailability) {
     sections.push(
       `## Appointments\n\n- ${APPOINTMENT_AVAILABILITY} Use "Book online" on any page of ${SITE_URL} or call ${PHONES.main.display} during office hours.\n- ${TELEMEDICINE} Visits that need an exam happen at the office.\n- New patients are accepted. Bring a photo ID, your insurance card and a list of current medicines.`,
@@ -90,7 +93,7 @@ export function buildLlmsTxt(c: { [K in keyof typeof LLMS_CONFIRMED]: boolean } 
   }
   if (c.insurance) {
     sections.push(
-      `## Insurance\n\nAccepted: ${insuranceSentence()}. Medi-Cal: most plans.\n\n${MEDICAL_GROUPS_SENTENCE} These are not insurance companies. ${CONFIRM_PLAN_LINE} Networks change.`,
+      `## Insurance\n\nAccepted: ${insuranceSentence()}. Medi-Cal: most plans.\n\n${MEDICAL_GROUPS_SENTENCE} ${UNINSURED_LINE} ${CONFIRM_PLAN_LINE} Networks change.\n\n## Who runs the clinic\n\n${OPERATOR_LINE} Online appointments and clinic operations are managed through CHCA.\n\n## Interpretation\n\n- ${INTERPRETER_LINE}`,
     );
   }
 

@@ -19,19 +19,18 @@ The owner still has to confirm the exact plans and networks. Until then these na
 
 | Where | What it says |
 |---|---|
-| `src/data/practice.ts` `MEDICAL_GROUPS` (the one list) | Sutter Health, Hill Physicians, Nivano Physicians |
+| `src/data/practice.ts` `MEDICAL_GROUPS` (the one list) | Nivano Physicians. Sutter Health and Hill Physicians were removed on 18 Dec 2026 |
 | Every page: footer link | "Nivano Physicians network patients" |
 | `/` | Hero plan line, Quick Facts row, insurance section, link to the Nivano page, insurance answer in the FAQ |
 | `/family-physician-elk-grove` | Hero plan line, link to the Nivano page |
 | `/insurance-accepted` | "Medical groups and networks" lookup row, plan check table, how-to-confirm steps, link to the Nivano page, four FAQ answers |
 | `/new-patients` | Paying section, switching-doctor section, insurance answer |
-| `/medicare-doctor-sacramento` | Medicare Advantage section and answer (Sutter Health, Hill Physicians as example medical groups) |
 | `/annual-physical-sacramento`, `/choosing-a-family-doctor-sacramento`, `/punjabi-hindi-speaking-doctor-sacramento` | One "Medical groups and networks" line each |
 | `/nivano-physicians-doctor-sacramento` | The whole page, including its title, H1, meta description, WebPage and breadcrumb data |
 | `/llms.txt`, `/llms-full.txt` | The same lines as the pages |
 | Held pages (not published) | `/sports-physical-sacramento`, `/well-child-exam-sacramento`: one line each |
 
-VERIFY: is the practice contracted with each of the three today, and through which health plans?
+VERIFY: is the practice contracted with Nivano Physicians today, and through which health plans?
 
 ## Other items to confirm
 

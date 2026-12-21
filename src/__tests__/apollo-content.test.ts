@@ -31,25 +31,16 @@ describe('page titles and descriptions', () => {
       // The guide's title needs all 60 characters for the search it names (SEO_PLAN.md, Phase 3), so it has no suffix.
       if (page.path === '/choosing-a-family-doctor-sacramento') continue;
       if (branded.includes(page.path)) expect(page.title.endsWith(`| ${BRAND.name}`), page.path).toBe(true);
-      else expect(page.title, page.path).toMatch(/ \| (Open Saturdays|New Patients Welcome|Self-Pay Visits|Apollo Physicians)$|: Medi-Cal, Medicare$/);
+      else expect(page.title, page.path).toMatch(/ \| (New Patients Welcome|Self-Pay Visits|Apollo Physicians)$|: Medi-Cal, Medicare$/);
     }
     expect(new Set(PAGES.map((p) => p.title)).size).toBe(PAGES.length);
   });
 });
 
 describe('verified facts', () => {
-  it('lists exactly the insurance the practice confirmed (6 Nov 2026, plus Medi-Cal on 11 Nov 2026), and the medical groups apart from them', () => {
-    expect([...INSURANCE_ACCEPTED]).toEqual([
-      'Aetna',
-      'Anthem Blue Cross',
-      'Blue Shield of California',
-      'Cigna',
-      'Health Net',
-      'UnitedHealthcare',
-      'Medicare',
-      'Medi-Cal',
-    ]);
-    expect([...MEDICAL_GROUPS]).toEqual(['Sutter Health', 'Hill Physicians', 'Nivano Physicians']);
+  it('lists exactly the coverage the owner gave for the CHCA transition (18 Dec 2026)', () => {
+    expect([...INSURANCE_ACCEPTED]).toEqual(['Medicare', 'Medi-Cal', 'dual-eligible (Medicare and Medi-Cal) plans']);
+    expect([...MEDICAL_GROUPS]).toEqual(['Nivano Physicians']);
   });
 
   it('does not list plans or groups the practice still has to confirm', () => {
@@ -66,10 +57,11 @@ describe('verified facts', () => {
     expect(PHONES.main.display).toBe('916-236-5800');
   });
 
-  it('publishes the hours the practice confirmed on 11 Nov 2026: Mon-Fri 8:30-5:30, Sat 9:00-2:00', () => {
+  it('publishes the owner hours of 18 Dec 2026: Mon, Tue, Thu, Fri 8-5, Wed 9-6, weekends closed', () => {
     expect(OFFICE_HOURS).toEqual([
-      { days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '08:30', closes: '17:30' },
-      { days: ['Saturday'], opens: '09:00', closes: '14:00' },
+      { days: ['Monday', 'Tuesday'], opens: '08:00', closes: '17:00' },
+      { days: ['Wednesday'], opens: '09:00', closes: '18:00' },
+      { days: ['Thursday', 'Friday'], opens: '08:00', closes: '17:00' },
     ]);
   });
 });
@@ -126,12 +118,13 @@ describe('structured data graph', () => {
     expect(clinic.geo).toEqual({ '@type': 'GeoCoordinates', latitude: GEO.latitude, longitude: GEO.longitude });
     expect(clinic.isAcceptingNewPatients).toBe(true);
     expect(clinic).not.toHaveProperty('priceRange');
-    expect(clinic.paymentAccepted).toBe('Health insurance, self-pay');
+    expect(clinic.paymentAccepted).toBe('Medicare, Medi-Cal, sliding-fee discount (uninsured)');
     expect(JSON.stringify(clinic.areaServed)).toContain('Elk Grove');
-    // Hours confirmed by the practice on 11 Nov 2026 (item 6).
+    // Hours given by the owner on 18 Dec 2026.
     expect(clinic.openingHoursSpecification).toEqual([
-      { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '08:30', closes: '17:30' },
-      { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Saturday'], opens: '09:00', closes: '14:00' },
+      { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday'], opens: '08:00', closes: '17:00' },
+      { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Wednesday'], opens: '09:00', closes: '18:00' },
+      { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Thursday', 'Friday'], opens: '08:00', closes: '17:00' },
     ]);
     for (const field of [
       'identifier',
@@ -200,10 +193,8 @@ describe('structured data graph', () => {
 });
 
 describe('source tree is free of the previous organisation', () => {
+  // CHCA left this list on 18 Dec 2026: the owner said CHCA owns and operates the clinic (item 40).
   const FORBIDDEN = [
-    'CHCA',
-    'chcahealth',
-    'Community Health Centers',
     '559-220-9380',
     'Fresno',
     'Merced',
@@ -228,16 +219,25 @@ describe('source tree is free of the previous organisation', () => {
     const hits: string[] = [];
     for (const file of files('src').filter((f) => /\.(ts|tsx|css|mjs)$/.test(f) && !f.includes('__tests__'))) {
       const text = readFileSync(file, 'utf8');
-      // The owner asked (18 Nov 2026) for online booking to go to chcahealth.org. That URL lives only in BOOKING_URL.
-      const checked = file.replace(/\\/g, '/').endsWith('src/data/site.ts') ? text.replace(/BOOKING_URL: string \| null = 'https:\/\/www\.chcahealth\.org\/'/, '') : text;
-      for (const word of FORBIDDEN) if (checked.includes(word)) hits.push(`${file}: ${word}`);
+      for (const word of FORBIDDEN) if (text.includes(word)) hits.push(`${file}: ${word}`);
+    }
+    expect(hits).toEqual([]);
+  });
+
+  it('no longer lists Hill Physicians, Sutter Health or the commercial plans in the copy (18 Dec 2026)', () => {
+    const removed = ['Hill Physicians', 'Sutter Health', 'Aetna', 'Anthem', 'Blue Shield', 'Cigna', 'Health Net', 'UnitedHealthcare'];
+    const hits: string[] = [];
+    for (const file of files('src/data').concat(files('src/app'), files('src/components'), files('src/lib'))) {
+      const text = readFileSync(file, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+      for (const word of removed) if (text.includes(word)) hits.push(`${file}: ${word}`);
     }
     expect(hits).toEqual([]);
   });
 
   it('makes no unverified claims in the copy', () => {
     // Medi-Cal and Nivano were confirmed on 11 Nov 2026 (client-confirmations.md, item 23), so they left this list.
-    const UNVERIFIED = ['Medicaid', 'Vivant', 'Rivercity','River City', 'female', 'Wikidata', 'Brand New Day', 'Western Health Advantage', 'telehealth', 'walk-in', '24/7', 'bilingual', 'Spanish'];
+    // "Spanish" left it on 18 Dec 2026: the owner supplied the LanguageLine interpretation line (INTERPRETER_LINE).
+    const UNVERIFIED = ['Medicaid', 'Vivant', 'Rivercity','River City', 'female', 'Wikidata', 'Brand New Day', 'Western Health Advantage', 'telehealth', 'walk-in', '24/7', 'bilingual'];
     const hits: string[] = [];
     for (const file of files('src/data').concat(files('src/app'), files('src/components'))) {
       const text = readFileSync(file, 'utf8');
