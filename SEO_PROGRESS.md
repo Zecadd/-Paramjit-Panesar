@@ -44,6 +44,7 @@ Test baseline (Phase 0): 383 passing. Current: 666 passing. The count may never 
 - D23 External links. All answer 200 except benefitscal.com and certificationmatters.org, which refuse automated requests (403). The certification page opens in a browser. benefitscal.com refused the browser here too, so it is **not verified**: open it from a US connection.
 - D24 `local-seo-audit` checklist applied by hand to the on-site part: name, address and phone as text, `tel:` links, map, LocalBusiness subtype, `areaServed`, `geo` and hours are all present. The off-site part is `OFFSITE_CHECKLIST.md`. `localseodata-tool` skipped (D7).
 - D25 The "Book online" target is the CHCA home page, which an earlier check found has no booking form. Left unchanged (the plan protects the booking link). The owner confirmed it on 20 Dec 2026.
+- D26 Home title (21 Dec 2026). The owner made "family physician in sacramento" the main target and "best family physician in sacramento" the second; the home title goes back to the physician variant, "best" stays on the guide only, and the other keywords keep their pages. This overrides `HOME_TITLE_VARIANT: doctor`.
 
 ## NEXT
 

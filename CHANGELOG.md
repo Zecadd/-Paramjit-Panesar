@@ -70,3 +70,7 @@ Home title note (13 Dec 2026): Home title changed from the live "Family Physicia
 - **Analytics.** Every event now sends the bare page address and the referring site only. Without this, Google's script would add the full address, query string included.
 - **Tests and scripts.** `linking-and-reviews.test.ts` covers links, footer and reviews. `verify-seo-geo.mjs` also runs axe on every page. `crawl-check.mjs --external` lists outbound links.
 - **New files.** `DEPLOY_CHECKLIST.md`, `OFFSITE_CHECKLIST.md`.
+
+## Home title restored (21 Dec 2026)
+
+- `/` title is back to `Family Physician in Sacramento, CA | Apollo Physicians`, and its share image to the matching headline. The owner made "family physician in sacramento" the main target, and the home page already ranked for the "physician" wording. "Family doctor in Sacramento" stays in the meta description and the opening paragraph. "Best" stays on the guide only (California B&P §651 risk, and the two pages would compete). This replaces the Phase 2 title change, which was never deployed.

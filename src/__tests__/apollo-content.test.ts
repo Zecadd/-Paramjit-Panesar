@@ -17,9 +17,10 @@ describe('page titles and descriptions', () => {
     expect(page.description.length).toBeLessThanOrEqual(DESCRIPTION_MAX);
   });
 
-  it('only the home page targets "Family Doctor in Sacramento" in its title', () => {
-    const targeting = PAGES.filter((p) => p.title.includes('Family Doctor in Sacramento'));
-    expect(targeting.map((p) => p.path)).toEqual(['/']);
+  it('only the home page targets "Family Physician in Sacramento"; the guide holds the "best" search (21 Dec 2026)', () => {
+    const targeting = PAGES.filter((p) => p.title.includes('Family Physician in Sacramento'));
+    expect(targeting.map((p) => p.path).sort()).toEqual(['/', '/choosing-a-family-doctor-sacramento']);
+    expect(PAGES.find((p) => p.path === '/')!.title.toLowerCase()).not.toContain('best');
   });
 
   it('brand and physician pages carry the brand suffix; the others end in a differentiator (3 Dec 2026)', () => {

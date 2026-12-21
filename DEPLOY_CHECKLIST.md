@@ -64,7 +64,7 @@ Look only at searches with at least 100 impressions.
 
 | Page | Watch | If it gets worse by day 28 |
 |---|---|---|
-| `/` | "family doctor" and "family physician" searches for Sacramento | Restore the old title: `Family Physician in Sacramento, CA \| Apollo Physicians` |
+| `/` | "family physician" searches for Sacramento (main target) and "family doctor" searches | The title did not change from the live one, so look at the opening paragraph and meta description first |
 | `/` and `/primary-care-sacramento` | Primary care searches: which page shows, and how high | If the new page pulls `/` down, redirect it to `/` with a 301 |
 | `/choosing-a-family-doctor-sacramento` | "best family physician" and "how to choose" searches | Restore the old title (`CHANGELOG.md`, Phase 3) |
 | `/family-physician-elk-grove` | Elk Grove searches | Title and H1 did not change, so look for another cause first |

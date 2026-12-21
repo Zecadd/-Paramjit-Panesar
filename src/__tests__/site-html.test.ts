@@ -21,7 +21,7 @@ const each = PAGES.map((page) => [page.path, page] as const);
 
 describe('home page (P2-1 to P2-3)', () => {
   it('has the chosen title and a description with the phone number, within length', () => {
-    expect(home.title).toBe('Family Doctor in Sacramento, CA | Apollo Physicians');
+    expect(home.title).toBe('Family Physician in Sacramento, CA | Apollo Physicians');
     expect(home.title.length).toBeLessThanOrEqual(60);
     expect(home.description.length).toBeGreaterThanOrEqual(150);
     expect(home.description.length).toBeLessThanOrEqual(160);

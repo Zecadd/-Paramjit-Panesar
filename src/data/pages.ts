@@ -45,7 +45,7 @@ export const PAGE_META = {
   home: {
     path: '/',
     lastModified: '2026-12-12',
-    title: 'Family Doctor in Sacramento, CA | Apollo Physicians',
+    title: 'Family Physician in Sacramento, CA | Apollo Physicians',
     description: `Accepting new patients, open Saturdays. Board-certified family physician at ${OFFICE.street}, Sacramento. Book online or call ${PHONES.main.display}.`,
     navLabel: 'Home',
   },
