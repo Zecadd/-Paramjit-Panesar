@@ -42,9 +42,9 @@ describe('mobile call bar', () => {
     expect(html).toContain('data-placement="mobile_bar"');
   });
 
-  it('uses 44px buttons', async () => {
+  it('uses buttons at least 48px tall, on top of the 44px every button has', async () => {
     const html = await renderBar();
-    expect(html).toContain('class="btn btn-primary');
+    for (const [, classes] of html.matchAll(/<a [^>]*class="([^"]*)"/g)) expect(classes).toMatch(/\bbtn\b.*min-h-\[48px\]/);
     expect(readFileSync('src/app/globals.css', 'utf8')).toMatch(/\.btn\s*\{[^}]*min-h-\[44px\]/);
   });
 });

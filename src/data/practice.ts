@@ -13,19 +13,37 @@ import { ELK_GROVE_DRIVE, HOURS_SENTENCE, LOCATION, OFFICE, PHONES } from './sit
  */
 
 /**
+ * Owner input of 13 Dec 2026 (SEO_PLAN.md section 0: CONFIRMED). The clinic schema, Quick Facts, badges, hero and footer
+ * read this flag. If the practice stops taking new patients, set it to false: site-html.test.ts then lists every page
+ * that still makes the claim in its copy.
+ */
+export const ACCEPTING_NEW_PATIENTS: boolean = true;
+
+/**
  * OWNER, 18 Dec 2026 (CHCA transition request): Medicare, Medi-Cal and dual-eligible plans are featured; Hill
  * Physicians, Sutter Health and the commercial plans (Aetna, Anthem Blue Cross, Blue Shield of California, Cigna,
- * Health Net, UnitedHealthcare) were removed. Nivano Physicians (confirmed 11 Nov 2026) was not named for removal.
+ * Health Net, UnitedHealthcare) were removed. Nivano Physicians (confirmed 11 Nov 2026) was not named for removal; it is a
+ * medical group, so it sits in MEDICAL_GROUPS, not here (gate S3).
  * Uninsured patients are offered CHCA's sliding-fee discount program (UNINSURED_LINE).
  */
-export const INSURANCE_ACCEPTED: readonly string[] = ['Medicare', 'Medi-Cal', 'dual-eligible (Medicare and Medi-Cal) plans', 'Nivano Physicians'];
+export const INSURANCE_ACCEPTED: readonly string[] = ['Medicare', 'Medi-Cal', 'dual-eligible (Medicare and Medi-Cal) plans'];
+
+/**
+ * OWNER. Medical groups and networks, never listed with the insurers (gate S3, pending the owner's carrier roster). Each
+ * mention sits in a line that says "network" or "medical group", and none appears in JSON-LD, meta tags or titles; the
+ * Nivano page alone may name Nivano there.
+ */
+export const MEDICAL_GROUPS = ['Nivano Physicians'] as const;
+export const NAMES_MEDICAL_GROUP = /Nivano/;
+export const MEDICAL_GROUPS_SENTENCE = `Medical group: ${MEDICAL_GROUPS[0]} (not an insurance company).`;
+export const CONFIRM_PLAN_LINE = `Please confirm your plan with our office at ${PHONES.main.display}.`;
 
 /** The same list split by type, for the insurance page. */
 export const INSURANCE_GROUPS = [
   { type: 'Medicare', names: ['Medicare'] },
   { type: 'Medi-Cal', names: ['Medi-Cal (most plans)'] },
   { type: 'Dual-eligible', names: ['Medicare and Medi-Cal (Medi-Medi) plans'] },
-  { type: 'Medical group or network', names: ['Nivano Physicians'] },
+  { type: 'Medical group or network', names: ['Nivano Physicians (physician network)'] },
   { type: 'No insurance', names: ['Sliding-Fee Discount Program (through CHCA)'] },
 ] as const;
 
@@ -133,9 +151,46 @@ export const LANGUAGES_SENTENCE = 'English, Punjabi and Hindi';
 
 /** Public places to check the credentials above. */
 export const VERIFY_LINKS = {
-  certification: { label: 'ABMS Verify Certification', href: 'https://www.abms.org/verify-certification/' },
+  certification: { label: 'Certification Matters (ABMS)', href: 'https://www.certificationmatters.org/find-my-doctor/' },
   medicare: { label: 'Medicare.gov', href: 'https://www.medicare.gov/' },
 } as const;
+
+/**
+ * "Why families choose Apollo Physicians" on the home page. Every point restates a fact from this file or site.ts; none
+ * compares the practice with another one.
+ */
+export const WHY_FAMILIES_CHOOSE: readonly { title: string; text: string; link: { label: string; href: string } }[] = [
+  {
+    title: 'A board-certified family physician',
+    text: `Dr. Panesar is certified in family medicine by the ${CREDENTIALS.boardBody}, and you can check it yourself.`,
+    link: { label: 'Dr. Panesar’s training and credentials', href: '/dr-paramjit-panesar-md' },
+  },
+  {
+    title: 'Later hours on Wednesdays',
+    text: `The office is open ${HOURS_SENTENCE}`,
+    link: { label: 'Hours, map and directions', href: '/contact' },
+  },
+  {
+    title: `Visits in ${LANGUAGES_SENTENCE}`,
+    text: 'Dr. Panesar speaks all three languages with patients, so family members do not have to interpret.',
+    link: { label: 'Punjabi and Hindi speaking doctor', href: '/punjabi-hindi-speaking-doctor-sacramento' },
+  },
+  {
+    title: 'Medicare, Medi-Cal and dual-eligible plans',
+    text: 'Medicare, most Medi-Cal plans and dual-eligible (Medi-Medi) plans are accepted, and people without insurance can ask about the sliding-fee discount.',
+    link: { label: 'Insurance and payment options', href: '/insurance-accepted' },
+  },
+  {
+    title: 'One office for checkups and ongoing care',
+    text: `The practice offers ${servicesSentence()}.`,
+    link: { label: 'Family medicine services', href: '/services' },
+  },
+  {
+    title: 'Two ways to be seen',
+    text: `Come to the office next to ${LOCATION.highway}, or ask about telemedicine if you are in California.`,
+    link: { label: 'How to become a new patient', href: '/new-patients' },
+  },
+];
 
 /** One office, stated plainly and led with access. Elk Grove patients are seen at the Sacramento office. */
 export const ELK_GROVE_NOTE = `Apollo Physicians has one office, in South Sacramento at ${OFFICE.line}. Elk Grove patients are seen there.`;
@@ -198,7 +253,7 @@ export const HOME_FAQS: readonly FaqItem[] = [
   {
     schema: false,
     question: 'What insurance does Apollo Physicians accept?',
-    answer: `Apollo Physicians accepts ${insuranceSentence()}. Plans and networks can change, so call ${CALL} to confirm your specific plan before your visit. The full list, with the date the practice provided it, is on the insurance page.`,
+    answer: `Apollo Physicians accepts ${insuranceSentence()}. ${MEDICAL_GROUPS_SENTENCE} ${UNINSURED_LINE} ${CONFIRM_PLAN_LINE} Plans can change, so ask before your first visit.`,
   },
   {
     question: 'Can I book an appointment online?',
@@ -257,7 +312,7 @@ export const PANESAR_FAQS: readonly FaqItem[] = [
   },
   {
     question: 'Is Dr. Panesar board certified?',
-    answer: `Yes. ${PROVIDER.name}, is board certified in family medicine by the ${CREDENTIALS.boardBody}. You can check any physician's certification on the American Board of Medical Specialties website before you book an appointment. Call ${CALL} to book a visit at Apollo Physicians.`,
+    answer: `Yes. ${PROVIDER.name}, is board certified in family medicine by the ${CREDENTIALS.boardBody}. You can check any physician's certification free on Certification Matters, the American Board of Medical Specialties lookup, before you book. Call ${CALL} to book a visit at Apollo Physicians.`,
   },
   {
     question: 'Where did Dr. Panesar train?',
@@ -280,7 +335,7 @@ export const ELK_GROVE_FAQS: readonly FaqItem[] = [
   },
   {
     question: 'Who is the family doctor at Apollo Physicians for Elk Grove patients?',
-    answer: `${PROVIDER.name}, is a family physician at Apollo Physicians, the South Sacramento practice that serves Elk Grove patients. Dr. Panesar is board certified in family medicine by the ${CREDENTIALS.boardBody}, trained at ${CREDENTIALS.medicalSchool} and UAMS, and speaks ${LANGUAGES_SENTENCE}. Check the certification on ABMS before you book.`,
+    answer: `${PROVIDER.name}, is a family physician at Apollo Physicians, the South Sacramento practice that serves Elk Grove patients. Dr. Panesar is board certified in family medicine by the ${CREDENTIALS.boardBody}, trained at ${CREDENTIALS.medicalSchool} and UAMS, and speaks ${LANGUAGES_SENTENCE}. Check the certification on Certification Matters before you book.`,
   },
   {
     question: 'What care can Elk Grove patients get at Apollo Physicians?',

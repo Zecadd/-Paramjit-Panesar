@@ -44,21 +44,21 @@ export interface PageMeta {
 export const PAGE_META = {
   home: {
     path: '/',
-    lastModified: '2026-12-03',
+    lastModified: '2026-12-18',
     title: 'Family Physician in Sacramento, CA | Apollo Physicians',
     description: `Accepting new patients, open weekdays. Board-certified family physician at ${OFFICE.street}, Sacramento. Book online or call ${PHONES.main.display}.`,
     navLabel: 'Home',
   },
   newPatients: {
     path: '/new-patients',
-    lastModified: '2026-12-03',
+    lastModified: '2026-12-18',
     title: 'Doctor Accepting New Patients Sacramento | Apollo Physicians',
     description: `Accepting new patients at ${OFFICE.street}, Sacramento. Medicare, Medi-Cal, dual-eligible plans and uninsured patients. Call ${PHONES.main.display}.`,
     navLabel: 'New patients',
   },
   annualPhysical: {
     path: '/annual-physical-sacramento',
-    lastModified: '2026-12-03',
+    lastModified: '2026-12-18',
     title: 'Annual Physical in Sacramento, CA | New Patients Welcome',
     description: `Annual physicals with a board-certified family doctor at ${OFFICE.street}, Sacramento. Weekday visits and Medicare accepted. ${PHONES.main.display}.`,
     clinical: true,
@@ -66,7 +66,7 @@ export const PAGE_META = {
   },
   elkGrove: {
     path: '/family-physician-elk-grove',
-    lastModified: '2026-12-03',
+    lastModified: '2026-12-18',
     // "Near" and "for" are accurate: the one office is in South Sacramento, about 12 minutes from Elk Grove. ", CA"
     // separates Elk Grove, California from Elk Grove Village, Illinois, which shares the search results.
     title: 'Family Physician Near Elk Grove, CA | Apollo Physicians',
@@ -75,14 +75,14 @@ export const PAGE_META = {
   },
   panesar: {
     path: '/dr-paramjit-panesar-md',
-    lastModified: '2026-12-03',
+    lastModified: '2026-12-18',
     title: 'Dr. Paramjit Panesar, Family Doctor | Apollo Physicians',
     description: `Dr. Paramjit Panesar, MD, board-certified family physician at ${OFFICE.street}, Sacramento. Speaks English, Punjabi and Hindi. ${PHONES.main.display}.`,
     navLabel: 'Dr. Panesar',
   },
   services: {
     path: '/services',
-    lastModified: '2026-12-03',
+    lastModified: '2026-12-18',
     title: 'Family Medicine Services in Sacramento | Apollo Physicians',
     description: `Physicals, vaccinations, and diabetes and blood pressure care in South Sacramento. Weekday hours and telemedicine across California. Call ${PHONES.main.display}.`,
     clinical: true,
@@ -90,48 +90,54 @@ export const PAGE_META = {
   },
   insurance: {
     path: '/insurance-accepted',
-    lastModified: '2026-12-03',
+    lastModified: '2026-12-18',
     title: 'Insurance & Payment Options, Sacramento: Medi-Cal, Medicare',
-    description: `Look up your coverage: Medicare, Medi-Cal, dual-eligible plans, Nivano Physicians, or no insurance with a sliding-fee discount program. Call ${PHONES.main.display}.`,
+    description: `Check coverage at Apollo Physicians in Sacramento: Medicare, Medi-Cal, dual-eligible plans, or a sliding-fee discount without insurance. Call ${PHONES.main.display}.`,
     navLabel: 'Insurance',
   },
   medicare: {
     path: '/medicare-doctor-sacramento',
-    lastModified: '2026-12-03',
-    title: 'Medicare Family Doctor in Sacramento | New Patients Welcome',
+    lastModified: '2026-12-18',
+    title: 'Medicare Doctor in Sacramento, CA | New Patients Welcome',
     description: `Original Medicare accepted by a board-certified family doctor in Sacramento who speaks Punjabi and Hindi. New patients are welcome. Call ${PHONES.main.display}.`,
     clinical: true,
   },
   selfPay: {
     path: '/doctor-without-insurance-sacramento',
-    lastModified: '2026-12-03',
+    lastModified: '2026-12-18',
     title: 'Doctor Without Insurance in Sacramento | Self-Pay Visits',
     description: `No insurance? See a board-certified family doctor in South Sacramento. Ask about the sliding-fee discount, book online, what to ask first. ${PHONES.main.display}.`,
     clinical: true,
   },
   mediCal: {
     path: '/medi-cal-doctor-sacramento',
-    lastModified: '2026-12-03',
+    lastModified: '2026-12-18',
     title: 'Medi-Cal Doctor in South Sacramento | New Patients Welcome',
     description: `Most Medi-Cal plans accepted in South Sacramento. Steps to make Dr. Panesar your Medi-Cal primary doctor, what to bring, and office hours. ${PHONES.main.display}.`,
     clinical: true,
   },
   nivano: {
     path: '/nivano-physicians-doctor-sacramento',
-    lastModified: '2026-12-03',
+    lastModified: '2026-12-18',
     title: 'Nivano Physicians Doctor, Sacramento | New Patients Welcome',
     description: `Nivano Physicians IPA accepted. Steps to choose Dr. Paramjit Panesar, MD, as your primary doctor in South Sacramento. New patients welcome. ${PHONES.main.display}.`,
     clinical: true,
   },
   languages: {
     path: '/punjabi-hindi-speaking-doctor-sacramento',
-    lastModified: '2026-12-03',
+    lastModified: '2026-12-18',
     title: 'Punjabi/Hindi-Speaking Doctor Sacramento | Apollo Physicians',
     description: `Family doctor who speaks Punjabi, Hindi and English in South Sacramento, near Elk Grove. Board certified, new patients, open weekdays. Call ${PHONES.main.display}.`,
   },
+  primaryCare: {
+    path: '/primary-care-sacramento',
+    lastModified: '2026-12-18',
+    title: 'Primary Care Doctor in Sacramento, CA | Apollo Physicians',
+    description: `Need a primary care doctor in Sacramento? How to name Dr. Panesar as your PCP, what to book and bring, and the neighborhoods we serve. Call ${PHONES.main.display}.`,
+  },
   sportsPhysical: {
     path: '/sports-physical-sacramento',
-    lastModified: '2026-11-14',
+    lastModified: '2026-12-18',
     title: 'Sports Physical in Sacramento, CA | Apollo Physicians',
     description: `School and sports physical forms completed in South Sacramento by Dr. Paramjit Panesar, MD. What to bring and how to book online. Please call ${PHONES.main.display}.`,
     clinical: true,
@@ -139,7 +145,7 @@ export const PAGE_META = {
   },
   wellChild: {
     path: '/well-child-exam-sacramento',
-    lastModified: '2026-11-14',
+    lastModified: '2026-12-18',
     title: 'Well-Child Exam in Sacramento, CA | Apollo Physicians',
     description: `Well-child checkups in South Sacramento with Dr. Paramjit Panesar, MD, a board-certified family physician. What to bring and how to book. ${PHONES.main.display}.`,
     clinical: true,
@@ -147,24 +153,23 @@ export const PAGE_META = {
   },
   chooseDoctor: {
     path: '/choosing-a-family-doctor-sacramento',
-    lastModified: '2026-12-03',
-    // The page for "best family physicians Sacramento" searches (docs/APOLLO_KEYWORD_URL_MAPPING.md). Plural and
-    // "compare" match that comparison intent without saying "best" (banned by claims-guard.test.ts), and keep the
-    // singular "Family Physician in Sacramento" for the home page alone.
-    title: 'Compare Family Physicians in Sacramento | Apollo Physicians',
-    description: `Compare family physicians in Sacramento: board certification, insurance, languages, hours and reviews, with Apollo Physicians' facts. Call ${PHONES.main.display}.`,
+    lastModified: '2026-12-18',
+    // The page for "best family physician in Sacramento" searches. This title is the only place the site says "best":
+    // it names the search, and the page answers it with criteria anyone can check (claims-guard.test.ts exempts it alone).
+    title: 'How to Choose the Best Family Physician in Sacramento',
+    description: `To choose a family doctor in Sacramento, check board certification, insurance, location, hours and languages. Use this free checklist or call ${PHONES.main.display}.`,
   },
   contact: {
     path: '/contact',
-    lastModified: '2026-12-03',
+    lastModified: '2026-12-18',
     title: 'Contact and Directions in Sacramento | Apollo Physicians',
     description: `Apollo Physicians, ${OFFICE.line}, next to Highway 99. Open weekdays. Directions from Elk Grove. Call ${PHONES.main.display}.`,
     navLabel: 'Contact',
   },
   faq: {
     path: '/faq',
-    lastModified: '2026-12-03',
-    title: 'Family Doctor Questions, Sacramento | Apollo Physicians',
+    lastModified: '2026-12-18',
+    title: 'Common Patient Questions, Sacramento | Apollo Physicians',
     description: `Common questions about Apollo Physicians in Sacramento: new patients, insurance, hours, telemedicine, location and Dr. Panesar. Please call ${PHONES.main.display}.`,
   },
 } as const satisfies Record<string, PageMeta>;

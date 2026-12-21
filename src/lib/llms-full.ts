@@ -19,6 +19,8 @@ import {
   NEW_PATIENTS_DIRECT_ANSWER,
   NIVANO,
   NIVANO_DIRECT_ANSWER,
+  PRIMARY_CARE,
+  PRIMARY_CARE_DIRECT_ANSWER,
   SELF_PAY,
   SELF_PAY_DIRECT_ANSWER,
   SERVICES,
@@ -30,7 +32,7 @@ import {
   type ContentBlock,
 } from '@/data/content';
 import { CLINICAL_REVIEW, PAGE_META, isLive, reviewedOnLabel, type PageKey } from '@/data/pages';
-import { ELK_GROVE_DIRECT_ANSWER, ELK_GROVE_FAQS, HOME_DIRECT_ANSWER, HOME_FAQS, PANESAR_DIRECT_ANSWER, PANESAR_FAQS } from '@/data/practice';
+import { ELK_GROVE_DIRECT_ANSWER, ELK_GROVE_FAQS, HOME_DIRECT_ANSWER, HOME_FAQS, NAMES_MEDICAL_GROUP, PANESAR_DIRECT_ANSWER, PANESAR_FAQS } from '@/data/practice';
 import { BOOKING_URL, BRAND, DISAMBIGUATION, absoluteUrl } from '@/data/site';
 import { quickFacts, visibleBlocks, visibleFaqs } from '@/lib/content-utils';
 import { searchOpening, visitGuidance } from '@/lib/llms-guidance';
@@ -63,6 +65,7 @@ const PAGE_TEXT: Record<PageKey, PageText> = {
   languages: { directAnswer: LANGUAGES_DIRECT_ANSWER, blocks: LANGUAGES_PAGE.blocks, faqs: LANGUAGES_PAGE.faqs },
   sportsPhysical: { directAnswer: SPORTS_PHYSICAL_DIRECT_ANSWER, blocks: SPORTS_PHYSICAL.blocks, faqs: SPORTS_PHYSICAL.faqs },
   wellChild: { directAnswer: WELL_CHILD_DIRECT_ANSWER, blocks: WELL_CHILD.blocks, faqs: WELL_CHILD.faqs },
+  primaryCare: { directAnswer: PRIMARY_CARE_DIRECT_ANSWER, blocks: PRIMARY_CARE.blocks, faqs: PRIMARY_CARE.faqs },
   chooseDoctor: { directAnswer: CHOOSE_DOCTOR_DIRECT_ANSWER, blocks: CHOOSE_DOCTOR.blocks, faqs: CHOOSE_DOCTOR.faqs },
   contact: { directAnswer: CONTACT_DIRECT_ANSWER, blocks: CONTACT.blocks, faqs: CONTACT.faqs },
   faq: { directAnswer: FAQ_DIRECT_ANSWER, blocks: FAQ_HUB.blocks, faqs: FAQ_HUB.faqs },
@@ -91,7 +94,8 @@ export function buildLlmsFullTxt(): string {
     const meta = PAGE_META[key];
     if (!isLive(meta)) continue;
     const page = PAGE_TEXT[key];
-    const parts = [`## ${meta.title}\n\nURL: ${absoluteUrl(meta.path)}`, searchOpening(key) ?? page.directAnswer];
+    const heading = NAMES_MEDICAL_GROUP.test(meta.title) ? `${meta.title} (physician network)` : meta.title;
+    const parts = [`## ${heading}\n\nURL: ${absoluteUrl(meta.path)}`, searchOpening(key) ?? page.directAnswer];
     const guidance = visitGuidance(key);
     if (guidance) parts.push(`### ${guidance}`);
     for (const block of visibleBlocks(page.blocks ?? [])) parts.push(blockText(block));

@@ -12,7 +12,7 @@ import {
   SITE_URL,
   absoluteUrl,
 } from '@/data/site';
-import { CREDENTIALS, HOME_LEAD, PHYSICIAN_LANGUAGES, PROVIDER } from '@/data/practice';
+import { ACCEPTING_NEW_PATIENTS, CREDENTIALS, HOME_LEAD, NAMES_MEDICAL_GROUP, PHYSICIAN_LANGUAGES, PROVIDER } from '@/data/practice';
 import { CLINICAL_REVIEW, PAGE_META, isLive, reviewDateFor, type PageKey } from '@/data/pages';
 import type { Crumb } from '@/data/navigation';
 import type { FaqItem } from '@/types';
@@ -147,7 +147,7 @@ export function clinicNode(): Node {
     geo: { '@type': 'GeoCoordinates', latitude: GEO.latitude, longitude: GEO.longitude },
     hasMap: mapsPlaceUrl(OFFICE.line),
     areaServed: areaServed(),
-    isAcceptingNewPatients: true,
+    isAcceptingNewPatients: ACCEPTING_NEW_PATIENTS,
     // The plans are listed on the insurance page. paymentAccepted means payment methods, so it says only that.
     paymentAccepted: 'Medicare, Medi-Cal, sliding-fee discount (uninsured)',
     ...(hours ? { openingHoursSpecification: hours } : {}),
@@ -276,7 +276,8 @@ interface PageGraphInput {
  * breadcrumb when it shows them. Clinical pages are typed MedicalWebPage; the physician page is a ProfilePage.
  */
 export function pageGraph({ key, faqs: shown, breadcrumb, about }: PageGraphInput): Node {
-  const faqs = shown?.filter((item) => item.schema !== false);
+  // Medical group names stay out of structured data until the owner confirms the carrier roster (gate S3).
+  const faqs = shown?.filter((item) => item.schema !== false && !NAMES_MEDICAL_GROUP.test(item.question + item.answer));
   const meta: { path: string; title: string; description: string; clinical?: boolean; secondReview?: boolean; lastModified: string } = {
     ...PAGE_META[key],
   };

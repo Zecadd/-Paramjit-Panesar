@@ -2,7 +2,8 @@
 /**
  * Crawls a running copy of the site and reports the problems a crawler such as Screaming Frog would:
  * dead internal links, redirect chains, orphan pages, duplicate titles and descriptions, missing H1,
- * missing canonical, images without alt text, and sitemap URLs that do not return 200.
+ * missing canonical, images without alt text, and sitemap URLs that do not return 200. With --external it also lists the
+ * status of every outbound link. Those never fail the run, because some sites refuse automated requests.
  *
  * usage: node scripts/crawl-check.mjs [base-url]      (default http://localhost:3100)
  * Start the site first (`npm run build && npm start`). Exits 1 when it finds a problem.
@@ -45,6 +46,7 @@ function internalLinks(html) {
   return out;
 }
 
+const external = new Set();
 const queue = ['/'];
 const seen = new Set();
 const brokenLinks = new Map(); // target -> [sources]
@@ -60,6 +62,7 @@ while (queue.length) {
   const html = result.body ?? '';
   const clean = strip(html);
   const links = internalLinks(clean);
+  for (const m of clean.matchAll(/<a\s[^>]*href="(https?:[^"]+)"/g)) if (!m[1].startsWith(BASE)) external.add(m[1].replace(/&amp;/g, '&'));
   const title = (clean.match(/<title[^>]*>([\s\S]*?)<\/title>/) ?? [])[1];
   const description = (clean.match(/<meta[^>]+name="description"[^>]+content="([^"]*)"/) ?? [])[1];
   const canonical = (clean.match(/<link[^>]+rel="canonical"[^>]+href="([^"]*)"/) ?? [])[1];
@@ -116,6 +119,13 @@ const robots = await get('/robots.txt');
 if (/Disallow:\s*\/_next/i.test(robots.body ?? '')) problems.push('robots.txt blocks /_next/');
 
 console.log(`Crawled ${pages.size} pages, ${sources.size} distinct internal link targets, ${urls.length} sitemap URLs.`);
+if (process.argv.includes('--external')) {
+  for (const url of [...external].sort()) {
+    const headers = { 'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/130.0 Safari/537.36' };
+    const status = await fetch(url, { headers, signal: AbortSignal.timeout(20000) }).then((r) => r.status, (e) => e.cause?.code ?? e.name);
+    notes.push(`external ${status} ${url}`);
+  }
+}
 for (const note of notes) console.log(`note: ${note}`);
 if (problems.length === 0) {
   console.log('PASS  no dead links, redirect chains, orphan pages, duplicate titles or descriptions, or missing H1/canonical/alt text.');

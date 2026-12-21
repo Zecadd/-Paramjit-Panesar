@@ -23,6 +23,8 @@ interface SectionProps {
   className?: string;
   /** Tints the section background for visual rhythm. */
   tone?: 'default' | 'muted' | 'navy';
+  /** Repeated block (facts, calls to action): the content tests leave it out of a page's own text. */
+  boilerplate?: boolean;
 }
 
 const TONE: Record<NonNullable<SectionProps['tone']>, string> = {
@@ -32,10 +34,10 @@ const TONE: Record<NonNullable<SectionProps['tone']>, string> = {
 };
 
 /** A labelled page section with an optional eyebrow and description. */
-export function Section({ headingId, id, eyebrow, title, description, children, className, tone = 'default' }: SectionProps) {
+export function Section({ headingId, id, eyebrow, title, description, children, className, tone = 'default', boilerplate }: SectionProps) {
   const isDark = tone === 'navy';
   return (
-    <section id={id} aria-labelledby={headingId} className={cn('scroll-mt-32 py-12 md:py-16', TONE[tone], className)}>
+    <section id={id} data-boilerplate={boilerplate || undefined} aria-labelledby={headingId} className={cn('scroll-mt-32 py-12 md:py-16', TONE[tone], className)}>
       <Container>
         <header className="mb-8 max-w-3xl">
           {eyebrow ? <p className={cn('eyebrow', isDark && 'text-teal-200')}>{eyebrow}</p> : null}

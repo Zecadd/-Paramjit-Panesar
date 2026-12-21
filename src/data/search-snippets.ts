@@ -5,15 +5,15 @@ import { OFFICE, PHONES } from '@/data/site';
  */
 export const SEARCH_SNIPPETS = {
   home: {
-    description: `See Dr. Paramjit Panesar for family medicine in South Sacramento. Check insurance or self-pay options, book online, or call ${PHONES.main.display}.`,
-    opening: `Apollo Physicians provides family medicine and primary care at ${OFFICE.street}, in South Sacramento. Dr. Paramjit Panesar, MD, sees new patients for preventive visits and ongoing care. If you need to check insurance or ask about paying without insurance, call ${PHONES.main.display}. You can book a visit online.`,
+    description: `Need a family doctor in Sacramento? Dr. Panesar accepts new patients. Medicare, most Medi-Cal and dual-eligible plans, weekday hours. Call ${PHONES.main.display}.`,
+    opening: `Apollo Physicians provides family medicine and primary care at ${OFFICE.street}, in South Sacramento. If you need a family doctor in Sacramento, Dr. Paramjit Panesar, MD, sees new patients for preventive visits and ongoing care. Call ${PHONES.main.display} to check your insurance or ask about paying without it, or book a visit online.`,
   },
   panesar: {
-    description: `Meet Dr. Paramjit Panesar at Apollo Physicians in South Sacramento. See his training, languages, and office location. Call ${PHONES.main.display} to book.`,
-    opening: `Dr. Paramjit Panesar, MD, practices family medicine at Apollo Physicians, ${OFFICE.line}. He speaks English, Punjabi, and Hindi with patients. The profile explains his training and credentials. Call ${PHONES.main.display} to ask about a first visit, verify your plan, or schedule care at the office.`,
+    description: `Meet Dr. Paramjit Panesar at Apollo Physicians in South Sacramento. See the doctor's training, languages and office location. Call ${PHONES.main.display} to book.`,
+    opening: `Dr. Paramjit Panesar, MD, practices family medicine at Apollo Physicians, ${OFFICE.line}. Dr. Panesar speaks English, Punjabi, and Hindi with patients. The profile explains training and credentials. Call ${PHONES.main.display} to ask about a first visit, verify your plan, or schedule care at the office.`,
   },
   insurance: {
-    description: `Check insurance and payment options at Apollo Physicians. Have your exact plan and network name ready and call ${PHONES.main.display} before booking.`,
+    description: `Check insurance and payment options at Apollo Physicians in Sacramento. Have your exact plan and network name ready and call ${PHONES.main.display} before booking.`,
     opening: `Apollo Physicians helps patients check insurance for visits at ${OFFICE.street}, Sacramento. Have the exact plan and network name from your card ready. Call ${PHONES.main.display} before booking to ask whether the practice can see you under that plan. You can ask how visits without insurance are handled.`,
   },
   languages: {
@@ -22,7 +22,7 @@ export const SEARCH_SNIPPETS = {
   },
   nivano: {
     description: `Ask your Nivano plan how to select Dr. Paramjit Panesar as your primary care doctor in South Sacramento. Call ${PHONES.main.display} to confirm your plan.`,
-    opening: `If your plan assigns primary care through Nivano Physicians, ask your plan whether you can choose Dr. Paramjit Panesar, MD, at Apollo Physicians in South Sacramento. Call ${PHONES.main.display} to confirm your exact plan and ask how to book at ${OFFICE.street}. Bring your insurance card for verification.`,
+    opening: `If your plan assigns primary care through the Nivano Physicians network, ask your plan whether you can choose Dr. Paramjit Panesar, MD, at Apollo Physicians in South Sacramento. Call ${PHONES.main.display} to confirm your exact plan and ask how to book at ${OFFICE.street}. Bring your insurance card for verification.`,
   },
   medicare: {
     description: `See Apollo Physicians’ Original Medicare visit guidance and what to bring. For Medicare Advantage, call ${PHONES.main.display} to confirm your specific plan.`,

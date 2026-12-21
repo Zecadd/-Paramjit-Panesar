@@ -1,5 +1,6 @@
 import Link from 'next/link';
-import { CheckCircle2, MapPin, Phone, Star, Stethoscope } from 'lucide-react';
+import { CheckCircle2, MapPin, Phone, Stethoscope } from 'lucide-react';
+import { ReviewButton, ReviewsSection } from '@/components/home/Reviews';
 import { FaqList } from '@/components/page/FaqList';
 import { ButtonLink } from '@/components/ui/Button';
 import { BookOnlineButton } from '@/components/ui/BookOnlineButton';
@@ -7,27 +8,40 @@ import { MapEmbed } from '@/components/ui/MapEmbed';
 import { Section } from '@/components/ui/Section';
 import { livePages, PAGE_META, type PageKey } from '@/data/pages';
 import {
+  CONFIRM_PLAN_LINE,
   CREDENTIALS,
   FAMILY_MEDICINE_SERVICES,
   HOME_FAQS,
   INSURANCE_ACCEPTED,
   LANGUAGES_SENTENCE,
+  MEDICAL_GROUPS_SENTENCE,
   OTHER_PROVIDERS,
   PROVIDER,
   SPECIALTY,
   TELEMEDICINE,
   VERIFY_LINKS,
+  WHY_FAMILIES_CHOOSE,
 } from '@/data/practice';
-import { AREAS_SERVED, LOCATION, OFFICE, PHONES } from '@/data/site';
-import { mapsDirectionsUrl, mapsPlaceUrl, telHref } from '@/lib/utils';
+import { AREAS_SERVED, DIRECTIONS_URL, LOCATION, OFFICE, PHONES } from '@/data/site';
+import { telHref } from '@/lib/utils';
 
 /** Cards that point visitors to the right next page. A card appears only when its page is live. */
 const HELP_CARDS: readonly { key: PageKey; title: string; text: string }[] = [
   { key: 'newPatients', title: 'New patients', text: 'Apollo Physicians is accepting new patients. See how to book and what to bring.' },
+  { key: 'primaryCare', title: 'Primary care', text: 'What to book, and how to name Dr. Panesar as your primary care doctor.' },
   { key: 'annualPhysical', title: 'Annual physical', text: 'A yearly preventive visit with a physical exam. See what to expect and bring.' },
   { key: 'insurance', title: 'Insurance accepted', text: 'Medicare, Medi-Cal and dual-eligible plans, with a sliding-fee discount for uninsured patients.' },
   { key: 'elkGrove', title: 'Family physician near Elk Grove, CA', text: 'About 12 minutes from Elk Grove by car, with drive times and routes.' },
   { key: 'contact', title: 'Contact and directions', text: 'Address, phone, a map and directions to the South Sacramento office.' },
+];
+
+/** Payment pages linked from the insurance section, so each is one click from the home page. */
+const PAYMENT_LINKS: readonly { key: PageKey; label: string }[] = [
+  { key: 'insurance', label: 'See insurance and payment options' },
+  { key: 'medicare', label: 'Seeing a doctor with Medicare' },
+  { key: 'mediCal', label: 'Seeing a doctor with Medi-Cal' },
+  { key: 'nivano', label: 'Nivano Physicians network patients' },
+  { key: 'selfPay', label: 'Seeing a doctor without insurance' },
 ];
 
 const LINK = 'font-semibold text-teal-800 hover:underline';
@@ -44,12 +58,11 @@ export function HomeSections() {
         <div className="grid gap-6 lg:grid-cols-2">
           <div className="space-y-4">
             <p className="text-lg leading-relaxed text-navy-800">
-              Looking for a family doctor near you in South Sacramento? Family medicine is a primary care specialty, and {PROVIDER.name}, practices it here at
-              a single office on {OFFICE.streetName}. New patients are welcome, and you can also book online.
+              Family medicine is a primary care specialty, and {PROVIDER.name}, practices it here at a single office on {OFFICE.streetName}. Visits can be
+              booked online or by phone.
             </p>
             <p className="text-lg leading-relaxed text-navy-800">
-              A family physician cares for people of all ages and is often the first doctor you call. If you are comparing primary care physicians in
-              Sacramento, read{' '}
+              A family physician cares for people of all ages and is often the first doctor you call. If you are still comparing offices, read{' '}
               <Link href={PAGE_META.chooseDoctor.path} className="font-semibold text-teal-800 hover:underline">
                 how to choose a family doctor in Sacramento
               </Link>
@@ -69,6 +82,22 @@ export function HomeSections() {
             ))}
           </ul>
         </div>
+      </Section>
+
+      <Section id="why-families-choose" headingId="home-why-heading" title="Why families choose Apollo Physicians">
+        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {WHY_FAMILIES_CHOOSE.map((reason) => (
+            <li key={reason.title} className="card flex flex-col gap-2">
+              <h3 className="text-lg font-bold text-navy-900">{reason.title}</h3>
+              <p className="text-navy-800">{reason.text}</p>
+              {live.has(reason.link.href) ? (
+                <Link href={reason.link.href} className={`mt-auto inline-flex min-h-[44px] items-center ${LINK}`}>
+                  {reason.link.label}
+                </Link>
+              ) : null}
+            </li>
+          ))}
+        </ul>
       </Section>
 
       {live.has(PAGE_META.services.path) && (
@@ -157,11 +186,18 @@ export function HomeSections() {
             </li>
           ))}
         </ul>
-        <p className="mt-6">
-          <Link href={PAGE_META.insurance.path} className="inline-flex min-h-[44px] items-center font-semibold text-teal-800 hover:underline">
-            See insurance and payment options
-          </Link>
+        <p className="mt-6 max-w-3xl text-navy-800">
+          {MEDICAL_GROUPS_SENTENCE} {CONFIRM_PLAN_LINE}
         </p>
+        <ul className="mt-4 flex flex-wrap gap-x-6">
+          {PAYMENT_LINKS.filter((link) => live.has(PAGE_META[link.key].path)).map((link) => (
+            <li key={link.key}>
+              <Link href={PAGE_META[link.key].path} className={`inline-flex min-h-[44px] items-center ${LINK}`}>
+                {link.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
       </Section>
 
       <Section id="areas" headingId="home-areas-heading" title="Areas we serve">
@@ -188,7 +224,7 @@ export function HomeSections() {
               The office is next to {LOCATION.highway} and about {LOCATION.hospitalDistance} from {LOCATION.nearHospital}. It is the only Apollo Physicians location.
             </p>
             <div className="flex flex-wrap gap-3">
-              <ButtonLink href={mapsDirectionsUrl(OFFICE.line)} variant="outline" external>
+              <ButtonLink href={DIRECTIONS_URL} variant="outline" external>
                 <MapPin className="h-5 w-5" aria-hidden="true" />
                 Get directions
               </ButtonLink>
@@ -197,37 +233,26 @@ export function HomeSections() {
                 Call {PHONES.main.display}
               </ButtonLink>
               <BookOnlineButton />
+              <ReviewButton />
             </div>
           </div>
           <MapEmbed query={OFFICE.line} title={`Map of the Apollo Physicians office at ${OFFICE.line}`} />
         </div>
       </Section>
 
-      <Section id="reviews" headingId="home-reviews-heading" title="Patient reviews">
-        <div className="card flex max-w-3xl flex-col gap-3">
-          <p className="flex items-center gap-2 font-semibold text-navy-900">
-            <Star className="h-5 w-5 text-teal-700" aria-hidden="true" />
-            Read what patients say on Google
-          </p>
-          <p className="text-navy-800">
-            Patients share their experience on Google. Read the reviews there, and if you have been to the office you are welcome to leave one of your own. Reviews are
-            written by patients, and the office does not choose or edit them.
-          </p>
-          <p>
-            <a
-              href={mapsPlaceUrl(`Apollo Physicians, ${OFFICE.line}`)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-[44px] items-center font-semibold text-teal-800 hover:underline"
-            >
-              Read and write reviews on Google
-              <span className="sr-only"> (opens in a new tab)</span>
-            </a>
-          </p>
-        </div>
-      </Section>
+      <ReviewsSection />
 
       <FaqList idPrefix="home" faqs={HOME_FAQS} tone="muted" />
+
+      <Section headingId="home-more-heading" title="More answers" className="!py-10 md:!py-12">
+        <p className="text-navy-800">
+          See{' '}
+          <Link href={PAGE_META.faq.path} className={LINK}>
+            all questions and answers about the practice
+          </Link>
+          .
+        </p>
+      </Section>
     </>
   );
 }

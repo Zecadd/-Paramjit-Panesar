@@ -35,7 +35,7 @@ function ServiceSummary() {
       </dl>
       <p className="mt-4 max-w-3xl text-navy-800">
         <Link href={PAGE_META.panesar.path} className="font-semibold text-teal-800 underline">Meet Dr. Paramjit Panesar</Link>{' '}
-        and see his credentials and visit languages. If you plan to pay without insurance, see{' '}
+        and see the doctor’s credentials and visit languages. If you plan to pay without insurance, see{' '}
         <Link href={PAGE_META.selfPay.path} className="font-semibold text-teal-800 underline">How to arrange a self-pay visit</Link>.
       </p>
     </Section>

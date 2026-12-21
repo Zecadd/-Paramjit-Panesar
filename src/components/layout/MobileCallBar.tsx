@@ -9,7 +9,7 @@ import { cn, telHref } from '@/lib/utils';
  * Layout rules, tested in src/__tests__/mobile-bar.test.ts:
  * - Fixed height of 4.5rem. The page body reserves exactly that much padding below the footer, so no
  *   content sits behind the bar, and the bar never changes size, so it adds no layout shift.
- * - Buttons are 44px tall (the .btn class), the minimum tap target.
+ * - Buttons are at least 48px tall, the comfortable tap target for a thumb.
  */
 export const MOBILE_BAR_HEIGHT_REM = 4.5;
 
@@ -21,12 +21,12 @@ export function MobileCallBar() {
       className="fixed inset-x-0 bottom-0 z-40 flex h-[4.5rem] items-center border-t border-warm-200 bg-white px-3 md:hidden"
     >
       <div className={cn('grid w-full gap-3', BOOKING_URL ? 'grid-cols-2' : 'grid-cols-1')}>
-        <a href={telHref(PHONES.main.tel)} className="btn btn-primary flex items-center justify-center gap-2">
+        <a href={telHref(PHONES.main.tel)} className="btn btn-primary flex min-h-[48px] items-center whitespace-nowrap !px-2 justify-center gap-2">
           <Phone className="h-5 w-5" aria-hidden="true" />
           Call {PHONES.main.display}
         </a>
         {BOOKING_URL ? (
-          <a href={BOOKING_URL} className="btn btn-outline flex items-center justify-center gap-2">
+          <a href={BOOKING_URL} className="btn btn-outline flex min-h-[48px] items-center whitespace-nowrap !px-2 justify-center gap-2">
             <CalendarCheck className="h-5 w-5" aria-hidden="true" />
             Book online
           </a>

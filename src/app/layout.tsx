@@ -1,9 +1,11 @@
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
+import { Analytics } from '@/components/layout/Analytics';
 import { ClickTracker } from '@/components/layout/ClickTracker';
 import { Footer } from '@/components/layout/Footer';
 import { Header } from '@/components/layout/Header';
 import { MobileCallBar } from '@/components/layout/MobileCallBar';
+import { EmergencyNote } from '@/components/page/EmergencyNote';
 import { TransitionNotice } from '@/components/layout/TransitionNotice';
 import { MAIN_NAV } from '@/data/navigation';
 import { PAGE_META } from '@/data/pages';
@@ -59,10 +61,12 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <Header nav={MAIN_NAV} />
         <main id="main-content" tabIndex={-1} className="flex-1 focus:outline-none">
           {children}
+          <EmergencyNote />
         </main>
         <Footer />
         <MobileCallBar />
         <ClickTracker knownPaths={KNOWN_PATHS} />
+        <Analytics knownPaths={KNOWN_PATHS} />
       </body>
     </html>
   );

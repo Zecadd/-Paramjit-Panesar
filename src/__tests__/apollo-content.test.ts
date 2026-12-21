@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { ELK_GROVE_FAQS, HOME_FAQS, INSURANCE_ACCEPTED, INSURANCE_GROUPS } from '@/data/practice';
+import { ELK_GROVE_FAQS, HOME_FAQS, INSURANCE_ACCEPTED, INSURANCE_GROUPS, MEDICAL_GROUPS } from '@/data/practice';
 import { PAGE_META } from '@/data/pages';
 import { BRAND, GEO, OFFICE, OFFICE_HOURS, PHONES, PHYSICIAN_PROFILES, SITE_URL } from '@/data/site';
 import { DESCRIPTION_MAX, DESCRIPTION_MIN, TITLE_MAX, TITLE_MIN } from '@/lib/seo-fit';
@@ -17,16 +17,19 @@ describe('page titles and descriptions', () => {
     expect(page.description.length).toBeLessThanOrEqual(DESCRIPTION_MAX);
   });
 
-  it('only the home page targets "Family Physician in Sacramento" in its title', () => {
+  it('only the home page targets "Family Physician in Sacramento"; the guide holds the "best" search (21 Dec 2026)', () => {
     const targeting = PAGES.filter((p) => p.title.includes('Family Physician in Sacramento'));
-    expect(targeting.map((p) => p.path)).toEqual(['/']);
+    expect(targeting.map((p) => p.path).sort()).toEqual(['/', '/choosing-a-family-doctor-sacramento']);
+    expect(PAGES.find((p) => p.path === '/')!.title.toLowerCase()).not.toContain('best');
   });
 
   it('brand and physician pages carry the brand suffix; the others end in a differentiator (3 Dec 2026)', () => {
     // Google shows the site name above each result, so the payment, language and contact pages spend the suffix on
     // what a searcher compares instead. The head phrase before " | " or ": " is unchanged on every protected page.
-    const branded = ['/', '/new-patients', '/family-physician-elk-grove', '/dr-paramjit-panesar-md', '/choosing-a-family-doctor-sacramento', '/faq'];
+    const branded = ['/', '/new-patients', '/family-physician-elk-grove', '/dr-paramjit-panesar-md', '/primary-care-sacramento', '/faq'];
     for (const page of PAGES) {
+      // The guide's title needs all 60 characters for the search it names (SEO_PLAN.md, Phase 3), so it has no suffix.
+      if (page.path === '/choosing-a-family-doctor-sacramento') continue;
       if (branded.includes(page.path)) expect(page.title.endsWith(`| ${BRAND.name}`), page.path).toBe(true);
       else expect(page.title, page.path).toMatch(/ \| (New Patients Welcome|Self-Pay Visits|Apollo Physicians)$|: Medi-Cal, Medicare$/);
     }
@@ -36,7 +39,8 @@ describe('page titles and descriptions', () => {
 
 describe('verified facts', () => {
   it('lists exactly the coverage the owner gave for the CHCA transition (18 Dec 2026)', () => {
-    expect([...INSURANCE_ACCEPTED]).toEqual(['Medicare', 'Medi-Cal', 'dual-eligible (Medicare and Medi-Cal) plans', 'Nivano Physicians']);
+    expect([...INSURANCE_ACCEPTED]).toEqual(['Medicare', 'Medi-Cal', 'dual-eligible (Medicare and Medi-Cal) plans']);
+    expect([...MEDICAL_GROUPS]).toEqual(['Nivano Physicians']);
   });
 
   it('does not list plans or groups the practice still has to confirm', () => {

@@ -1,3 +1,4 @@
+import { mapsDirectionsUrl } from '@/lib/utils';
 import type { PhoneNumber } from '@/types';
 
 /**
@@ -164,9 +165,13 @@ export const ELK_GROVE_DRIVE = {
 
 /**
  * Online booking URL (owner, 18 Nov 2026). Booking buttons and the mobile bar link here, and clicks count as
- * booking_click. Set it to null to go back to phone-only booking.
+ * booking_click. NEXT_PUBLIC_BOOKING_URL overrides it; set the default to null to go back to phone-only booking.
  */
-export const BOOKING_URL: string | null = 'https://www.chcahealth.org/';
+const DEFAULT_BOOKING_URL: string | null = 'https://www.chcahealth.org/';
+export const BOOKING_URL: string | null = process.env.NEXT_PUBLIC_BOOKING_URL || DEFAULT_BOOKING_URL;
+
+/** The practice's own "write a review" link (gate S2). Unset: no review button is shown. */
+export const GOOGLE_REVIEW_URL: string | null = process.env.NEXT_PUBLIC_GOOGLE_REVIEW_URL || null;
 
 /** The only public phone number. Confirmed by the practice. Single source of truth, like OFFICE. */
 export const PHONES = {
@@ -192,3 +197,6 @@ export const OFFICE = {
   /** Full single-line form used in visible copy and map links. */
   line: `${OFFICE_PARTS.street}, ${OFFICE_PARTS.city}, ${OFFICE_PARTS.state} ${OFFICE_PARTS.postalCode}`,
 } as const;
+
+/** Directions link: the confirmed Google listing when its URL is set (gate S2), otherwise Google Maps for the address. */
+export const DIRECTIONS_URL: string = process.env.NEXT_PUBLIC_GBP_MAPS_URL || mapsDirectionsUrl(OFFICE.line);

@@ -11,10 +11,10 @@ import { BREADCRUMBS } from '@/data/navigation';
 import { PAGE_META } from '@/data/pages';
 import { CREDENTIALS, LANGUAGES_SENTENCE, OTHER_CLINICIANS, OTHER_PROVIDERS, PANESAR_FAQS, PROVIDER, SPECIALTY, VERIFY_LINKS, type Clinician } from '@/data/practice';
 import { SEARCH_SNIPPETS } from '@/data/search-snippets';
-import { OFFICE, PHONES, PHYSICIAN_PROFILE_LIST } from '@/data/site';
+import { DIRECTIONS_URL, PHONES, PHYSICIAN_PROFILE_LIST } from '@/data/site';
 import { buildMetadata } from '@/lib/seo';
 import { pageGraph } from '@/lib/structured-data';
-import { mapsDirectionsUrl, telHref } from '@/lib/utils';
+import { telHref } from '@/lib/utils';
 
 export const metadata = buildMetadata({
   title: PAGE_META.panesar.title,
@@ -84,7 +84,7 @@ export default function PanesarPage() {
           Call {PHONES.main.display}
         </ButtonLink>
         <BookOnlineButton className="border-white bg-transparent text-white hover:bg-white/10" />
-        <ButtonLink href={mapsDirectionsUrl(OFFICE.line)} variant="outline" external className="border-white bg-transparent text-white hover:bg-white/10">
+        <ButtonLink href={DIRECTIONS_URL} variant="outline" external className="border-white bg-transparent text-white hover:bg-white/10">
           <MapPin className="h-5 w-5" aria-hidden="true" />
           Get directions
         </ButtonLink>

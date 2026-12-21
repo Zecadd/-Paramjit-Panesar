@@ -6,10 +6,10 @@ import { MapEmbed } from '@/components/ui/MapEmbed';
 import { Section } from '@/components/ui/Section';
 import { CONTACT, CONTACT_DIRECT_ANSWER } from '@/data/content';
 import { PAGE_META } from '@/data/pages';
-import { OFFICE, PHONES } from '@/data/site';
+import { DIRECTIONS_URL, OFFICE, PHONES } from '@/data/site';
 import { assertLive } from '@/lib/page-guard';
 import { buildMetadata } from '@/lib/seo';
-import { mapsDirectionsFromUrl, mapsDirectionsUrl, telHref } from '@/lib/utils';
+import { mapsDirectionsFromUrl, telHref } from '@/lib/utils';
 
 export const metadata = buildMetadata({
   title: PAGE_META.contact.title,
@@ -42,7 +42,7 @@ function ContactDetails() {
               Call {PHONES.main.display}
             </ButtonLink>
             <BookOnlineButton />
-            <ButtonLink href={mapsDirectionsUrl(OFFICE.line)} variant="outline" external>
+            <ButtonLink href={DIRECTIONS_URL} variant="outline" external>
               <MapPin className="h-5 w-5" aria-hidden="true" />
               Get directions
             </ButtonLink>

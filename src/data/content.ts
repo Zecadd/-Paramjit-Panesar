@@ -1,10 +1,12 @@
 import type { FaqItem } from '@/types';
 import {
+  CONFIRM_PLAN_LINE,
   CREDENTIALS,
   INSURANCE_ACCEPTED,
   INSURANCE_GROUPS,
   INTERPRETER_LINE,
   LANGUAGES_SENTENCE,
+  MEDICAL_GROUPS_SENTENCE,
   PROVIDER,
   TELEMEDICINE,
   UNINSURED_LINE,
@@ -94,7 +96,8 @@ export const NEW_PATIENTS: PageContent = {
       id: 'paying',
       heading: 'Paying for your first visit',
       paragraphs: [
-        `Apollo Physicians accepts ${insuranceSentence()}. Call ${CALL} with your plan name before you book so the office can confirm your coverage.`,
+        `Apollo Physicians accepts ${insuranceSentence()}.`,
+        `${MEDICAL_GROUPS_SENTENCE} ${CONFIRM_PLAN_LINE}`,
         'If you do not use insurance, tell the office when you call and ask about a self-pay visit.',
       ],
       links: [{ label: 'See the insurance page', href: '/insurance-accepted' }],
@@ -149,7 +152,7 @@ export const NEW_PATIENTS: PageContent = {
     },
     {
       question: 'What insurance does Apollo Physicians accept for new patients?',
-      answer: `New patients at Apollo Physicians can use ${insuranceSentence()}. Uninsured patients can ask about a sliding-fee discount. Call ${CALL} with your plan name before you book, and the office can confirm your coverage.`,
+      answer: `New patients at Apollo Physicians can use ${insuranceSentence()}, and patients from the Nivano Physicians medical group are welcome. Uninsured patients can ask about a sliding-fee discount. Call ${CALL} with your plan name before you book, and the office can confirm your coverage.`,
     },
     {
       question: 'Where is the office and how do I get there?',
@@ -205,7 +208,10 @@ export const INSURANCE: PageContent = {
       paragraphs: [
         `Plans and networks change. Only the plans above have been confirmed by the practice. Commercial PPO and HMO plans are not currently listed. If yours is not listed, call ${CALL} and give the office your plan name, or ask about the sliding-fee discount.`,
       ],
-      links: [{ label: 'Nivano Physicians patients', href: '/nivano-physicians-doctor-sacramento' }],
+      links: [
+        { label: 'Medi-Cal patients', href: '/medi-cal-doctor-sacramento' },
+        { label: 'Nivano Physicians network patients', href: '/nivano-physicians-doctor-sacramento' },
+      ],
     },
     VERIFY_BLOCK,
   ],
@@ -237,8 +243,8 @@ export const INSURANCE: PageContent = {
     },
     {
       schema: false,
-      question: 'Does Apollo Physicians accept Nivano Physicians?',
-      answer: `Yes. Apollo Physicians accepts patients from Nivano Physicians, a Sacramento independent physician association that some health plans use to assign doctors. If your card names Nivano Physicians, ask your plan to assign ${DOC}, as your primary care doctor. ${VERIFY_PLAN_LINE}`,
+      question: 'Does Apollo Physicians accept the Nivano Physicians network?',
+      answer: `Yes. Apollo Physicians accepts patients from the Nivano Physicians network, a Sacramento independent physician association that some health plans use to assign doctors. If your card names Nivano Physicians, ask your plan to assign ${DOC}, as your primary care doctor. ${VERIFY_PLAN_LINE}`,
     },
     {
       question: 'Can I see a doctor at Apollo Physicians without insurance?',
@@ -280,10 +286,10 @@ export const INSURANCE_LOOKUP = [
   },
   {
     id: 'medical-group',
-    type: 'Medical group or IPA',
+    type: 'Medical groups and networks',
     names: INSURANCE_GROUPS[3].names,
     next: `This is a medical group, not an insurer. If your plan assigns your doctor through it, ask the plan to choose ${DOC}, at Apollo Physicians, and the date the change starts.`,
-    link: { label: 'Nivano Physicians patients', href: '/nivano-physicians-doctor-sacramento' },
+    link: { label: 'Nivano Physicians network patients', href: '/nivano-physicians-doctor-sacramento' },
   },
   {
     id: 'self-pay',
@@ -410,7 +416,9 @@ export const ANNUAL_PHYSICAL: PageContent = {
       id: 'paying',
       heading: 'Insurance and cost',
       paragraphs: [
-        `Apollo Physicians accepts ${insuranceSentence()}. Call ${CALL} to confirm your plan. If you do not use insurance, ask about a self-pay visit.`,
+        `Apollo Physicians accepts ${insuranceSentence()}.`,
+        `${MEDICAL_GROUPS_SENTENCE} ${CONFIRM_PLAN_LINE}`,
+        'If you do not use insurance, ask about a self-pay visit.',
       ],
       links: [{ label: 'See the insurance page', href: '/insurance-accepted' }],
     },
@@ -807,23 +815,23 @@ export const MEDI_CAL: PageContent = {
  * Which plans route through Nivano at this office was not supplied, so none is named.
  * ----------------------------------------------------------------------------------------------- */
 
-export const NIVANO_DIRECT_ANSWER = `Apollo Physicians in Sacramento accepts patients from Nivano Physicians, a Sacramento independent physician association. If your health plan assigns your doctor through Nivano Physicians, ask the plan to choose ${DOC}, at Apollo Physicians. ${VERIFY_PLAN_LINE}`;
+export const NIVANO_DIRECT_ANSWER = `Apollo Physicians in Sacramento accepts patients from the Nivano Physicians network, a Sacramento independent physician association. If your health plan assigns your doctor through Nivano Physicians, ask the plan to choose ${DOC}, at Apollo Physicians. ${VERIFY_PLAN_LINE}`;
 
 export const NIVANO: PageContent = {
   h1: 'Nivano Physicians Doctor in Sacramento',
-  eyebrow: 'Nivano Physicians',
+  eyebrow: 'Nivano Physicians network',
   blocks: [
     {
       id: 'what-is-nivano',
-      heading: 'What is Nivano Physicians?',
+      heading: 'What is the Nivano Physicians network?',
       paragraphs: [
         'Nivano Physicians is an independent physician association (IPA) based in Sacramento. An IPA is a network of independent doctors that health plans use, mainly HMO plans. If your insurance card names Nivano Physicians, your plan assigns your primary care doctor through that network.',
-        `Apollo Physicians accepts patients from Nivano Physicians. Ask the office which plans that applies to when you call ${CALL}.`,
+        `Apollo Physicians accepts patients from the Nivano Physicians network. ${CONFIRM_PLAN_LINE}`,
       ],
     },
     {
       id: 'choose-dr-panesar',
-      heading: 'How to choose Dr. Panesar through Nivano Physicians',
+      heading: 'How to choose Dr. Panesar through the Nivano Physicians network',
       steps: [
         "Call the member services number on your insurance card, or use your plan's website.",
         `Ask to change your primary care doctor to ${DOC}, at Apollo Physicians, in the Nivano Physicians network.`,
@@ -844,7 +852,7 @@ export const NIVANO: PageContent = {
       id: 'elk-grove-patients',
       heading: 'For Elk Grove patients in the Nivano Physicians network',
       paragraphs: [
-        `If your plan assigns your doctor through Nivano Physicians and you live in Elk Grove, you can ask your plan to choose Dr. Panesar at Apollo Physicians. The office is ${DRIVE} by car from ZIP codes 95758 and 95624 with usual traffic. Call ${CALL} before you travel to confirm your plan and your appointment.`,
+        `If your plan assigns your doctor through the Nivano Physicians network and you live in Elk Grove, you can ask your plan to choose Dr. Panesar at Apollo Physicians. The office is ${DRIVE} by car from ZIP codes 95758 and 95624 with usual traffic. Call ${CALL} before you travel to confirm your plan and your appointment.`,
       ],
       links: [{ label: 'Family physician for Elk Grove patients', href: '/family-physician-elk-grove' }],
     },
@@ -864,20 +872,20 @@ export const NIVANO: PageContent = {
   ],
   faqs: [
     {
-      question: 'Does Apollo Physicians accept Nivano Physicians?',
-      answer: `Yes. Apollo Physicians accepts patients from Nivano Physicians, a Sacramento independent physician association that some health plans use to assign doctors. If your card names Nivano Physicians, ask your plan to assign ${DOC}, as your primary care doctor. ${VERIFY_PLAN_LINE}`,
+      question: 'Does Apollo Physicians accept the Nivano Physicians network?',
+      answer: `Yes. Apollo Physicians accepts patients from the Nivano Physicians network, a Sacramento independent physician association that some health plans use to assign doctors. If your card names Nivano Physicians, ask your plan to assign ${DOC}, as your primary care doctor. ${VERIFY_PLAN_LINE}`,
     },
     {
       question: 'What is an independent physician association?',
       answer: `An independent physician association, or IPA, is a network of independent doctors that health plans, mainly HMOs, use to provide care. Nivano Physicians is one in Sacramento. Apollo Physicians accepts patients from Nivano Physicians, so your plan can assign ${DOC}, as your doctor.`,
     },
     {
-      question: 'How do I choose Dr. Panesar through Nivano Physicians?',
+      question: 'How do I choose Dr. Panesar through the Nivano Physicians network?',
       answer: `Ask your health plan to change your primary care doctor. Call the member services number on your card, or use the plan's website, and ask for ${DOC}, at Apollo Physicians, in the Nivano Physicians network. Ask the date the change starts, then call ${CALL} to book.`,
     },
     {
-      question: 'Can Nivano Physicians patients book online?',
-      answer: `Yes. Every Apollo Physicians patient, including people whose doctor is assigned through Nivano Physicians, can book online or by calling ${CALL}. Bring your insurance card and a photo ID, and ask the office if you need help choosing a time.`,
+      question: 'Can Nivano Physicians network patients book online?',
+      answer: `Yes. Every Apollo Physicians patient, including people whose doctor is assigned through the Nivano Physicians network, can book online or by calling ${CALL}. Bring your insurance card and a photo ID, and ask the office if you need help choosing a time.`,
     },
   ],
 };
@@ -961,7 +969,7 @@ export const SERVICES: PageContent = {
 export const FAQ_DIRECT_ANSWER = `These are common questions about Apollo Physicians, a family medicine practice at ${ADDRESS}. They cover new patients, insurance, appointments, the physician and how to get here. For anything not answered, call ${CALL}. In an emergency, call 911.`;
 
 export const FAQ_HUB: PageContent = {
-  h1: 'Family Doctor Questions in Sacramento',
+  h1: 'Common Questions from Sacramento Patients',
   eyebrow: 'Frequently asked questions',
   blocks: [
     {
@@ -995,7 +1003,7 @@ export const FAQ_HUB: PageContent = {
     },
     {
       question: 'How can I check Dr. Panesar\'s board certification?',
-      answer: `${DOC}, is board certified in family medicine by the ${CREDENTIALS.boardBody}. You can check any physician's board certification on the ABMS Verify Certification page, a free public tool from the American Board of Medical Specialties, before you book an appointment.`,
+      answer: `${DOC}, is board certified in family medicine by the ${CREDENTIALS.boardBody}. You can check any physician's board certification on the Certification Matters page, a free public tool from the American Board of Medical Specialties, before you book an appointment.`,
     },
     {
       question: 'How do I choose a primary care physician?',
@@ -1046,6 +1054,14 @@ export const SPORTS_PHYSICAL: PageContent = {
       ],
     },
     {
+      id: 'school-forms',
+      heading: 'School forms in Elk Grove and Sacramento',
+      paragraphs: [
+        'Each school or league sets its own rules, so ask the coach or athletics office for the current form before you book.',
+        'Elk Grove Unified schools use an online Athletic Clearance, which has to be finished before tryouts. The physical form is uploaded there, and it needs a stamp from the physician’s office. Ask for the stamp before you leave the visit.',
+      ],
+    },
+    {
       id: 'during-the-visit',
       heading: 'What happens during the visit',
       clinical: true,
@@ -1067,7 +1083,8 @@ export const SPORTS_PHYSICAL: PageContent = {
       id: 'paying',
       heading: 'Insurance and cost',
       paragraphs: [
-        `Apollo Physicians accepts ${insuranceSentence()}. Plans differ on whether a sports physical is covered, so call ${CALL} with your plan name. If you do not use insurance, ask about a self-pay visit.`,
+        `Apollo Physicians accepts ${insuranceSentence()}. ${MEDICAL_GROUPS_SENTENCE}`,
+        `Plans differ on whether a sports physical is covered. ${CONFIRM_PLAN_LINE} If you do not use insurance, ask about a self-pay visit.`,
       ],
       links: [{ label: 'Insurance and payment options', href: '/insurance-accepted' }],
     },
@@ -1098,6 +1115,10 @@ export const SPORTS_PHYSICAL: PageContent = {
       question: 'Where can I get a sports physical near Elk Grove?',
       answer: `Elk Grove families can get a school or sports physical at Apollo Physicians, ${OFFICE.street}, in South Sacramento. Google Maps shows ${DRIVE} by car from Elk Grove ZIP codes 95758 and 95624 with usual traffic. Call ${CALL} to book and bring the form.`,
     },
+  ],
+  sources: [
+    { label: 'American Academy of Family Physicians: sports physical recommendations', href: 'https://www.aafp.org/afp/2020/0601/p692' },
+    { label: 'Elk Grove Unified athletics', href: 'https://blogs.egusd.net/athletics/' },
   ],
 };
 
@@ -1158,7 +1179,8 @@ export const WELL_CHILD: PageContent = {
       id: 'paying',
       heading: 'Insurance and cost',
       paragraphs: [
-        `Apollo Physicians accepts ${insuranceSentence()}. Many plans cover well-child visits as preventive care, but check yours by calling ${CALL}. If you do not use insurance, ask about a self-pay visit.`,
+        `Apollo Physicians accepts ${insuranceSentence()}. ${MEDICAL_GROUPS_SENTENCE}`,
+        `Many plans cover well-child visits as preventive care. ${CONFIRM_PLAN_LINE} If you do not use insurance, ask about a self-pay visit.`,
       ],
       links: [{ label: 'Insurance and payment options', href: '/insurance-accepted' }],
     },
@@ -1191,13 +1213,120 @@ export const WELL_CHILD: PageContent = {
 };
 
 /* -------------------------------------------------------------------------------------------------
+ * Primary care (not health information: how to book, get assigned and reach the office). It also holds the
+ * neighborhood section: Florin, Valley Hi and Meadowview have too few checked facts of their own for separate pages.
+ * ----------------------------------------------------------------------------------------------- */
+
+export const PRIMARY_CARE_DIRECT_ANSWER = `If you need a primary care doctor in Sacramento, Apollo Physicians offers family medicine with ${DOC}, a board-certified family physician. One doctor handles your checkups, physicals, vaccinations and ongoing conditions, at an office next to ${LOCATION.highway}. Call ${CALL} to confirm your plan and book a first visit.`;
+
+export const PRIMARY_CARE: PageContent = {
+  h1: 'Primary Care Doctor in Sacramento',
+  eyebrow: 'Primary care',
+  blocks: [
+    {
+      id: 'reasons-to-book',
+      heading: 'What to book, and what to have ready',
+      table: {
+        caption: 'Common reasons people call for primary care, and how to ask for the visit',
+        head: ['Why you are calling', 'What to ask for', 'Have ready'],
+        rows: [
+          ['A yearly checkup', 'An annual physical', 'A medicine list and any recent test results'],
+          ['A school, sports or work form', 'A physical for a form. For a child, ask whether the office sees that age', 'The form, with your own section filled in'],
+          ['Vaccines', 'Which vaccines the office can give at your visit', 'Your vaccine record, if you have one'],
+          ['Diabetes or high blood pressure', 'An ongoing care visit', 'Your medicines and the name of any other doctor you see'],
+          ['A visit from home', 'Telemedicine. You need to be in California', 'A private place to talk and a working phone or camera'],
+        ],
+      },
+      links: [
+        { label: 'What happens at an annual physical', href: '/annual-physical-sacramento' },
+        { label: 'All family medicine services', href: '/services' },
+      ],
+    },
+    {
+      id: 'name-your-pcp',
+      heading: 'How to name Dr. Panesar as your PCP',
+      paragraphs: ['PCP is short for primary care physician. Some health plans print a PCP name on your card, and that name decides which office you can use. If yours does, change it before your first visit.'],
+      steps: [
+        'Look at your insurance card for a PCP name, a medical group or the letters HMO.',
+        'If a PCP is listed, call member services and ask to change it to Dr. Paramjit Panesar at Apollo Physicians.',
+        'Ask for the date the change starts, and write it down.',
+        `Call ${CALL} with your plan name, and book a visit on or after that date.`,
+      ],
+      links: [
+        { label: 'Check your insurance plan', href: '/insurance-accepted' },
+        { label: 'Changing your doctor in a Medi-Cal plan', href: '/medi-cal-doctor-sacramento' },
+      ],
+    },
+    {
+      id: 'specialists',
+      heading: 'Primary care first, or straight to a specialist?',
+      paragraphs: [
+        'It depends on your plan. HMO plans usually want you to see your primary care doctor first and get a referral. Original Medicare does not ask for a referral in most cases. PPO plans often let you choose, though the price can differ.',
+        'Your plan sets these rules, not the doctor’s office. Member services can tell you whether a referral is needed before you book with a specialist.',
+      ],
+      links: [{ label: 'Visits with Original Medicare or Medicare Advantage', href: '/medicare-doctor-sacramento' }],
+    },
+    {
+      id: 'neighborhoods',
+      heading: 'Neighborhoods we serve',
+      paragraphs: [
+        `Florin, Valley Hi and Meadowview are all served from the one Apollo Physicians office, at ${ADDRESS}. So are Parkway, Laguna and the rest of South Sacramento. There is no branch office in any of these neighborhoods.`,
+        `The office is next to ${LOCATION.highway} and about ${LOCATION.hospitalDistance} from ${LOCATION.nearHospital}, which is a useful landmark if you are new to the area. For a drive time, open the directions link and enter your own address.`,
+        'Coming from farther south? Elk Grove has its own page, with routes from each ZIP code.',
+      ],
+      links: [
+        { label: 'Map, hours and directions', href: '/contact' },
+        { label: 'Driving in from Elk Grove', href: '/family-physician-elk-grove' },
+      ],
+    },
+    {
+      id: 'still-deciding',
+      heading: 'Still comparing doctors?',
+      paragraphs: [
+        'Take your time. The guide to choosing a family doctor lists what to check about any office, with a free lookup for board certification. If you want a visit in Punjabi or Hindi, say so when you book.',
+      ],
+      links: [
+        { label: 'Checklist for choosing a family doctor', href: '/choosing-a-family-doctor-sacramento' },
+        { label: 'Visits in Punjabi and Hindi', href: '/punjabi-hindi-speaking-doctor-sacramento' },
+      ],
+    },
+  ],
+  faqs: [
+    {
+      question: 'How do I get a primary care doctor in Sacramento?',
+      answer: `Pick a doctor who takes your plan, ask the plan whether a primary care physician has to be named, then book a first visit. At Apollo Physicians in South Sacramento that doctor is ${DOC}. Call ${CALL} with your plan name, and the office will tell you what to do next.`,
+    },
+    {
+      question: 'Does my health plan have to approve a new primary care physician?',
+      answer: `Sometimes. HMO and Medi-Cal managed care plans usually keep a primary care physician on file, so ask the plan to change it to Dr. Panesar at Apollo Physicians and ask when the change starts. Plans without an assigned doctor skip that step. Member services can say which kind you have.`,
+    },
+    {
+      question: 'Does Apollo Physicians see patients from Florin, Valley Hi and Meadowview?',
+      answer: `Yes. Patients from Florin, Valley Hi and Meadowview come to the Apollo Physicians office at ${OFFICE.street}, next to ${LOCATION.highway}. It is the only office, so every in-person visit happens there. Call ${CALL} to book, or open the directions link to check the drive from your address.`,
+    },
+    {
+      question: 'Can a primary care visit be done by telemedicine?',
+      answer: `Some can. Apollo Physicians offers telemedicine to patients who are in California at the time of the visit. Anything that needs a physical exam happens at the South Sacramento office. Call ${CALL} and say why you need the visit, and the office can tell you which kind fits.`,
+    },
+    {
+      question: 'What should I say when I call for a primary care appointment?',
+      answer: `Say that you are new to Apollo Physicians, give your exact plan name or say you will pay for yourself, and explain the reason for the visit in a sentence. Mention the language you prefer. Then ask for the next opening with ${DOC}, and what to bring.`,
+    },
+  ],
+  sources: [
+    { label: 'American Academy of Family Physicians: what primary care is', href: 'https://www.aafp.org/about/policies/primary-care' },
+    VERIFY_LINKS.medicare,
+  ],
+};
+
+/* -------------------------------------------------------------------------------------------------
  * Choosing a family doctor (not health information: a checklist with the practice's own facts)
  * ----------------------------------------------------------------------------------------------- */
 
-export const CHOOSE_DOCTOR_DIRECT_ANSWER = `To compare family physicians in Sacramento, check five things: board certification, whether the office takes your insurance, how soon you can be seen, how easy the office is to reach, and what recent patient reviews say. Apollo Physicians lists its own answer to each below, with links to check them yourself.`;
+export const CHOOSE_DOCTOR_DIRECT_ANSWER = `To choose a family doctor in Sacramento, check five things: board certification, whether the office takes your insurance, how soon you can be seen, how easy the office is to reach, and what recent patient reviews say. Apollo Physicians lists its own answer to each below, with links to check them yourself.`;
 
 export const CHOOSE_DOCTOR: PageContent = {
-  h1: 'How to Compare Family Physicians in Sacramento',
+  h1: 'How to Choose a Family Doctor in Sacramento',
   eyebrow: 'A checklist for choosing a family doctor',
   blocks: [
     {
@@ -1207,8 +1336,8 @@ export const CHOOSE_DOCTOR: PageContent = {
         caption: 'Checklist for choosing a family doctor, with the facts for Apollo Physicians',
         head: ['What to check', 'How to check it', 'Apollo Physicians'],
         rows: [
-          ['Board certification', 'Search the doctor on ABMS Verify Certification', `${DOC}, board certified in family medicine by the ${CREDENTIALS.boardBody}`],
-          ['Insurance', 'Call the office with your plan name, and check your plan directory', `${insuranceSentence()}`],
+          ['Board certification', 'Search the doctor on Certification Matters, the free ABMS lookup', `${DOC}, board certified in family medicine by the ${CREDENTIALS.boardBody}`],
+          ['Insurance', 'Call the office with your plan name, and check your plan directory', `${insuranceSentence()}. ${MEDICAL_GROUPS_SENTENCE}`],
           ['New patients', 'Ask the office directly', 'Accepting new patients'],
           ['How soon you can be seen', 'Ask for the next opening when you call', 'Book online or call'],
           ['Location', 'Check the drive time from home or work', `${ADDRESS}; ${DRIVE} from Elk Grove`],
@@ -1274,7 +1403,7 @@ export const CHOOSE_DOCTOR: PageContent = {
     },
     {
       question: 'How can I check if a Sacramento doctor is board certified?',
-      answer: `Search the doctor's name on ABMS Verify Certification, a free online tool from the American Board of Medical Specialties. For Apollo Physicians, ${DOC}, is board certified in family medicine by the ${CREDENTIALS.boardBody}. You can check it before you book.`,
+      answer: `Search the doctor's name on Certification Matters, a free online tool from the American Board of Medical Specialties. For Apollo Physicians, ${DOC}, is board certified in family medicine by the ${CREDENTIALS.boardBody}. You can check it before you book.`,
     },
     {
       question: 'What is the difference between a family physician and a primary care physician?',
@@ -1295,6 +1424,8 @@ export const CHOOSE_DOCTOR: PageContent = {
   ],
   sources: [
     { label: VERIFY_LINKS.certification.label, href: VERIFY_LINKS.certification.href },
+    { label: 'National Institute on Aging: how to choose a doctor you can talk to', href: 'https://www.nia.nih.gov/health/medical-care-and-appointments/how-choose-doctor-you-can-talk' },
+    { label: 'Medicare.gov: find and compare doctors', href: 'https://www.medicare.gov/care-compare/' },
   ],
 };
 
@@ -1361,7 +1492,8 @@ export const LANGUAGES_PAGE: PageContent = {
       id: 'paying',
       heading: 'Insurance and cost',
       paragraphs: [
-        `Apollo Physicians accepts ${insuranceSentence()}. If you do not use insurance, ask about a self-pay visit. ${VERIFY_PLAN_LINE}`,
+        `Apollo Physicians accepts ${insuranceSentence()}. ${MEDICAL_GROUPS_SENTENCE}`,
+        `${CONFIRM_PLAN_LINE} If you do not use insurance, ask about a self-pay visit.`,
       ],
       links: [{ label: 'Insurance and payment options', href: '/insurance-accepted' }],
     },

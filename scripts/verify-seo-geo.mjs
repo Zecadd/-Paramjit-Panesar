@@ -11,7 +11,8 @@
  * llms-full.txt answer 200 with the expected content.
  *
  * Browser checks (headless Chrome or Edge over the DevTools protocol; set CHROME_PATH to choose one): every page loads
- * with no console error, no uncaught exception and no "Application error" text, and a deploy-skew simulation (the
+ * with no console error, no uncaught exception, no "Application error" text and no critical or serious axe accessibility
+ * issue, and a deploy-skew simulation (the
  * layout chunk answers 404 once, as it does for HTML saved before a deploy) recovers to the real page.
  *
  * Exits 1 on any failure.
@@ -24,7 +25,9 @@ import { join } from 'node:path';
 
 const BASE = (process.argv[2] ?? 'http://localhost:3100').replace(/\/$/, '');
 const SITE = 'https://www.apollophysicians.com';
-const LEGACY_NAP = [/916[-. )]*824[-. ]*3278/, /Saturday:?\s*Closed/i, /Sat(urday)?\s+closed/i, /5:00\s*(pm|p\.m\.)/i];
+const AXE = readFileSync(new URL('../node_modules/axe-core/axe.min.js', import.meta.url), 'utf8');
+// The hours before 18 Dec 2026 (8:30 to 5:30, Saturday 9 to 2) are legacy now; closed Saturday and 5:00 p.m. are current.
+const LEGACY_NAP = [/916[-. )]*824[-. ]*3278/, /8:30\s*(am|a\.m\.)/i, /5:30\s*(pm|p\.m\.)/i, /Saturday (from )?9/i, /open Saturdays?/i];
 const REDIRECTS = {
   '/locations': '/contact',
   '/locations/sacramento': '/contact',
@@ -203,7 +206,7 @@ async function openTab(port) {
 }
 
 /** Loads a URL and collects errors until the network has been quiet for a moment. */
-async function load(port, url, { failChunkOnce, failAlways, suppressRecovery } = {}) {
+async function load(port, url, { failChunkOnce, failAlways, suppressRecovery, axe } = {}) {
   const tab = await openTab(port);
   const errors = [];
   let loads = 0;
@@ -233,8 +236,18 @@ async function load(port, url, { failChunkOnce, failAlways, suppressRecovery } =
     expression: `JSON.stringify({ appError: document.body.innerText.includes('Application error'), fallback: document.body.innerText.includes('did not load completely'), h1: document.querySelector('h1')?.textContent ?? '', reloaded: sessionStorage.getItem('chunk-reload:' + location.pathname) === '1' })`,
     returnByValue: true,
   });
+  let violations = [];
+  if (axe) {
+    await tab.send('Runtime.evaluate', { expression: AXE });
+    const run = await tab.send('Runtime.evaluate', {
+      expression: `axe.run().then((r) => { if (!r.passes.length) throw new Error('axe ran no rule'); return JSON.stringify(r.violations.filter((v) => v.impact === 'critical' || v.impact === 'serious').map((v) => v.id + ' at ' + v.nodes[0].target)); })`,
+      awaitPromise: true,
+      returnByValue: true,
+    });
+    violations = run.exceptionDetails || !run.result?.value ? ['axe did not run'] : JSON.parse(run.result.value);
+  }
   await tab.close();
-  return { errors, loads, chunkFailed, ...JSON.parse(result.value) };
+  return { errors, loads, chunkFailed, violations, ...JSON.parse(result.value) };
 }
 
 /**
@@ -269,12 +282,13 @@ async function checkBrowser(paths) {
   const browser = await launch(binary);
   try {
     for (const path of paths) {
-      const page = await load(browser.port, `${BASE}${path}`);
+      const page = await load(browser.port, `${BASE}${path}`, { axe: true });
+      if (page.violations.length) fail(path, `axe: ${page.violations.join(' | ')}`);
       if (page.errors.length) fail(path, `console/page errors: ${page.errors.slice(0, 3).join(' | ')}`);
       if (page.appError) fail(path, '"Application error" after hydration');
       if (!page.h1) fail(path, 'no H1 after hydration');
     }
-    pass(`${paths.length} pages hydrate with no console error, no uncaught exception and no "Application error"`);
+    pass(`${paths.length} pages hydrate with no console error, no uncaught exception, no "Application error" and no critical or serious axe issue`);
 
     // Each chunk an old HTML file names; after a deploy any of them can 404.
     const skewPath = '/punjabi-hindi-speaking-doctor-sacramento';

@@ -25,11 +25,11 @@ export const PLAN_CHECKS = {
       guide: { href: PAGE_META.mediCal.path, label: 'Medi-Cal PCP assignment' },
     },
     {
-      label: 'IPA assignment (Nivano Physicians)',
-      check: 'Ask whether your plan assigns your PCP through Nivano Physicians and which doctor is assigned.',
+      label: 'IPA assignment (Nivano Physicians network)',
+      check: 'Ask whether your plan assigns your PCP through the Nivano Physicians network and which doctor is assigned.',
       contact: 'Ask your health plan about the medical group and assignment.',
       bring: 'Insurance card and photo ID.',
-      guide: { href: PAGE_META.nivano.path, label: 'Choosing a PCP through Nivano Physicians' },
+      guide: { href: PAGE_META.nivano.path, label: 'Choosing a PCP through the Nivano Physicians network' },
     },
   ],
   medicare: [
@@ -56,7 +56,7 @@ export const PLAN_CHECKS = {
   ],
   nivano: [
     {
-      label: 'IPA assignment (Nivano Physicians)',
+      label: 'IPA assignment (Nivano Physicians network)',
       check: `Confirm that your coverage uses the Nivano Physicians network and whether you can choose ${PROVIDER.name} as your PCP.`,
       contact: 'Ask your health plan to confirm the medical group, assigned PCP, and effective date. Then call Apollo Physicians to book.',
       bring: 'The insurance card for the plan that assigns your PCP and photo ID.',
@@ -81,7 +81,7 @@ export const SERVICES_SUMMARY: readonly { title: string; scope: string; detail?:
 export const ELK_GROVE_ROUTES = [
   { zip: '95624', route: `About ${ELK_GROVE_DRIVE.minutes} minutes via ${ELK_GROVE_DRIVE.routeFrom95624} (6.8 miles).` },
   { zip: '95757', route: 'Use the directions link for an estimate from your starting address.' },
-  { zip: '95758', route: `About ${ELK_GROVE_DRIVE.minutes} minutes via ${ELK_GROVE_DRIVE.routeFrom95758} (${ELK_GROVE_DRIVE.milesFrom95758} miles), or via ${ELK_GROVE_DRIVE.altRouteFrom95758} (6.2 miles).` },
+  { zip: '95758', route: `About ${ELK_GROVE_DRIVE.minutes} minutes via ${ELK_GROVE_DRIVE.routeFrom95758} (${ELK_GROVE_DRIVE.milesFrom95758} miles), or via ${ELK_GROVE_DRIVE.altRouteFrom95758}.` },
 ] as const;
 
 export const ELK_GROVE_ROUTE_QUALIFICATION = `Route estimates from Google Maps in usual traffic, checked ${ELK_GROVE_DRIVE.checked}. Actual drive time depends on your starting point and traffic.`;

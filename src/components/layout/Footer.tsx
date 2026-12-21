@@ -1,9 +1,10 @@
 import Link from 'next/link';
 import { Clock, MapPin, Phone } from 'lucide-react';
 import { FOOTER_COLUMNS } from '@/data/navigation';
-import { BOOKING_URL, BRAND, CLOSED_DAYS, DISAMBIGUATION, OFFICE, OFFICE_HOURS, PHONES } from '@/data/site';
+import { ACCEPTING_NEW_PATIENTS, CONFIRM_PLAN_LINE } from '@/data/practice';
+import { BOOKING_URL, BRAND, CLOSED_DAYS, DIRECTIONS_URL, DISAMBIGUATION, OFFICE, OFFICE_HOURS, PHONES } from '@/data/site';
 import { formatHoursRow } from '@/lib/content-utils';
-import { mapsDirectionsUrl, telHref } from '@/lib/utils';
+import { telHref } from '@/lib/utils';
 
 /**
  * Site footer: the clinic card (address, phone, hours, new patients) and the page links. The card replaces the Quick
@@ -47,7 +48,8 @@ export function Footer() {
               </p>
             ) : null}
             <p>
-              Accepting new patients.
+              {ACCEPTING_NEW_PATIENTS ? 'Accepting new patients. ' : null}
+              {CONFIRM_PLAN_LINE}
               {BOOKING_URL ? (
                 <>
                   {' '}
@@ -58,7 +60,7 @@ export function Footer() {
               ) : null}
             </p>
           </address>
-          <a href={mapsDirectionsUrl(OFFICE.line)} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex min-h-[44px] items-center text-sm font-semibold text-teal-200 hover:underline">
+          <a href={DIRECTIONS_URL} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex min-h-[44px] items-center text-sm font-semibold text-teal-200 hover:underline">
             Get directions to the office<span className="sr-only"> (opens in a new tab)</span>
           </a>
         </div>
