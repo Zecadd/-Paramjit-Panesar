@@ -152,6 +152,7 @@ export const LANGUAGES_SENTENCE = 'English, Punjabi and Hindi';
 /** Public places to check the credentials above. */
 export const VERIFY_LINKS = {
   certification: { label: 'Certification Matters (ABMS)', href: 'https://www.certificationmatters.org/find-my-doctor/' },
+  medicalBoard: { label: 'Medical Board of California lookup', href: 'https://www.mbc.ca.gov/License-Verification/' },
   medicare: { label: 'Medicare.gov', href: 'https://www.medicare.gov/' },
 } as const;
 

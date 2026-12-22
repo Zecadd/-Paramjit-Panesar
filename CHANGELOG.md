@@ -83,3 +83,23 @@ Home title note (13 Dec 2026): Home title changed from the live "Family Physicia
 - **Saturday removed.** The home meta description ("Saturday hours") and the "Why families choose" points ("Saturday hours", "six major health plans") were rewritten. The titles from `main` already used weekday wording.
 - **`/insurance-accepted` meta description.** It no longer lists Nivano with the insurers.
 - **Sitemap dates** moved to 18 Dec 2026, because hours and coverage changed on every page.
+
+## Self-pay, care models, corridors and public records (22 Dec 2026)
+
+| Page | Item | Old | New | Reason |
+|---|---|---|---|---|
+| `/doctor-without-insurance-sacramento` | Opening | "sees patients without insurance, with Dr. ..." | "sees uninsured, self-pay and cash-pay patients for primary care with Dr. ... You can ask for a written estimate before the visit ..." | One page answers self-pay and cash-pay searches |
+| same | Meta description | "No insurance? See a board-certified family doctor ..." | "Self-pay and cash-pay visits with a board-certified family doctor ..." | Same reason. The title is pinned by a test and did not change |
+| `/insurance-accepted` | Opening, meta description | Mentioned visits without insurance | Insurance only | The page competed with the self-pay page |
+| `/choosing-a-family-doctor-sacramento` | Opening | "... Apollo Physicians lists its own answer to each below ..." | Adds "Then decide whether a large health system or a local office suits you." | Introduces the new comparison table |
+| All | JSON-LD, clinic | No CHCA site | `containedInPlace`: CHCA's clinic, whose `parentOrganization` is CHCA | CHCA owns the clinic; it is not the parent of Apollo Physicians |
+| All | JSON-LD, `areaServed` | Sacramento, Elk Grove and neighborhoods | Adds Land Park, Greenhaven, West Sacramento, Galt and Wilton as `Place` | Same office, no new pages |
+| `/llms.txt` | Areas, self-pay, scope | | Highway routes, Good Faith Estimate line, one-office scope, Medical Board link | Follows the pages |
+
+- **New on the self-pay page:** sliding-fee section (CHCA uses family size and household income), first cash-pay visit steps, call and booking buttons under the estimate checklist, one FAQ. The Good Faith Estimate wording follows CMS.
+- **Insurance page:** the "without insurance" FAQ moved out; the self-pay page answers it.
+- **Public records:** the home and physician pages link to board certification, the Medical Board of California lookup and Doximity. The NPI stays unpublished (owner instruction).
+- **Fix:** every page printed `telephone=no`, because Next.js writes "no" for any `formatDetection` value. The setting is gone.
+- **Routes** in `src/data/local-facts.ts` were checked with OSRM. No minutes or miles are printed for the new areas.
+- No test was changed. `scripts/verify-apollo-pivot.mjs` fails the same 64 checks as before this work: it still expects the hours and payment text from before 18 Dec 2026.
+- **New file:** `docs/seo/40hr-sprint-runbook-2026-12-22.md`.

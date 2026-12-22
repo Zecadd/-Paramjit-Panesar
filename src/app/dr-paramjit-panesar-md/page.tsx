@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { MapPin, Phone } from 'lucide-react';
 import { FaqList } from '@/components/page/FaqList';
+import { VerificationStrip } from '@/components/page/VerificationStrip';
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
 import { ButtonLink } from '@/components/ui/Button';
 import { BookOnlineButton } from '@/components/ui/BookOnlineButton';
@@ -9,7 +10,7 @@ import { PageHero } from '@/components/ui/PageHero';
 import { Section } from '@/components/ui/Section';
 import { BREADCRUMBS } from '@/data/navigation';
 import { PAGE_META } from '@/data/pages';
-import { CREDENTIALS, LANGUAGES_SENTENCE, OTHER_CLINICIANS, OTHER_PROVIDERS, PANESAR_FAQS, PROVIDER, SPECIALTY, VERIFY_LINKS, type Clinician } from '@/data/practice';
+import { CREDENTIALS, LANGUAGES_SENTENCE, OTHER_CLINICIANS, OTHER_PROVIDERS, PANESAR_FAQS, PROVIDER, SPECIALTY, type Clinician } from '@/data/practice';
 import { SEARCH_SNIPPETS } from '@/data/search-snippets';
 import { DIRECTIONS_URL, PHONES, PHYSICIAN_PROFILE_LIST } from '@/data/site';
 import { buildMetadata } from '@/lib/seo';
@@ -24,15 +25,6 @@ export const metadata = buildMetadata({
 });
 
 const CARD_LABEL = 'text-sm font-semibold uppercase tracking-wide text-teal-800';
-
-function ExternalLink({ href, children }: { href: string; children: string }) {
-  return (
-    <a href={href} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center font-semibold text-teal-800 hover:underline">
-      {children}
-      <span className="sr-only"> (opens in a new tab)</span>
-    </a>
-  );
-}
 
 /**
  * Care team: Dr. Panesar, then each other clinician the practice has confirmed (OTHER_CLINICIANS). Unconfirmed slots
@@ -91,7 +83,7 @@ export default function PanesarPage() {
       </PageHero>
 
 
-      <Section id="credentials" headingId="panesar-credentials-heading" title="Credentials and training" description="Each item below can be checked in the public tools linked in the next section.">
+      <Section id="credentials" headingId="panesar-credentials-heading" title="Credentials and training" description="Board certification, training and the state record can be checked in the public tools linked further down this page.">
         <dl className="grid gap-5 sm:grid-cols-2">
           <div className="card">
             <dt className={CARD_LABEL}>Specialty</dt>
@@ -130,12 +122,8 @@ export default function PanesarPage() {
 
       <CareTeam />
 
-      <Section id="verify" headingId="panesar-verify-heading" title="Check the board certification yourself">
-        <ul className="max-w-3xl space-y-1 text-navy-800">
-          <li>
-            <ExternalLink href={VERIFY_LINKS.certification.href}>{VERIFY_LINKS.certification.label}</ExternalLink> (board certification, including the {CREDENTIALS.boardBody})
-          </li>
-        </ul>
+      <Section id="verify" headingId="panesar-verify-heading" title="Check Dr. Panesar’s credentials yourself">
+        <VerificationStrip />
         <h3 className="mt-6 text-lg font-semibold text-navy-900">Profiles on other sites</h3>
         <ul className="flex flex-wrap gap-x-6">
           {PHYSICIAN_PROFILE_LIST.map((profile) => (

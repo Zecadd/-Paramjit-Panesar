@@ -7,6 +7,7 @@ import {
   GEO,
   OFFICE,
   OFFICE_HOURS,
+  OPERATOR,
   PHONES,
   PHYSICIAN_PROFILES,
   SITE_URL,
@@ -90,6 +91,7 @@ function areaServed(): Node[] {
   return [
     ...AREAS_SERVED.cities.map(city),
     ...AREAS_SERVED.neighborhoods.map(place),
+    ...AREAS_SERVED.nearby.map((name) => ({ ...place(name), containedInPlace: CALIFORNIA })),
     ...[...AREAS_SERVED.zipSacramento, ...AREAS_SERVED.zipElkGrove].map(zip),
   ];
 }
@@ -146,6 +148,14 @@ export function clinicNode(): Node {
     // The pin on the practice's own Google listing (see GEO in src/data/site.ts).
     geo: { '@type': 'GeoCoordinates', latitude: GEO.latitude, longitude: GEO.longitude },
     hasMap: mapsPlaceUrl(OFFICE.line),
+    // Apollo is the contracted medical group, so CHCA is the parent of the clinic site, not of Apollo Physicians itself.
+    containedInPlace: {
+      '@type': 'MedicalClinic',
+      name: OPERATOR.siteName,
+      url: OPERATOR.siteUrl,
+      address: postalAddress(),
+      parentOrganization: { '@type': 'MedicalOrganization', name: OPERATOR.name, alternateName: OPERATOR.shortName, url: OPERATOR.url },
+    },
     areaServed: areaServed(),
     isAcceptingNewPatients: ACCEPTING_NEW_PATIENTS,
     // The plans are listed on the insurance page. paymentAccepted means payment methods, so it says only that.
