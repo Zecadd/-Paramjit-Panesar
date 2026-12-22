@@ -9,8 +9,8 @@ import { JsonLd } from '@/components/ui/JsonLd';
 import { PageHero } from '@/components/ui/PageHero';
 import { Section } from '@/components/ui/Section';
 import { BREADCRUMBS } from '@/data/navigation';
-import { PAGE_META } from '@/data/pages';
-import { CREDENTIALS, LANGUAGES_SENTENCE, OTHER_CLINICIANS, OTHER_PROVIDERS, PANESAR_FAQS, PROVIDER, SPECIALTY, type Clinician } from '@/data/practice';
+import { PAGE_META, isLive } from '@/data/pages';
+import { CREDENTIALS, LANGUAGES_SENTENCE, OTHER_CLINICIANS, OTHER_PROVIDERS, PANESAR_FAQS, PROVIDER, SPECIALTY, servicesSentence, type Clinician } from '@/data/practice';
 import { SEARCH_SNIPPETS } from '@/data/search-snippets';
 import { DIRECTIONS_URL, PHONES, PHYSICIAN_PROFILE_LIST } from '@/data/site';
 import { buildMetadata } from '@/lib/seo';
@@ -39,7 +39,7 @@ function CareTeam() {
         <li className="card">
           <p className="font-semibold text-navy-900">{PROVIDER.name}</p>
           <p className="mt-2 text-navy-800">
-            Family physician, board certified in family medicine ({CREDENTIALS.boardShort}). Speaks {LANGUAGES_SENTENCE}.
+            Family physician, board certified in family medicine by the {CREDENTIALS.boardBody}. Speaks {LANGUAGES_SENTENCE}.
           </p>
         </li>
         {confirmed.map((clinician) => (
@@ -70,7 +70,7 @@ export default function PanesarPage() {
       <JsonLd data={pageGraph({ key: 'panesar', faqs: PANESAR_FAQS, breadcrumb: BREADCRUMBS.panesar })} />
       <Breadcrumbs items={BREADCRUMBS.panesar} />
 
-      <PageHero title={PROVIDER.name} eyebrow="Family physician at Apollo Physicians" subtitle={SEARCH_SNIPPETS.panesar.opening}>
+      <PageHero title={PROVIDER.name} eyebrow={`Board-certified family physician in Sacramento, CA (${CREDENTIALS.boardBody})`} subtitle={SEARCH_SNIPPETS.panesar.opening}>
         <ButtonLink href={telHref(PHONES.main.tel)} variant="light">
           <Phone className="h-5 w-5" aria-hidden="true" />
           Call {PHONES.main.display}
@@ -83,7 +83,7 @@ export default function PanesarPage() {
       </PageHero>
 
 
-      <Section id="credentials" headingId="panesar-credentials-heading" title="Credentials and training" description="Board certification, training and the state record can be checked in the public tools linked further down this page.">
+      <Section id="credentials" headingId="panesar-credentials-heading" title="Credentials and training" description="You can check the board certification yourself with the public lookup linked further down this page.">
         <dl className="grid gap-5 sm:grid-cols-2">
           <div className="card">
             <dt className={CARD_LABEL}>Specialty</dt>
@@ -108,6 +108,11 @@ export default function PanesarPage() {
           <div className="card">
             <dt className={CARD_LABEL}>Areas of focus</dt>
             <dd className="mt-2 text-navy-900">Family medicine, primary care, preventive care</dd>
+            {isLive(PAGE_META.services) ? (
+              <dd className="mt-2 text-navy-800">
+                A family physician is trained to care for patients of all ages. Visits here include {servicesSentence()}.
+              </dd>
+            ) : null}
             <dd className="mt-2">
               <Link href={PAGE_META.services.path} className="font-semibold text-teal-800 underline">family medicine services in Sacramento</Link>
             </dd>
@@ -143,7 +148,7 @@ export default function PanesarPage() {
         <p className="max-w-3xl text-navy-800">
           Read about{' '}
           <Link href="/" className="font-semibold text-teal-800 hover:underline">
-            Apollo Physicians in Sacramento
+            Apollo Physicians, a Sacramento family medicine office
           </Link>
           , see how to{' '}
           <Link href="/new-patients" className="font-semibold text-teal-800 hover:underline">

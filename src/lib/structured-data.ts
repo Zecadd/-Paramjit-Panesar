@@ -176,6 +176,7 @@ export function physicianNode(): Node {
     name: PROVIDER.fullName,
     honorificPrefix: PROVIDER.honorificPrefix,
     honorificSuffix: PROVIDER.honorificSuffix,
+    jobTitle: 'Family physician',
     url: absoluteUrl(PAGE_META.panesar.path),
     // Physician profiles on other sites, each checked to show this physician at this office.
     sameAs: PHYSICIAN_PROFILES,

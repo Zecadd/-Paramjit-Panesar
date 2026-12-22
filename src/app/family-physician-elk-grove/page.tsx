@@ -146,7 +146,7 @@ export default function ElkGrovePage() {
 
       <ElkGroveRoutes />
 
-      <Section id="physician" headingId="elk-physician-heading" title="A board-certified family physician for Elk Grove patients">
+      <Section id="physician" headingId="elk-physician-heading" title="A family physician for Elk Grove patients">
         <div className="grid gap-8 lg:grid-cols-2">
           <div className="space-y-4">
             <p className="text-lg leading-relaxed text-navy-800">

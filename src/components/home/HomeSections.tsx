@@ -30,7 +30,7 @@ import { telHref } from '@/lib/utils';
 /** Cards that point visitors to the right next page. A card appears only when its page is live. */
 const HELP_CARDS: readonly { key: PageKey; title: string; text: string }[] = [
   { key: 'newPatients', title: 'New patients', text: 'Apollo Physicians is accepting new patients. See how to book and what to bring.' },
-  { key: 'primaryCare', title: 'Primary care', text: 'What to book, and how to name Dr. Panesar as your primary care doctor.' },
+  { key: 'primaryCare', title: 'Primary care doctor in Sacramento', text: 'What to book, and how to name Dr. Panesar as your primary care doctor.' },
   { key: 'annualPhysical', title: 'Annual physical', text: 'A yearly preventive visit with a physical exam. See what to expect and bring.' },
   { key: 'insurance', title: 'Insurance accepted', text: 'Medicare, Medi-Cal and dual-eligible plans, with a sliding-fee discount for uninsured patients.' },
   { key: 'elkGrove', title: 'Family physician near Elk Grove, CA', text: 'About 12 minutes from Elk Grove by car, with drive times and routes.' },
@@ -66,7 +66,7 @@ export function HomeSections() {
             <p className="text-lg leading-relaxed text-navy-800">
               A family physician cares for people of all ages and is often the first doctor you call. If you are still comparing offices, read{' '}
               <Link href={PAGE_META.chooseDoctor.path} className="font-semibold text-teal-800 hover:underline">
-                how to choose a family doctor in Sacramento
+                how to choose a family physician in Sacramento
               </Link>
               , check that the office accepts your insurance, then call {PHONES.main.display} to book.
             </p>

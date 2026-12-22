@@ -152,7 +152,6 @@ export const LANGUAGES_SENTENCE = 'English, Punjabi and Hindi';
 /** Public places to check the credentials above. */
 export const VERIFY_LINKS = {
   certification: { label: 'Certification Matters (ABMS)', href: 'https://www.certificationmatters.org/find-my-doctor/' },
-  medicalBoard: { label: 'Medical Board of California lookup', href: 'https://www.mbc.ca.gov/License-Verification/' },
   medicare: { label: 'Medicare.gov', href: 'https://www.medicare.gov/' },
 } as const;
 
@@ -162,8 +161,8 @@ export const VERIFY_LINKS = {
  */
 export const WHY_FAMILIES_CHOOSE: readonly { title: string; text: string; link: { label: string; href: string } }[] = [
   {
-    title: 'A board-certified family physician',
-    text: `Dr. Panesar is certified in family medicine by the ${CREDENTIALS.boardBody}, and you can check it yourself.`,
+    title: `Board certified by the ${CREDENTIALS.boardBody}`,
+    text: 'Dr. Panesar is a family physician. You can look up the certification yourself, free, before you book.',
     link: { label: 'Dr. Panesar’s training and credentials', href: '/dr-paramjit-panesar-md' },
   },
   {
@@ -221,16 +220,16 @@ const ELK_DRIVE = `about ${ELK_GROVE_DRIVE.minutes} minutes`;
  */
 
 /** 40 to 60 words, directly under the home page H1. Quotable on its own. */
-export const HOME_DIRECT_ANSWER = `Apollo Physicians is a family medicine and primary care practice at ${OFFICE.line}, led by ${PROVIDER.name}, who is board certified in family medicine. New patients are welcome, and the office accepts Medicare, Medi-Cal and dual-eligible plans. Uninsured patients can ask about a sliding-fee discount. Book online or call ${CALL}.`;
+export const HOME_DIRECT_ANSWER = `Apollo Physicians is a family medicine and primary care practice at ${OFFICE.line}, led by ${PROVIDER.name}, who is board certified in family medicine by the ${CREDENTIALS.boardBody}. New patients are welcome, and the office accepts Medicare, Medi-Cal and dual-eligible plans. Uninsured patients can ask about a sliding-fee discount. Book online or call ${CALL}.`;
 
 /**
  * 40 to 60 words, directly under the Elk Grove page H1. It answers "who, where, how far, how qualified" in that
  * order: the one office is in South Sacramento, and the drive is the Google Maps reading, attributed.
  */
-export const ELK_GROVE_DIRECT_ANSWER = `Apollo Physicians is a family medicine and primary care practice at ${OFFICE.street}, in South Sacramento, about ${ELK_GROVE_DRIVE.minutes} minutes by car from Elk Grove ZIP codes 95758 and 95624 (Google Maps). ${PROVIDER.name}, is board certified in family medicine. New patients are welcome, and telemedicine is available for California patients. Call ${CALL}.`;
+export const ELK_GROVE_DIRECT_ANSWER = `Apollo Physicians is a family medicine practice at ${OFFICE.street}, in South Sacramento, about ${ELK_GROVE_DRIVE.minutes} minutes by car from Elk Grove ZIP codes 95758 and 95624 (Google Maps). ${PROVIDER.name}, is board certified in family medicine by the ${CREDENTIALS.boardBody}. New patients are welcome. Telemedicine is available for California patients. Call ${CALL}.`;
 
 /** 40 to 60 words, under the Elk Grove page's "How do I choose a family doctor in Elk Grove?" heading. Verified facts only. */
-export const ELK_GROVE_CHOOSING_ANSWER = `To choose a family doctor from Elk Grove, check board certification, your insurance plan, the drive, and the languages the doctor speaks. At Apollo Physicians, ${PROVIDER.name}, is board certified in family medicine and speaks ${LANGUAGES_SENTENCE}. The one office, in South Sacramento, is ${ELK_DRIVE} by car from Elk Grove.`;
+export const ELK_GROVE_CHOOSING_ANSWER = `To choose a family doctor from Elk Grove, check board certification, your insurance plan, the drive, and the languages the doctor speaks. At Apollo Physicians, ${PROVIDER.name}, is board certified by the ${CREDENTIALS.boardBody} and speaks ${LANGUAGES_SENTENCE}. The one office, in South Sacramento, is ${ELK_DRIVE} by car from Elk Grove.`;
 
 /** One quotable sentence, used inside answers. */
 export const HOME_LEAD = `Apollo Physicians is a family medicine and primary care practice at ${OFFICE.line}.`;
@@ -276,7 +275,7 @@ export const HOME_FAQS: readonly FaqItem[] = [
   },
   {
     question: 'Is Apollo Physicians a primary care practice in South Sacramento?',
-    answer: `Yes. Apollo Physicians is a family medicine practice, which is primary care, in South Sacramento at ${OFFICE.street}. ${PROVIDER.name}, a board-certified family physician, can be your primary care physician for checkups, physicals, vaccinations and ongoing conditions. Call ${CALL} to book or to name Dr. Panesar as your primary doctor.`,
+    answer: `Yes. Apollo Physicians is a family medicine practice, which is primary care, in South Sacramento at ${OFFICE.street}. ${PROVIDER.name}, a family physician, can be your primary care physician for checkups, physicals, vaccinations and ongoing conditions. Call ${CALL} to book or to name Dr. Panesar as your primary doctor.`,
   },
   {
     schema: false,
@@ -309,7 +308,7 @@ export const PANESAR_FAQS: readonly FaqItem[] = [
   },
   {
     question: 'Who is Dr. Paramjit Panesar?',
-    answer: `${PROVIDER.name}, is a family physician at Apollo Physicians in Sacramento. Dr. Panesar is board certified in family medicine, earned a medical degree from ${CREDENTIALS.medicalSchool} in ${CREDENTIALS.medicalSchoolYear}, and completed residency at UAMS from 2007 to 2010. Dr. Panesar practices at Apollo Physicians in South Sacramento.`,
+    answer: `${PROVIDER.name}, is a family physician at Apollo Physicians in Sacramento. Dr. Panesar is board certified in family medicine by the ${CREDENTIALS.boardBody}, earned a medical degree from ${CREDENTIALS.medicalSchool} in ${CREDENTIALS.medicalSchoolYear}, and completed residency at UAMS from 2007 to 2010. Dr. Panesar practices at Apollo Physicians in South Sacramento.`,
   },
   {
     question: 'Is Dr. Panesar board certified?',

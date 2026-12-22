@@ -26,7 +26,7 @@ export function MobileCallBar() {
           Call {PHONES.main.display}
         </a>
         {BOOKING_URL ? (
-          <a href={BOOKING_URL} className="btn btn-outline flex min-h-[48px] items-center whitespace-nowrap !px-2 justify-center gap-2">
+          <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" aria-label="Book online (opens in a new tab)" className="btn btn-outline flex min-h-[48px] items-center whitespace-nowrap !px-2 justify-center gap-2">
             <CalendarCheck className="h-5 w-5" aria-hidden="true" />
             Book online
           </a>

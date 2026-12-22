@@ -1,3 +1,4 @@
+import { CREDENTIALS } from '@/data/practice';
 import { OFFICE, PHONES } from '@/data/site';
 
 /** Approved search descriptions and on-page openings for the six Wave 1 routes.
@@ -10,7 +11,7 @@ export const SEARCH_SNIPPETS = {
   },
   panesar: {
     description: `Meet Dr. Paramjit Panesar at Apollo Physicians in South Sacramento. See the doctor's training, languages and office location. Call ${PHONES.main.display} to book.`,
-    opening: `Dr. Paramjit Panesar, MD, practices family medicine at Apollo Physicians, ${OFFICE.line}. Dr. Panesar speaks English, Punjabi, and Hindi with patients. The profile explains training and credentials. Call ${PHONES.main.display} to ask about a first visit, verify your plan, or schedule care at the office.`,
+    opening: `Dr. Paramjit Panesar, MD, is a family physician in Sacramento, CA, board certified by the ${CREDENTIALS.boardBody}. Dr. Panesar practices family medicine at Apollo Physicians, ${OFFICE.line}. Dr. Panesar speaks English, Punjabi and Hindi with patients. Book online or call ${PHONES.main.display} to ask about a first visit.`,
   },
   insurance: {
     description: `Check your insurance plan at Apollo Physicians in Sacramento. Have your exact plan and network name ready, and call ${PHONES.main.display} before you book a visit.`,

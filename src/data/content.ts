@@ -131,7 +131,10 @@ export const NEW_PATIENTS: PageContent = {
       paragraphs: [
         `The office is at ${ADDRESS}, next to ${LOCATION.highway} and about ${LOCATION.hospitalDistance} from ${LOCATION.nearHospital}.`,
       ],
-      links: [{ label: 'Directions and contact details', href: '/contact' }],
+      links: [
+        { label: 'Directions and contact details', href: '/contact' },
+        { label: 'About our Sacramento family medicine office', href: '/' },
+      ],
     },
   ],
   faqs: [
@@ -201,7 +204,7 @@ export const INSURANCE: PageContent = {
       paragraphs: [
         `${UNINSURED_LINE} The self-pay guide covers estimates, what to bring and how to book.`,
       ],
-      links: [{ label: 'affordable self-pay and cash-pay primary care visits', href: '/doctor-without-insurance-sacramento' }],
+      links: [{ label: 'self-pay and cash-pay primary care visits', href: '/doctor-without-insurance-sacramento' }],
     },
     {
       id: 'plan-not-listed',
@@ -314,6 +317,7 @@ export const CONTACT: PageContent = {
         `The office is in South Sacramento on ${OFFICE.streetName}, next to ${LOCATION.highway} and close to ${LOCATION.crossStreet}. It is about ${LOCATION.hospitalDistance}, roughly a 9-minute walk, from ${LOCATION.nearHospital}.`,
         `From Elk Grove, Google Maps shows ${DRIVE} by car with usual traffic (checked ${ELK_GROVE_DRIVE.checked}). Use the directions buttons for a route from your own address.`,
       ],
+      links: [{ label: 'About our Sacramento family medicine office', href: '/' }],
     },
     {
       id: 'areas-served',
@@ -482,7 +486,7 @@ const BECOME_A_PATIENT_STEPS = [
  * which Medicare Advantage plans are accepted, office hours, video visits.
  * ----------------------------------------------------------------------------------------------- */
 
-export const MEDICARE_DIRECT_ANSWER = `Apollo Physicians in Sacramento accepts Original Medicare for family medicine visits with ${DOC}, a board-certified family physician. New patients are welcome, and you can book online. Bring your Medicare card to your visit. Call ${CALL} to verify your coverage before your first visit.`;
+export const MEDICARE_DIRECT_ANSWER = `Apollo Physicians in Sacramento accepts Original Medicare for family medicine visits with ${DOC}, a family physician board certified by the ${CREDENTIALS.boardBody}. New patients are welcome, and you can book online. Bring your Medicare card to your visit. Call ${CALL} to verify your coverage before your first visit.`;
 
 export const MEDICARE: PageContent = {
   h1: 'Medicare Doctor in Sacramento',
@@ -585,7 +589,7 @@ export const MEDICARE: PageContent = {
  * No price is published (owner instruction, Nov 2026). Not stated: payment methods, any discount.
  * ----------------------------------------------------------------------------------------------- */
 
-export const SELF_PAY_DIRECT_ANSWER = `Apollo Physicians in South Sacramento sees uninsured, self-pay and cash-pay patients for primary care with ${DOC}, a board-certified family physician. You can ask for a written estimate before the visit, and whether you qualify for the Sliding-Fee Discount Program, managed through CHCA. Book online or call ${CALL}.`;
+export const SELF_PAY_DIRECT_ANSWER = `Apollo Physicians in South Sacramento sees uninsured, self-pay and cash-pay patients for primary care with ${DOC}, a family physician board certified by the ${CREDENTIALS.boardBody}. You can ask for a written estimate before the visit, and whether you qualify for the Sliding-Fee Discount Program, managed through CHCA. Book online or call ${CALL}.`;
 
 export const SELF_PAY: PageContent = {
   h1: 'Doctor Without Insurance in Sacramento',
@@ -953,6 +957,7 @@ export const SERVICES: PageContent = {
       links: [
         { label: 'New patients', href: '/new-patients' },
         { label: 'Insurance accepted', href: '/insurance-accepted' },
+        { label: 'Family physician in Sacramento', href: '/' },
       ],
     },
   ],
@@ -1006,6 +1011,7 @@ export const FAQ_HUB: PageContent = {
           ['Pediatrics', 'Infants, children and teens', 'Child and teen health and development'],
         ],
       },
+      links: [{ label: 'See a family physician in Sacramento', href: '/' }],
     },
   ],
   faqs: [
@@ -1047,7 +1053,7 @@ export const ALL_INSURANCE = INSURANCE_ACCEPTED;
  * Sports physical (second review batch: held until SECOND_CLINICAL_REVIEW.reviewedOn is set)
  * ----------------------------------------------------------------------------------------------- */
 
-export const SPORTS_PHYSICAL_DIRECT_ANSWER = `Apollo Physicians in South Sacramento completes school and sports physical forms with ${DOC}, a board-certified family physician. Bring the form from the school, team or league to the visit. You can also book online. Call ${CALL} to book, and ask whether your child's age can be seen at the office.`;
+export const SPORTS_PHYSICAL_DIRECT_ANSWER = `Apollo Physicians in South Sacramento completes school and sports physical forms with ${DOC}, a family physician board certified by the ${CREDENTIALS.boardBody}. Bring the form from the school, team or league to the visit. Book online or call ${CALL}, and ask whether your child's age can be seen at the office.`;
 
 export const SPORTS_PHYSICAL: PageContent = {
   h1: 'Sports Physical in Sacramento',
@@ -1147,7 +1153,7 @@ export const SPORTS_PHYSICAL: PageContent = {
  * Well-child exam (second review batch; also needs the practice to confirm the ages it sees)
  * ----------------------------------------------------------------------------------------------- */
 
-export const WELL_CHILD_DIRECT_ANSWER = `Apollo Physicians in South Sacramento offers well-child checkups with ${DOC}, a board-certified family physician who can care for the whole family. A well-child visit checks growth, development and vaccines. You can also book online. Call ${CALL} to book and to confirm the ages seen at the office.`;
+export const WELL_CHILD_DIRECT_ANSWER = `Apollo Physicians in South Sacramento offers well-child checkups with ${DOC}, a family physician board certified by the ${CREDENTIALS.boardBody} who can care for the whole family. A well-child visit checks growth, development and vaccines. You can also book online. Call ${CALL} to book and to confirm the ages seen at the office.`;
 
 export const WELL_CHILD: PageContent = {
   h1: 'Well-Child Exam in Sacramento',
@@ -1189,7 +1195,7 @@ export const WELL_CHILD: PageContent = {
       id: 'family-care',
       heading: 'One doctor for the whole family',
       paragraphs: [
-        `${DOC}, is board certified in family medicine, the specialty that cares for adults and children. Families can book visits for parents and children at the same office, ${ADDRESS}. Call ${CALL} to confirm the ages seen.`,
+        `${DOC}, is board certified in family medicine by the ${CREDENTIALS.boardBody}, the specialty that cares for adults and children. Families can book visits for parents and children at the same office, ${ADDRESS}. Call ${CALL} to confirm the ages seen.`,
       ],
       links: [
         { label: 'Sports physical', href: '/sports-physical-sacramento' },
@@ -1209,7 +1215,7 @@ export const WELL_CHILD: PageContent = {
   faqs: [
     {
       question: 'Does Apollo Physicians do well-child exams?',
-      answer: `Yes. Apollo Physicians offers well-child checkups with ${DOC}, a board-certified family physician, at ${OFFICE.street} in South Sacramento. Bring the child's vaccination record and any school forms. Call ${CALL} to book and to confirm the ages seen at the office.`,
+      answer: `Yes. Apollo Physicians offers well-child checkups with ${DOC}, a family physician board certified by the ${CREDENTIALS.boardBody}, at ${OFFICE.street} in South Sacramento. Bring the child's vaccination record and any school forms. Call ${CALL} to book and to confirm the ages seen at the office.`,
     },
     {
       question: 'What happens at a well-child exam?',
@@ -1219,7 +1225,7 @@ export const WELL_CHILD: PageContent = {
     {
       question: 'Can a family doctor see my child?',
       clinical: true,
-      answer: `Yes. Family medicine is the specialty that cares for both adults and children, and ${DOC}, at Apollo Physicians is board certified in family medicine. Families can book parents and children at the same South Sacramento office. Call ${CALL} to confirm the ages seen before you book.`,
+      answer: `Yes. Family medicine is the specialty that cares for both adults and children, and ${DOC}, at Apollo Physicians is board certified in family medicine by the ${CREDENTIALS.boardBody}. Families can book parents and children at the same South Sacramento office. Call ${CALL} to confirm the ages seen before you book.`,
     },
     {
       question: 'Do health plans cover well-child visits?',
@@ -1238,7 +1244,7 @@ export const WELL_CHILD: PageContent = {
  * neighborhood section: Florin, Valley Hi and Meadowview have too few checked facts of their own for separate pages.
  * ----------------------------------------------------------------------------------------------- */
 
-export const PRIMARY_CARE_DIRECT_ANSWER = `If you need a primary care doctor in Sacramento, Apollo Physicians offers family medicine with ${DOC}, a board-certified family physician. One doctor handles your checkups, physicals, vaccinations and ongoing conditions, at an office next to ${LOCATION.highway}. Call ${CALL} to confirm your plan and book a first visit.`;
+export const PRIMARY_CARE_DIRECT_ANSWER = `If you need a primary care doctor in Sacramento, Apollo Physicians offers family medicine with ${DOC}, a family physician board certified by the ${CREDENTIALS.boardBody}. One doctor handles your checkups, physicals, vaccinations and ongoing conditions, at an office next to ${LOCATION.highway}. Call ${CALL} to confirm your plan and book a first visit.`;
 
 export const PRIMARY_CARE: PageContent = {
   h1: 'Primary Care Doctor in Sacramento',
@@ -1314,6 +1320,7 @@ export const PRIMARY_CARE: PageContent = {
       links: [
         { label: 'Checklist for choosing a family doctor', href: '/choosing-a-family-doctor-sacramento' },
         { label: 'Visits in Punjabi and Hindi', href: '/punjabi-hindi-speaking-doctor-sacramento' },
+        { label: 'Sacramento family physician: Apollo Physicians', href: '/' },
       ],
     },
   ],
@@ -1438,6 +1445,7 @@ export const CHOOSE_DOCTOR: PageContent = {
         `If Apollo Physicians fits your checklist, call ${CALL} to book with ${DOC}. The office is open ${HOURS_SENTENCE}`,
       ],
       links: [
+        { label: 'Apollo Physicians: family physician in Sacramento', href: '/' },
         { label: 'New patients', href: '/new-patients' },
         { label: 'Insurance and payment options', href: '/insurance-accepted' },
         { label: DOC, href: '/dr-paramjit-panesar-md' },
@@ -1456,7 +1464,7 @@ export const CHOOSE_DOCTOR: PageContent = {
     },
     {
       question: 'Should I choose a large health system or a local family medicine office in Sacramento?',
-      answer: `It depends on what your family needs. A large system may have specialists and tests in one network. A local office such as Apollo Physicians in South Sacramento gives you one address and a board-certified family physician you can ask for by name. Check your plan, the hours and the languages at both before you decide.`,
+      answer: `It depends on what your family needs. A large system may have specialists and tests in one network. A local office such as Apollo Physicians in South Sacramento gives you one address and a family physician you can ask for by name. Check your plan, the hours and the languages at both before you decide.`,
     },
     {
       question: 'How can I check if a Sacramento doctor is board certified?',
@@ -1464,7 +1472,7 @@ export const CHOOSE_DOCTOR: PageContent = {
     },
     {
       question: 'What is the difference between a family physician and a primary care physician?',
-      answer: `A primary care physician is the doctor you see first. Family physicians are one type of primary care physician, trained to care for patients of all ages. ${DOC}, at Apollo Physicians in South Sacramento is a board-certified family physician who can be your primary care doctor.`,
+      answer: `A primary care physician is the doctor you see first. Family physicians are one type of primary care physician, trained to care for patients of all ages. ${DOC}, at Apollo Physicians in South Sacramento is a family physician board certified by the ${CREDENTIALS.boardBody} who can be your primary care doctor.`,
     },
     {
       question: 'How do I find a doctor accepting new patients in Sacramento?',
@@ -1492,7 +1500,7 @@ export const CHOOSE_DOCTOR: PageContent = {
  * front desk speaks them. The page never labels the doctor's ethnicity: it states the training facts.
  * ----------------------------------------------------------------------------------------------- */
 
-export const LANGUAGES_DIRECT_ANSWER = `${DOC}, the family physician at Apollo Physicians in South Sacramento, speaks ${LANGUAGES_SENTENCE} with patients. Dr. Panesar earned a medical degree from ${CREDENTIALS.medicalSchool} in ${CREDENTIALS.medicalSchoolPlace}, and is board certified in family medicine. New patients are welcome. Call ${CALL} to book.`;
+export const LANGUAGES_DIRECT_ANSWER = `${DOC}, the family physician at Apollo Physicians in South Sacramento, speaks ${LANGUAGES_SENTENCE} with patients. Dr. Panesar earned a medical degree from ${CREDENTIALS.medicalSchool} in ${CREDENTIALS.medicalSchoolPlace}, and is board certified in family medicine by the ${CREDENTIALS.boardBody}. New patients are welcome. Call ${CALL} to book.`;
 
 export const LANGUAGES_PAGE: PageContent = {
   h1: 'Punjabi and Hindi Speaking Family Doctor in Sacramento',
@@ -1566,11 +1574,11 @@ export const LANGUAGES_PAGE: PageContent = {
   faqs: [
     {
       question: 'Is there a Punjabi speaking doctor in Sacramento?',
-      answer: `Yes. ${DOC}, at Apollo Physicians speaks Punjabi, as well as Hindi and English. The office is at ${OFFICE.street} in South Sacramento. Dr. Panesar is a board-certified family physician who accepts new patients. Call ${CALL} and ask for your visit in Punjabi.`,
+      answer: `Yes. ${DOC}, at Apollo Physicians speaks Punjabi, as well as Hindi and English. The office is at ${OFFICE.street} in South Sacramento. Dr. Panesar is a family physician board certified by the ${CREDENTIALS.boardBody} who accepts new patients. Call ${CALL} and ask for your visit in Punjabi.`,
     },
     {
       question: 'Is there a Hindi speaking doctor in Sacramento?',
-      answer: `Yes. ${DOC}, at Apollo Physicians speaks Hindi, as well as Punjabi and English. The office is at ${OFFICE.street} in South Sacramento. Dr. Panesar is a board-certified family physician who accepts new patients. Call ${CALL} and ask for your visit in Hindi.`,
+      answer: `Yes. ${DOC}, at Apollo Physicians speaks Hindi, as well as Punjabi and English. The office is at ${OFFICE.street} in South Sacramento. Dr. Panesar is a family physician board certified by the ${CREDENTIALS.boardBody} who accepts new patients. Call ${CALL} and ask for your visit in Hindi.`,
     },
     {
       question: 'Where did Dr. Panesar go to medical school?',

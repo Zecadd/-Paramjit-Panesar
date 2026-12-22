@@ -70,7 +70,6 @@ export function buildLlmsTxt(c: { [K in keyof typeof LLMS_CONFIRMED]: boolean } 
     `- Medical degree: ${CREDENTIALS.medicalSchool} (${CREDENTIALS.medicalSchoolPlace}), ${CREDENTIALS.medicalSchoolYear}. Residency: ${CREDENTIALS.residency}, ${CREDENTIALS.residencyYears}.`,
     `- Profile page: [${PROVIDER.name}](${absoluteUrl(PAGE_META.panesar.path)})`,
     `- Check the board certification: [${VERIFY_LINKS.certification.label}](${VERIFY_LINKS.certification.href})`,
-    '- Check the state public record: [Medical Board of California](https://www.mbc.ca.gov/)',
     `- ${OTHER_PROVIDERS}`,
     `- Profiles on other sites: ${PHYSICIAN_PROFILES.join(' ; ')}`,
   ].join('\n');
