@@ -83,3 +83,47 @@ Home title note (13 Dec 2026): Home title changed from the live "Family Physicia
 - **Saturday removed.** The home meta description ("Saturday hours") and the "Why families choose" points ("Saturday hours", "six major health plans") were rewritten. The titles from `main` already used weekday wording.
 - **`/insurance-accepted` meta description.** It no longer lists Nivano with the insurers.
 - **Sitemap dates** moved to 18 Dec 2026, because hours and coverage changed on every page.
+
+## Self-pay, care models, corridors and credential links (22 Dec 2026)
+
+| Page | Item | Old | New | Reason |
+|---|---|---|---|---|
+| `/doctor-without-insurance-sacramento` | Opening | "sees patients without insurance, with Dr. ..." | "sees uninsured, self-pay and cash-pay patients for primary care with Dr. ... You can ask for a written estimate before the visit ..." | One page answers self-pay and cash-pay searches |
+| same | Meta description | "No insurance? See a board-certified family doctor ..." | "Self-pay and cash-pay visits with a board-certified family doctor ..." | Same reason. The title is pinned by a test and did not change |
+| `/insurance-accepted` | Opening, meta description | Mentioned visits without insurance | Insurance only | The page competed with the self-pay page |
+| `/choosing-a-family-doctor-sacramento` | Opening | "... Apollo Physicians lists its own answer to each below ..." | Adds "Then decide whether a large health system or a local office suits you." | Introduces the new comparison table |
+| All | JSON-LD, clinic | No CHCA site | `containedInPlace`: CHCA's clinic, whose `parentOrganization` is CHCA | CHCA owns the clinic; it is not the parent of Apollo Physicians |
+| All | JSON-LD, `areaServed` | Sacramento, Elk Grove and neighborhoods | Adds Land Park, Greenhaven, West Sacramento, Galt and Wilton as `Place` | Same office, no new pages |
+| `/llms.txt` | Areas, self-pay, scope | | Highway routes, Good Faith Estimate line, one-office scope | Follows the pages |
+
+- **New on the self-pay page:** sliding-fee section (CHCA uses family size and household income), first cash-pay visit steps, call and booking buttons under the estimate checklist, one FAQ. The Good Faith Estimate wording follows CMS.
+- **Insurance page:** the "without insurance" FAQ moved out; the self-pay page answers it.
+- **Credential links:** the home and physician pages link to the board certification lookup and Doximity. The NPI stays unpublished (owner instruction).
+- **Fix:** every page printed `telephone=no`, because Next.js writes "no" for any `formatDetection` value. The setting is gone.
+- **Routes** in `src/data/local-facts.ts` were checked with OSRM. No minutes or miles are printed for the new areas.
+- No test was changed. `scripts/verify-apollo-pivot.mjs` fails the same 64 checks as before this work: it still expects the hours and payment text from before 18 Dec 2026.
+- **New file:** `docs/seo/40hr-sprint-runbook-2026-12-22.md`.
+
+## Home page as the family physician hub (22 Dec 2026)
+
+| Page | Item | Old | New | Reason |
+|---|---|---|---|---|
+| `/dr-paramjit-panesar-md` | Opening | "practices family medicine at Apollo Physicians ..." | Starts "is a family physician in Sacramento, CA, board certified by the American Board of Family Medicine." | Names the specialty and city first. The H1 is pinned by a test and did not change |
+| same | Line above the H1 | "Family physician at Apollo Physicians" | "Board-certified family physician in Sacramento, CA (American Board of Family Medicine)" | Same reason |
+| same | Areas of focus | Three fields of medicine | Adds the reviewed service list and "trained to care for patients of all ages" | Shows the scope of care |
+| All | JSON-LD, physician | No job title | `jobTitle`: "Family physician" | Matches the page |
+
+- **Links to the home page** with descriptive text: services, new patients, primary care, choosing guide, contact and FAQ. The physician page's existing link now says "a Sacramento family medicine office".
+- **Links from the home page:** clearer text for the primary care page and the choosing guide.
+- **Booking:** the mobile bar, Quick facts and FAQ links to CHCA now open a new tab with `rel="noopener noreferrer"`, like every other booking link.
+- **Not added, no approved source:** years in practice, and thyroid or cholesterol care.
+- Reviews stay hidden (`data/reviews.json` is empty). The two held pages still answer 404. No existing test was changed.
+
+## US and California advertising rules (22 Dec 2026)
+
+- **"Board certified" now names the board.** Cal. Bus. & Prof. Code § 651 allows the term only with the certifying board's full name in the same statement. Pages, FAQs and home page cards either name the American Board of Family Medicine or say "family physician". The new `board-certified-wording.test.ts` checks this.
+- **Meta descriptions** for home, annual physical, physician, Medicare, self-pay, languages and well-child: the short form is gone, since there is no room for the board's name.
+- **"Affordable" removed** from the insurance page's link to the self-pay page.
+- **Held pages:** the sports physical and well-child text also names the board now. Both stay at 404, and the second clinical review should read the new wording.
+- **Checked, no change needed:** reviews file empty, no rating markup, no ad or session-recording code, map loads only on request, analytics off without `NEXT_PUBLIC_GA_ID`.
+- **Runbook:** new section 7, a legal checklist for the owner and counsel.

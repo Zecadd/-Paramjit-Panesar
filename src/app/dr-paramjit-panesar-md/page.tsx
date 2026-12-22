@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { MapPin, Phone } from 'lucide-react';
 import { FaqList } from '@/components/page/FaqList';
+import { VerificationStrip } from '@/components/page/VerificationStrip';
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
 import { ButtonLink } from '@/components/ui/Button';
 import { BookOnlineButton } from '@/components/ui/BookOnlineButton';
@@ -8,8 +9,8 @@ import { JsonLd } from '@/components/ui/JsonLd';
 import { PageHero } from '@/components/ui/PageHero';
 import { Section } from '@/components/ui/Section';
 import { BREADCRUMBS } from '@/data/navigation';
-import { PAGE_META } from '@/data/pages';
-import { CREDENTIALS, LANGUAGES_SENTENCE, OTHER_CLINICIANS, OTHER_PROVIDERS, PANESAR_FAQS, PROVIDER, SPECIALTY, VERIFY_LINKS, type Clinician } from '@/data/practice';
+import { PAGE_META, isLive } from '@/data/pages';
+import { CREDENTIALS, LANGUAGES_SENTENCE, OTHER_CLINICIANS, OTHER_PROVIDERS, PANESAR_FAQS, PROVIDER, SPECIALTY, servicesSentence, type Clinician } from '@/data/practice';
 import { SEARCH_SNIPPETS } from '@/data/search-snippets';
 import { DIRECTIONS_URL, PHONES, PHYSICIAN_PROFILE_LIST } from '@/data/site';
 import { buildMetadata } from '@/lib/seo';
@@ -25,15 +26,6 @@ export const metadata = buildMetadata({
 
 const CARD_LABEL = 'text-sm font-semibold uppercase tracking-wide text-teal-800';
 
-function ExternalLink({ href, children }: { href: string; children: string }) {
-  return (
-    <a href={href} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center font-semibold text-teal-800 hover:underline">
-      {children}
-      <span className="sr-only"> (opens in a new tab)</span>
-    </a>
-  );
-}
-
 /**
  * Care team: Dr. Panesar, then each other clinician the practice has confirmed (OTHER_CLINICIANS). Unconfirmed slots
  * publish no name, only the owner's statement that two other clinicians practise here.
@@ -47,7 +39,7 @@ function CareTeam() {
         <li className="card">
           <p className="font-semibold text-navy-900">{PROVIDER.name}</p>
           <p className="mt-2 text-navy-800">
-            Family physician, board certified in family medicine ({CREDENTIALS.boardShort}). Speaks {LANGUAGES_SENTENCE}.
+            Family physician, board certified in family medicine by the {CREDENTIALS.boardBody}. Speaks {LANGUAGES_SENTENCE}.
           </p>
         </li>
         {confirmed.map((clinician) => (
@@ -78,7 +70,7 @@ export default function PanesarPage() {
       <JsonLd data={pageGraph({ key: 'panesar', faqs: PANESAR_FAQS, breadcrumb: BREADCRUMBS.panesar })} />
       <Breadcrumbs items={BREADCRUMBS.panesar} />
 
-      <PageHero title={PROVIDER.name} eyebrow="Family physician at Apollo Physicians" subtitle={SEARCH_SNIPPETS.panesar.opening}>
+      <PageHero title={PROVIDER.name} eyebrow={`Board-certified family physician in Sacramento, CA (${CREDENTIALS.boardBody})`} subtitle={SEARCH_SNIPPETS.panesar.opening}>
         <ButtonLink href={telHref(PHONES.main.tel)} variant="light">
           <Phone className="h-5 w-5" aria-hidden="true" />
           Call {PHONES.main.display}
@@ -91,7 +83,7 @@ export default function PanesarPage() {
       </PageHero>
 
 
-      <Section id="credentials" headingId="panesar-credentials-heading" title="Credentials and training" description="Each item below can be checked in the public tools linked in the next section.">
+      <Section id="credentials" headingId="panesar-credentials-heading" title="Credentials and training" description="You can check the board certification yourself with the public lookup linked further down this page.">
         <dl className="grid gap-5 sm:grid-cols-2">
           <div className="card">
             <dt className={CARD_LABEL}>Specialty</dt>
@@ -116,6 +108,11 @@ export default function PanesarPage() {
           <div className="card">
             <dt className={CARD_LABEL}>Areas of focus</dt>
             <dd className="mt-2 text-navy-900">Family medicine, primary care, preventive care</dd>
+            {isLive(PAGE_META.services) ? (
+              <dd className="mt-2 text-navy-800">
+                A family physician is trained to care for patients of all ages. Visits here include {servicesSentence()}.
+              </dd>
+            ) : null}
             <dd className="mt-2">
               <Link href={PAGE_META.services.path} className="font-semibold text-teal-800 underline">family medicine services in Sacramento</Link>
             </dd>
@@ -130,12 +127,8 @@ export default function PanesarPage() {
 
       <CareTeam />
 
-      <Section id="verify" headingId="panesar-verify-heading" title="Check the board certification yourself">
-        <ul className="max-w-3xl space-y-1 text-navy-800">
-          <li>
-            <ExternalLink href={VERIFY_LINKS.certification.href}>{VERIFY_LINKS.certification.label}</ExternalLink> (board certification, including the {CREDENTIALS.boardBody})
-          </li>
-        </ul>
+      <Section id="verify" headingId="panesar-verify-heading" title="Check Dr. Panesar’s credentials yourself">
+        <VerificationStrip />
         <h3 className="mt-6 text-lg font-semibold text-navy-900">Profiles on other sites</h3>
         <ul className="flex flex-wrap gap-x-6">
           {PHYSICIAN_PROFILE_LIST.map((profile) => (
@@ -155,7 +148,7 @@ export default function PanesarPage() {
         <p className="max-w-3xl text-navy-800">
           Read about{' '}
           <Link href="/" className="font-semibold text-teal-800 hover:underline">
-            Apollo Physicians in Sacramento
+            Apollo Physicians, a Sacramento family medicine office
           </Link>
           , see how to{' '}
           <Link href="/new-patients" className="font-semibold text-teal-800 hover:underline">

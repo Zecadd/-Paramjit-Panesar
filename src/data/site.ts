@@ -130,10 +130,15 @@ const HOURS_PARTS = (OFFICE_HOURS ?? []).map((row) => `${dayRange(row.days)} fro
 export const HOURS_SENTENCE =
   HOURS_PARTS.length > 1 ? `${HOURS_PARTS.slice(0, -1).join(', ')} and ${HOURS_PARTS[HOURS_PARTS.length - 1]}` : (HOURS_PARTS[0] ?? '');
 
+/** "Wednesday from 9:00 a.m. to 6:00 p.m.": the day the office stays open later. */
+export const WEDNESDAY_HOURS = HOURS_PARTS.find((part) => part.startsWith('Wednesday')) ?? '';
+
 /** Areas served, as given by the owner on 6 Nov 2026. Shown on the home and contact pages and in the schema. */
 export const AREAS_SERVED = {
   cities: ['Sacramento', 'Elk Grove'],
   neighborhoods: ['South Sacramento', 'Valley Hi', 'Laguna', 'Florin', 'Meadowview', 'Parkway'],
+  /** Farther communities whose patients are welcome at the one office (owner brief, 22 Dec 2026). No pages of their own. */
+  nearby: ['Land Park', 'Greenhaven', 'West Sacramento', 'Galt', 'Wilton'],
   zipSacramento: ['95823', '95828'],
   zipElkGrove: ['95624', '95757', '95758'],
 } as const;
@@ -169,6 +174,18 @@ export const ELK_GROVE_DRIVE = {
  */
 const DEFAULT_BOOKING_URL: string | null = 'https://www.chcahealth.org/';
 export const BOOKING_URL: string | null = process.env.NEXT_PUBLIC_BOOKING_URL || DEFAULT_BOOKING_URL;
+
+/** CHCA's public sliding-fee page (read 22 Dec 2026): it lists Sacramento and works from family size and household income. */
+export const SLIDING_FEE_URL = 'https://www.chcahealth.org/sliding-fee-scale/';
+
+/** The organisation that owns and runs the clinic (owner, 18 Dec 2026) and its page for this site (read 22 Dec 2026: same address, phone and hours). */
+export const OPERATOR = {
+  name: 'Community Health Centers of America',
+  shortName: 'CHCA',
+  url: 'https://www.chcahealth.org/',
+  siteName: 'Sacramento – New Family Practice',
+  siteUrl: 'https://www.chcahealth.org/locations/sacramento-new-family-practice/',
+} as const;
 
 /** The practice's own "write a review" link (gate S2). Unset: no review button is shown. */
 export const GOOGLE_REVIEW_URL: string | null = process.env.NEXT_PUBLIC_GOOGLE_REVIEW_URL || null;

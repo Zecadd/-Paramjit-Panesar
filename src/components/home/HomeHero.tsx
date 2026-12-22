@@ -64,11 +64,11 @@ export function HomeHero() {
             <Stethoscope className="h-6 w-6 text-teal-300" aria-hidden="true" />
             <p className="text-lg font-semibold">{PROVIDER.name}</p>
           </div>
-          <p className="mt-2 text-navy-100">Board certified in family medicine</p>
+          <p className="mt-2 text-navy-100">Board certified by the {CREDENTIALS.boardBody}</p>
           <dl className="mt-6 space-y-4 text-navy-100">
             <div>
-              <dt className="text-sm font-semibold uppercase tracking-wide text-teal-300">Certification</dt>
-              <dd className="mt-1">{CREDENTIALS.boardBody}</dd>
+              <dt className="text-sm font-semibold uppercase tracking-wide text-teal-300">Specialty</dt>
+              <dd className="mt-1">Family medicine</dd>
             </div>
             <div>
               <dt className="text-sm font-semibold uppercase tracking-wide text-teal-300">Office</dt>

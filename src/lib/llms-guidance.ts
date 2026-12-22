@@ -28,7 +28,7 @@ export function visitGuidance(key: PageKey): string | undefined {
         return `${row.label}: ${row.check} | ${row.contact} | ${row.bring}${liveGuide ? ` ${guide.label}: ${absoluteUrl(guide.href)}` : ''}`;
       }));
     case 'selfPay':
-      return lines('What to ask for a self-pay estimate', [`${call}${SELF_PAY_STEPS[0]}`, ...SELF_PAY_STEPS.slice(1)]);
+      return lines('What to ask for a self-pay estimate', [`${call}${SELF_PAY_STEPS[0]}`, ...SELF_PAY_STEPS.slice(1), 'People who do not use insurance have a federal right to a written Good Faith Estimate of expected charges.']);
     case 'languages':
       return lines('Request your preferred visit language', [PROVIDER.name, LANGUAGES_SENTENCE, OFFICE.line, `Call Apollo Physicians at ${PHONES.main.display}.`, ...LANGUAGE_STEPS]);
     case 'faq':

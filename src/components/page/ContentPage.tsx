@@ -7,6 +7,7 @@ import { BookOnlineButton } from '@/components/ui/BookOnlineButton';
 import { JsonLd } from '@/components/ui/JsonLd';
 import { PageHero } from '@/components/ui/PageHero';
 import { Section } from '@/components/ui/Section';
+import { DataTable } from '@/components/page/DataTable';
 import { FaqList } from '@/components/page/FaqList';
 import type { PageContent } from '@/data/content';
 import { BREADCRUMBS } from '@/data/navigation';
@@ -94,39 +95,7 @@ export function ContentPage({ pageKey, content, directAnswer, afterOpening, befo
                 ))}
               </ul>
             ) : null}
-            {block.table ? (
-              <div className="overflow-x-auto" tabIndex={0} role="region" aria-label={`${block.table.caption}, scrollable`}>
-                <table className="w-full min-w-[32rem] border-collapse text-left">
-                  <caption className="mb-2 text-left text-sm font-semibold text-navy-700">{block.table.caption}</caption>
-                  <thead>
-                    <tr>
-                      {block.table.head.map((cell) => (
-                        <th key={cell} scope="col" className="border-b-2 border-navy-700 px-3 py-2 text-sm font-bold text-navy-900">
-                          {cell}
-                        </th>
-                      ))}
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {block.table.rows.map((row) => (
-                      <tr key={row.join('|')}>
-                        {row.map((cell, i) =>
-                          i === 0 ? (
-                            <th key={cell} scope="row" className="border-b border-warm-300 px-3 py-2 font-semibold text-navy-900">
-                              {cell}
-                            </th>
-                          ) : (
-                            <td key={cell} className="border-b border-warm-300 px-3 py-2">
-                              {cell}
-                            </td>
-                          ),
-                        )}
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            ) : null}
+            {block.table ? <DataTable table={block.table} /> : null}
             {block.links ? (
               <ul className="flex flex-wrap gap-x-6">
                 {block.links

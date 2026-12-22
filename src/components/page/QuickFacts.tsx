@@ -16,8 +16,9 @@ export function QuickFacts() {
             <dd className="mt-1 text-navy-900">
               {fact.href ? (
                 /^(tel|https):/.test(fact.href) ? (
-                  <a href={fact.href} className="inline-flex min-h-[44px] items-center font-semibold text-teal-800 hover:underline">
+                  <a href={fact.href} {...(fact.href.startsWith('https:') ? { target: '_blank', rel: 'noopener noreferrer' } : {})} className="inline-flex min-h-[44px] items-center font-semibold text-teal-800 hover:underline">
                     {fact.value}
+                    {fact.href.startsWith('https:') ? <span className="sr-only"> (opens in a new tab)</span> : null}
                   </a>
                 ) : (
                   <Link href={fact.href} className="font-semibold text-teal-800 hover:underline">

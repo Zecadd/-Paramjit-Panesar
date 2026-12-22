@@ -54,7 +54,7 @@ function FirstVisitChecklist() {
         <li>{FIRST_VISIT_STEPS[2]}{' '}<Link href={PAGE_META.contact.path} className="font-semibold text-teal-800 underline">See directions</Link>.</li>
         <li>
           Call <OfficePhoneLink /> to reach the office
-          {BOOKING_URL && <> or <a href={BOOKING_URL} className="font-semibold text-teal-800 underline">book online</a></>}.
+          {BOOKING_URL && <> or <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className="font-semibold text-teal-800 underline">book online<span className="sr-only"> (opens in a new tab)</span></a></>}.
         </li>
       </ul>
     </Section>

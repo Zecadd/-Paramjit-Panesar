@@ -1,11 +1,14 @@
 import Link from 'next/link';
 import { CheckCircle2, MapPin, Phone, Stethoscope } from 'lucide-react';
 import { ReviewButton, ReviewsSection } from '@/components/home/Reviews';
+import { DataTable } from '@/components/page/DataTable';
 import { FaqList } from '@/components/page/FaqList';
+import { VerificationStrip } from '@/components/page/VerificationStrip';
 import { ButtonLink } from '@/components/ui/Button';
 import { BookOnlineButton } from '@/components/ui/BookOnlineButton';
 import { MapEmbed } from '@/components/ui/MapEmbed';
 import { Section } from '@/components/ui/Section';
+import { CORRIDORS } from '@/data/local-facts';
 import { livePages, PAGE_META, type PageKey } from '@/data/pages';
 import {
   CONFIRM_PLAN_LINE,
@@ -19,7 +22,6 @@ import {
   PROVIDER,
   SPECIALTY,
   TELEMEDICINE,
-  VERIFY_LINKS,
   WHY_FAMILIES_CHOOSE,
 } from '@/data/practice';
 import { AREAS_SERVED, DIRECTIONS_URL, LOCATION, OFFICE, PHONES } from '@/data/site';
@@ -28,7 +30,7 @@ import { telHref } from '@/lib/utils';
 /** Cards that point visitors to the right next page. A card appears only when its page is live. */
 const HELP_CARDS: readonly { key: PageKey; title: string; text: string }[] = [
   { key: 'newPatients', title: 'New patients', text: 'Apollo Physicians is accepting new patients. See how to book and what to bring.' },
-  { key: 'primaryCare', title: 'Primary care', text: 'What to book, and how to name Dr. Panesar as your primary care doctor.' },
+  { key: 'primaryCare', title: 'Primary care doctor in Sacramento', text: 'What to book, and how to name Dr. Panesar as your primary care doctor.' },
   { key: 'annualPhysical', title: 'Annual physical', text: 'A yearly preventive visit with a physical exam. See what to expect and bring.' },
   { key: 'insurance', title: 'Insurance accepted', text: 'Medicare, Medi-Cal and dual-eligible plans, with a sliding-fee discount for uninsured patients.' },
   { key: 'elkGrove', title: 'Family physician near Elk Grove, CA', text: 'About 12 minutes from Elk Grove by car, with drive times and routes.' },
@@ -64,7 +66,7 @@ export function HomeSections() {
             <p className="text-lg leading-relaxed text-navy-800">
               A family physician cares for people of all ages and is often the first doctor you call. If you are still comparing offices, read{' '}
               <Link href={PAGE_META.chooseDoctor.path} className="font-semibold text-teal-800 hover:underline">
-                how to choose a family doctor in Sacramento
+                how to choose a family physician in Sacramento
               </Link>
               , check that the office accepts your insurance, then call {PHONES.main.display} to book.
             </p>
@@ -158,14 +160,8 @@ export function HomeSections() {
               {SPECIALTY} at Apollo Physicians. Board certified by the {CREDENTIALS.boardBody}. Medical degree from {CREDENTIALS.medicalSchool}, {CREDENTIALS.medicalSchoolYear};
               residency at UAMS, {CREDENTIALS.residencyYears}. Speaks {LANGUAGES_SENTENCE} with patients.
             </p>
-            <p className="text-navy-800">
-              Check the board certification on{' '}
-              <a href={VERIFY_LINKS.certification.href} target="_blank" rel="noopener noreferrer" className={LINK}>
-                {VERIFY_LINKS.certification.label}
-                <span className="sr-only"> (opens in a new tab)</span>
-              </a>
-              .
-            </p>
+            <p className="font-semibold text-navy-900">Check it yourself:</p>
+            <VerificationStrip />
             <p className="text-sm text-navy-700">{OTHER_PROVIDERS}</p>
           </div>
         </article>
@@ -203,11 +199,20 @@ export function HomeSections() {
       <Section id="areas" headingId="home-areas-heading" title="Areas we serve">
         <div className="card max-w-3xl space-y-3">
           <p className="text-navy-800">
-            Apollo Physicians has one office, in South Sacramento. Patients come from {neighborhoods.slice(0, -1).join(', ')} and {neighborhoods[neighborhoods.length - 1]}, and from Elk Grove.
+            Apollo Physicians has one office, in South Sacramento. Patients come from {neighborhoods.slice(0, -1).join(', ')} and {neighborhoods[neighborhoods.length - 1]}, and from Elk Grove,
+            about 12 minutes away by car. Patients are also welcome from {AREAS_SERVED.nearby.slice(0, -1).join(', ')} and {AREAS_SERVED.nearby[AREAS_SERVED.nearby.length - 1]}.
           </p>
+          <DataTable
+            table={{
+              caption: 'Sacramento-Area Highway Corridors & Communities',
+              head: ['Community', 'ZIP codes'],
+              rows: CORRIDORS.map(({ area, zips }) => [area, zips]),
+            }}
+          />
           <p className="text-navy-800">
-            Sacramento ZIP codes: {AREAS_SERVED.zipSacramento.join(' and ')}. Elk Grove ZIP codes: {AREAS_SERVED.zipElkGrove.join(', ')}. Elk Grove patients are seen at the South Sacramento
-            office, about 12 minutes away by car.
+            <Link href={`${PAGE_META.contact.path}#areas-served`} className={LINK}>
+              Highway routes to the office from each area
+            </Link>
           </p>
           <Link href={PAGE_META.elkGrove.path} className="inline-flex min-h-[44px] items-center gap-2 font-semibold text-teal-800 hover:underline">
             <MapPin className="h-5 w-5" aria-hidden="true" />

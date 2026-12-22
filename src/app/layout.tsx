@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   },
   description: `${BRAND.name}, family medicine at ${OFFICE.line}.`,
   applicationName: BRAND.name,
-  formatDetection: { telephone: true },
+  // No formatDetection: Next.js prints "telephone=no" for any value given, which switches off tap-to-call detection.
   openGraph: {
     siteName: BRAND.name,
     type: 'website',

@@ -1,3 +1,4 @@
+import { CREDENTIALS } from '@/data/practice';
 import { OFFICE, PHONES } from '@/data/site';
 
 /** Approved search descriptions and on-page openings for the six Wave 1 routes.
@@ -10,11 +11,11 @@ export const SEARCH_SNIPPETS = {
   },
   panesar: {
     description: `Meet Dr. Paramjit Panesar at Apollo Physicians in South Sacramento. See the doctor's training, languages and office location. Call ${PHONES.main.display} to book.`,
-    opening: `Dr. Paramjit Panesar, MD, practices family medicine at Apollo Physicians, ${OFFICE.line}. Dr. Panesar speaks English, Punjabi, and Hindi with patients. The profile explains training and credentials. Call ${PHONES.main.display} to ask about a first visit, verify your plan, or schedule care at the office.`,
+    opening: `Dr. Paramjit Panesar, MD, is a family physician in Sacramento, CA, board certified by the ${CREDENTIALS.boardBody}. Dr. Panesar practices family medicine at Apollo Physicians, ${OFFICE.line}. Dr. Panesar speaks English, Punjabi and Hindi with patients. Book online or call ${PHONES.main.display} to ask about a first visit.`,
   },
   insurance: {
-    description: `Check insurance and payment options at Apollo Physicians in Sacramento. Have your exact plan and network name ready and call ${PHONES.main.display} before booking.`,
-    opening: `Apollo Physicians helps patients check insurance for visits at ${OFFICE.street}, Sacramento. Have the exact plan and network name from your card ready. Call ${PHONES.main.display} before booking to ask whether the practice can see you under that plan. You can ask how visits without insurance are handled.`,
+    description: `Check your insurance plan at Apollo Physicians in Sacramento. Have your exact plan and network name ready, and call ${PHONES.main.display} before you book a visit.`,
+    opening: `Apollo Physicians helps patients check insurance for visits at ${OFFICE.street}, Sacramento. Have the exact plan and network name from your card ready. Call ${PHONES.main.display} before booking to ask whether the practice can see you under that plan, and whether your plan needs to name a primary care doctor first.`,
   },
   languages: {
     description: `Dr. Paramjit Panesar speaks Punjabi, Hindi, and English at Apollo Physicians in South Sacramento. Call ${PHONES.main.display} and tell us your preferred language.`,
