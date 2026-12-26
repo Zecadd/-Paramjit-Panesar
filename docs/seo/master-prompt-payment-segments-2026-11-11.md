@@ -121,7 +121,7 @@ PRACTICE FACTS YOU MAY USE (confirmed):
 - 8191 Timberlake Way, Suite 200, Sacramento, CA 95823. ALWAYS write "Suite 200":
   Suite 400 in the same building is a different practice (Dr. Takhar's).
 - 916-236-5800. Never publish 916-266-7473 (that is the fax).
-- Dr. Paramjit Panesar, MD; NPI 1982892659; ABFM board certified; CA license A 114684;
+- Dr. Paramjit Panesar, MD; NPI [NPI removed]; ABFM board certified; CA license [license number removed];
   USCIS-designated civil surgeon. No pronouns for Dr. Panesar.
 - Same-day and next-day appointments; new patients accepted; initial self-pay visits from $65
 - Accepted: Aetna, Anthem Blue Cross, Blue Shield of California, Cigna, Health Net,

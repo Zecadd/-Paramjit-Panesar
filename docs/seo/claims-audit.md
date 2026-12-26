@@ -10,10 +10,10 @@ Updated 6 Nov 2026 after the owner's brief. Sources: the built pages, `sitemap.x
 | Address 8191 Timberlake Way, Suite 200, Sacramento, CA 95823; phone 916-236-5800 | Everywhere | Owner | `OFFICE`, `PHONES` in `site.ts` |
 | Family medicine practice; Dr. Paramjit Panesar, MD, sees patients at this one office | Everywhere | Owner | `PROVIDER` in `practice.ts` |
 | Board certified in family medicine (American Board of Family Medicine) | Home, physician page, FAQs, schema | Owner | `CREDENTIALS` in `practice.ts` |
-| California medical license A 114684, active since 2010 | Physician page, FAQs, schema | Owner; matches the NPI registry | `CREDENTIALS` |
+| California medical license [license number removed], active since 2010 | Physician page, FAQs, schema | Owner; matches the NPI registry | `CREDENTIALS` |
 | Medical degree Dayanand Medical College 2004; residency UAMS 2007 to 2010 | Physician page, FAQs, schema | Owner (UAMS is written out in full, please confirm) | `CREDENTIALS` |
 | USCIS-designated civil surgeon (Form I-693) | Physician page, FAQs, schema; the immigration page waits for review | Owner | `CREDENTIALS` |
-| NPI 1982892659 | Physician page, Quick facts, schema, `llms.txt` | Owner; NPI registry | `NPI` in `site.ts` |
+| NPI [NPI removed] | Physician page, Quick facts, schema, `llms.txt` | Owner; NPI registry | `NPI` in `site.ts` |
 | Same-day and next-day appointments | Pages, FAQs, meta | Owner | `APPOINTMENT_AVAILABILITY` in `practice.ts` |
 | New patients accepted | Home, new-patients page, FAQs, schema | Owner | `practice.ts`, `content.ts` |
 | Accepts Aetna, Anthem Blue Cross, Blue Shield of California, Cigna, Health Net, UnitedHealthcare, Sutter Health, Hill Physicians, Medicare (the last two groups shown as medical groups) | Insurance page, home, FAQs | Owner | `INSURANCE_ACCEPTED`, `INSURANCE_GROUPS` |

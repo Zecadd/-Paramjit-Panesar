@@ -18,17 +18,17 @@ Scope: the master prompt of 18 Nov (Sacramento and Elk Grove family medicine), r
 
 ## 2. What the data supports
 
-* The best realistic opportunity is **Sacramento primary-care wording** (127 impressions, position 9.5) on the home page, then Sacramento family-medicine wording (62, 9.6).
-* Elk Grove queries are small (13 impressions), but the Elk Grove page gets 268 impressions at a 1.1% CTR, so its snippet matters more than its keyword list.
+* The best realistic opportunity is **Sacramento primary-care wording** on the home page, then Sacramento family-medicine wording. Search Console figures are kept in the private plan, not in this public repository.
+* Elk Grove queries are small, but the Elk Grove page is shown far more often than it is clicked, so its snippet matters more than its keyword list.
 * Four URLs that Google still shows had become 404s after the 17 Nov removals.
-* Exact "best family physician" queries are not in the rows; the "best primary care in Sacramento" queries are (4 impressions).
+* Exact "best family physician" queries are not in the rows; the "best primary care in Sacramento" queries are.
 
 ## 3. Issues found
 
 | Issue | Severity | Result |
 |---|---|---|
 | `/same-day-appointments-sacramento`, `/service/telemedicine`, `/service/immunizations` answered 404 while still in Google | Medium | Fixed: 301 to the closest live page |
-| `/immigration-medical-exam-sacramento` answered 404 (2 clicks) after the owner removed the service | Low | Fixed: 410 Gone, with `/service/immigration-exams` |
+| `/immigration-medical-exam-sacramento` answered 404 after the owner removed the service | Low | Fixed: 410 Gone, with `/service/immigration-exams` |
 | Sitemap `lastmod` dates were older than visible changes made on 17 and 18 Nov | Low | Fixed: 2026-11-18 on all 15 live pages |
 | Home page never says "primary care" in a heading or description | Medium | Fixed (description and one H2) |
 | Elk Grove description did not say where the visit happens up front | Low | Fixed |

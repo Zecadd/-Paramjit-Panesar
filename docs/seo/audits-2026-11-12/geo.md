@@ -40,7 +40,7 @@ Single block: `User-Agent: *  Allow: /` plus one grouped Allow: / for OAI-Search
 - Off-site brand mentions (Wikipedia, Reddit, YouTube, LinkedIn, Google Business Profile, directory NAP consistency): UNMEASURED (no fetch of third-party properties attempted; DataForSEO tools not available in this run).
 
 ## E-E-A-T on physician page (/dr-paramjit-panesar-md, 831 words)
-Good: ABFM board certification, CA license A 114684 (active since 2010) with link to Medical Board of California lookup, ABMS verify link, medical school (Dayanand Medical College 2004), residency (UAMS 2007-2010), USCIS civil surgeon with USCIS lookup link, NPI 1982892659, Doximity + WebMD links, hasCredential/alumniOf/identifier in Physician JSON-LD, ProfilePage type, BreadcrumbList.
+Good: ABFM board certification, CA license [license number removed] (active since 2010) with link to Medical Board of California lookup, ABMS verify link, medical school (Dayanand Medical College 2004), residency (UAMS 2007-2010), USCIS civil surgeon with USCIS lookup link, NPI [NPI removed], Doximity + WebMD links, hasCredential/alumniOf/identifier in Physician JSON-LD, ProfilePage type, BreadcrumbList.
 Gaps: no photo of the physician, no personal bio/philosophy, no years-in-practice or languages statement, no "last reviewed" date, no content author attribution. Credential accuracy against DCA/ABMS/USCIS databases: unmeasured (not queried). Do not add bio details, languages, or years until the practice confirms them.
 
 ## Technical

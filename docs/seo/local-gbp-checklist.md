@@ -71,7 +71,7 @@ How to read this: "Opened" means the page was loaded and read on 5 Nov 2026. "Sn
 | **Healthgrades**, **Zocdoc**, **Sharecare** | No listing found, or the page could not be opened (Sharecare returned 403) | Search each for the practice and for Dr. Panesar. Claim and correct anything found. Do not create a new listing if one exists. |
 | **Apple Maps** | Not checked (needs Apple Business Connect) | Search at businessconnect.apple.com, claim, enter the reference set above. |
 | **Bing Places** | Not checked | Search at bingplaces.com. Importing from Google Business Profile is the quickest way once Google is correct. |
-| **NPPES (the national provider registry)** | Organisation NPI 1124405584: correct address and phone, fax 916-266-7473, authorized official listed as a Dr. Dhaliwal, last updated 2015. Dr. Panesar NPI 1982892659: a Roseville practice location and an Old Placerville Rd mailing address, last updated 2014. | Dr. Panesar should update his record to the current office. The practice should confirm the authorized official. Many directories copy from here. Updates are made at nppes.cms.hhs.gov and need an Identity and Access login. |
+| **NPPES (the national provider registry)** | Organisation NPI [NPI removed]: correct address and phone, fax 916-266-7473, authorized official listed as a Dr. Dhaliwal, last updated 2015. Dr. Panesar NPI [NPI removed]: a Roseville practice location and an Old Placerville Rd mailing address, last updated 2014. | Dr. Panesar should update the record to the current office. The practice should confirm the authorized official. Many directories copy from here. Updates are made at nppes.cms.hhs.gov and need an Identity and Access login. |
 
 ### Wrong or risky numbers to correct anywhere they appear
 

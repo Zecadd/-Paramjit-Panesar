@@ -12,7 +12,18 @@ Use exactly this on every listing, character for character:
 | Website | https://www.apollophysicians.com |
 | Hours | Monday, Tuesday, Thursday and Friday 8:00 a.m. to 5:00 p.m.; Wednesday 9:00 a.m. to 6:00 p.m.; closed Saturday and Sunday. These are the hours the owner gave on 18 Dec 2026 for the CHCA transition. **Dr. Panesar confirms them before any listing changes (gate S1)** |
 
+## Priority order (26 Dec 2026)
+
+1. Google Business Profile: agree the listing split with CHCA (below).
+2. Bing Places and Apple Business Connect.
+3. Doctor directories: Healthgrades, WebMD, Vitals, Doximity. Zocdoc only if the practice wants paid booking there.
+4. Official records the practice updates itself: NPPES, CAQH, Medicare (PECOS, which feeds Care Compare), each Medi-Cal plan, and the Nivano Physicians directory.
+
+The copy for each listing, and a short email asking Dr. Panesar for the four decisions these steps need, are in the owner's private launch kit, not in this public repository.
+
 ## 1. Google Business Profile
+
+- [ ] Listing split with CHCA: CHCA keeps the clinic listing. The practice asks for a practitioner listing, "Paramjit Panesar, MD", with the website `https://www.apollophysicians.com`. Google allows this when the clinic has more than one public-facing practitioner. If Dr. Panesar is the only one, Google asks for a single shared listing instead, and a second listing risks suspension. Reviews can then be asked for on the practitioner listing (section 2).
 
 - [ ] Confirm who owns the profile, and that at least two people are owners (gate S2). CHCA now owns and runs the clinic, so agree with CHCA which listing is the practice's and who manages it.
 - [ ] Find every listing for this address or for Dr. Panesar. Keep one for the practice and report true duplicates. Do not create an Elk Grove listing.

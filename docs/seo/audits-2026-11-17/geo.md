@@ -35,7 +35,7 @@ Read-only. Method: curl of all 17 sitemap URLs, robots.txt, llms.txt, llms-full.
 - Sitemap lastmod equals JSON-LD dateModified on all 17 pages. But 4 pages show visible "Last reviewed: November 12, 2026" while dateModified/lastmod is earlier (annual-physical 11-06, services 11-06, immigration 11-06, same-day 11-11). Punjabi/Hindi, choosing-a-family-doctor, home, physician, contact, faq show no visible reviewed date.
 
 ### E-E-A-T, physician page (/dr-paramjit-panesar-md, 922 words)
-Present: ABFM board certification, CA license A 114684 (active since 2010), NPI, medical school/residency with years, USCIS civil surgeon, languages, ProfilePage + Physician JSON-LD with hasCredential/alumniOf, "Check the credentials yourself" section.
+Present: ABFM board certification, CA license [license number removed] (active since 2010), NPI, medical school/residency with years, USCIS civil surgeon, languages, ProfilePage + Physician JSON-LD with hasCredential/alumniOf, "Check the credentials yourself" section.
 Weak: credential links go to generic tool homepages (search.dca.ca.gov, abms.org/verify-certification, uscis.gov find-a-civil-surgeon), not deep links to the licence record; no physician photo; no reviewedBy or visible reviewed date on this page; no bio. Credential accuracy against DCA/ABMS/USCIS: unmeasured (not queried).
 
 ### sameAs

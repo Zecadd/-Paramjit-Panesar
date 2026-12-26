@@ -15,7 +15,7 @@ Short running log for the sprint in `SEO_PLAN.md` (local file, untracked). Claud
 
 States: NOT STARTED, IN PROGRESS, DONE (all Done-when IDs passed), BLOCKED (name the gate or item).
 
-Test baseline (Phase 0): 383 passing. Current: 666 passing. The count may never drop.
+Test baseline (Phase 0): 383 passing. Current: 697 passing (26 Dec 2026). The count may never drop.
 
 ## DECISIONS
 
@@ -46,6 +46,14 @@ Test baseline (Phase 0): 383 passing. Current: 666 passing. The count may never 
 - D25 The "Book online" target is the CHCA home page, which an earlier check found has no booking form. Left unchanged (the plan protects the booking link). The owner confirmed it on 20 Dec 2026.
 - D26 Home title (21 Dec 2026). The owner made "family physician in sacramento" the main target and "best family physician in sacramento" the second; the home title goes back to the physician variant, "best" stays on the guide only, and the other keywords keep their pages. This overrides `HOME_TITLE_VARIANT: doctor`.
 - D27 Merge with `main` (21 Dec 2026). `main`'s 18 Dec owner facts (hours, CHCA, coverage) win over the branch. Nivano Physicians stays in `MEDICAL_GROUPS`, not in the insurer list, so the S3 rule still holds. Gates S1 and S3 stay PENDING: the new facts came through a website request, and only the owner can clear a gate.
+
+- D28 Sprint of 26 Dec 2026 (local branch `seo/sprint-48h-2026-12-26`). The pstack skills named in the request (poteto-mode, swarm, interrogate, show-me-your-work, unslop, deslop) are not installed; the audit ran as three read-only subagents and the rest by hand. Page edits ran one after another, not as parallel writers, because all four pages keep their copy in `src/data/content.ts`.
+- D29 Audit P0s fixed: the NPI and license numbers were removed from 13 tracked `docs/seo/` files, and Search Console figures from 3 tracked docs. Both remain in git history; rewriting history is the owner's call. A test now fails if either comes back.
+- D30 "Board certified" rule widened from claims about Dr. Panesar to every use. Two generic lines on the guide and one question on the physician page were reworded to name the American Board of Family Medicine or avoid the phrase.
+- D31 `/new-patients` description is 154 characters and keeps the street (an existing test requires it), so it leaves out "South Sacramento" and says "a sliding fee" rather than naming CHCA. The street places the office.
+- D32 Elk Grove links. `/` now links inside a sentence. `/new-patients` and `/primary-care-sacramento` keep the existing related-link lists under the paragraph that mentions Elk Grove, with new anchors ("Family doctor near Elk Grove", "Primary care near Elk Grove"): page copy blocks have no inline links, and adding them was not worth a template change.
+- D33 21-day on-page freeze. After this branch is deployed, no titles, H1s, descriptions or page copy change for 21 days, except to fix a factual or legal error. It counts from this deploy, not 21 Dec, because `/new-patients` and the Punjabi/Hindi page changed again. Deploy date: (write it here).
+- D34 Google Business Profile practitioner listing: only allowed if the clinic has more than one public-facing practitioner. Asked in the owner email; not assumed.
 
 ## NEXT
 

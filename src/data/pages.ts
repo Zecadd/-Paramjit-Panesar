@@ -44,16 +44,16 @@ export interface PageMeta {
 export const PAGE_META = {
   home: {
     path: '/',
-    lastModified: '2026-12-22',
+    lastModified: '2026-12-26',
     title: 'Family Doctor & Physician in Sacramento | Apollo Physicians',
     description: `Accepting new patients, open weekdays. Family physician Dr. Paramjit Panesar, MD, at ${OFFICE.street}, Sacramento. Call ${PHONES.main.display} to book.`,
     navLabel: 'Home',
   },
   newPatients: {
     path: '/new-patients',
-    lastModified: '2026-12-22',
+    lastModified: '2026-12-26',
     title: 'Doctor Accepting New Patients Sacramento | Apollo Physicians',
-    description: `Accepting new patients at ${OFFICE.street}, Sacramento. Medicare, Medi-Cal, dual-eligible plans and uninsured patients. Call ${PHONES.main.display}.`,
+    description: `New primary care patients welcome at ${OFFICE.street}. Medicare, most Medi-Cal and dual-eligible plans, or a sliding fee. Call ${PHONES.main.display}.`,
     navLabel: 'New patients',
   },
   annualPhysical: {
@@ -75,7 +75,7 @@ export const PAGE_META = {
   },
   panesar: {
     path: '/dr-paramjit-panesar-md',
-    lastModified: '2026-12-22',
+    lastModified: '2026-12-26',
     title: 'Dr. Paramjit Panesar, Family Doctor | Apollo Physicians',
     description: `Dr. Paramjit Panesar, MD, family physician at ${OFFICE.street}, Sacramento. Speaks English, Punjabi and Hindi. Call ${PHONES.main.display} to book.`,
     navLabel: 'Dr. Panesar',
@@ -125,13 +125,13 @@ export const PAGE_META = {
   },
   languages: {
     path: '/punjabi-hindi-speaking-doctor-sacramento',
-    lastModified: '2026-12-22',
+    lastModified: '2026-12-26',
     title: 'Punjabi/Hindi-Speaking Doctor Sacramento | Apollo Physicians',
     description: `Family doctor who speaks Punjabi, Hindi and English in South Sacramento, near Elk Grove. New patients welcome, open weekdays. Call ${PHONES.main.display} to book.`,
   },
   primaryCare: {
     path: '/primary-care-sacramento',
-    lastModified: '2026-12-22',
+    lastModified: '2026-12-26',
     title: 'Primary Care Doctor in Sacramento, CA | Apollo Physicians',
     description: `Need a primary care doctor in Sacramento? How to name Dr. Panesar as your PCP, what to book and bring, and the neighborhoods we serve. Call ${PHONES.main.display}.`,
   },
@@ -153,7 +153,7 @@ export const PAGE_META = {
   },
   chooseDoctor: {
     path: '/choosing-a-family-doctor-sacramento',
-    lastModified: '2026-12-22',
+    lastModified: '2026-12-26',
     // The page for "best family physician in Sacramento" searches. This title is the only place the site says "best":
     // it names the search, and the page answers it with criteria anyone can check (claims-guard.test.ts exempts it alone).
     title: 'How to Choose the Best Family Physician in Sacramento',

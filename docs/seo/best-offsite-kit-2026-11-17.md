@@ -13,7 +13,7 @@ Why this matters: on 16 Nov, the results for "best family physician" and "best p
 | Phone | 916-236-5800 (never 916-266-7473, the fax) |
 | Website | https://www.apollophysicians.com |
 | Hours | Monday to Friday 8:30 a.m. to 5:30 p.m.; Saturday 9:00 a.m. to 2:00 p.m.; Sunday closed |
-| Provider | Dr. Paramjit Panesar, MD (always the full name), NPI 1982892659 |
+| Provider | Dr. Paramjit Panesar, MD (always the full name), NPI [NPI removed] |
 | Languages | English, Punjabi, Hindi (the doctor only; staff languages are not confirmed) |
 | Accepting new patients | Yes |
 | Insurance | Medicare; most Medi-Cal plans; Aetna, Anthem Blue Cross, Blue Shield of California, Cigna, Health Net, UnitedHealthcare; Sutter Health, Hill Physicians and Nivano Physicians groups |
@@ -71,7 +71,7 @@ For each: find the existing profile first (they usually exist without the practi
 | WebMD | https://doctor.webmd.com/learnmore/doctor/claim/ | Hours (shows 8:30-5:00, weekends closed); remove stale providers (Drs. Tiwana and Dhaliwal and a cardiologist appeared) after the owner confirms item 17; Suite 200 | |
 | Doximity | Dr. Panesar's own profile | Languages; practice address; photo only with permission | Already in the physician's `sameAs` |
 | Yelp | biz.yelp.com | Claim and correct only | Never ask for reviews on Yelp |
-| NPPES (NPI registry) | nppes.cms.hhs.gov | Dr. Panesar's record (NPI 1982892659) still shows old phones and a Roseville location; set practice location to Suite 200 and 916-236-5800 | Only Dr. Panesar or an authorised surrogate can sign in. Many directory sites copy this record |
+| NPPES (NPI registry) | nppes.cms.hhs.gov | Dr. Panesar's record (NPI [NPI removed]) still shows old phones and a Roseville location; set practice location to Suite 200 and 916-236-5800 | Only Dr. Panesar or an authorised surrogate can sign in. Many directory sites copy this record |
 | Medicare Care Compare | medicare.gov/care-compare (data comes from PECOS) | Check the practice address and phone | Done through PECOS by billing staff |
 | Hill Physicians finder | Through the group's provider relations | Confirm the profile shows Suite 200 and accepting new patients. Note: a Dr. Takhar is listed at Suite 400 in the same building | Do not mix the two |
 | Sutter Health find-a-doctor | Through Sutter provider relations | Same | Only if Dr. Panesar is in the network listing |

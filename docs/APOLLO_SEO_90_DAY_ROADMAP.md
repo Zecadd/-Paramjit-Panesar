@@ -4,7 +4,7 @@ No ranking, timeline or traffic outcome is promised. Every review compares two *
 
 ## Baseline to beat (7 days, 9 to 15 Nov 2026)
 
-49 clicks, 2,298 impressions, 2.13% CTR. Sacramento primary care: 127 impressions, position 9.5. Sacramento family medicine: 62, 9.6. Elk Grove: 13, 10.6. Home page 34 clicks / 1,615 impressions; Elk Grove page 3 / 268. Pull a 28-day baseline (19 Oct to 15 Nov) on day 1 so later comparisons are like for like.
+Search Console figures are kept in the private plan, not in this public repository. Pull a 28-day baseline (19 Oct to 15 Nov) on day 1 so later comparisons are like for like.
 
 ## Days 1 to 28 (to 16 Dec)
 

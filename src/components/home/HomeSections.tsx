@@ -214,10 +214,13 @@ export function HomeSections() {
               Highway routes to the office from each area
             </Link>
           </p>
-          <Link href={PAGE_META.elkGrove.path} className="inline-flex min-h-[44px] items-center gap-2 font-semibold text-teal-800 hover:underline">
-            <MapPin className="h-5 w-5" aria-hidden="true" />
-            Family physician near Elk Grove
-          </Link>
+          <p className="text-navy-800">
+            Coming from Elk Grove? The page for a{' '}
+            <Link href={PAGE_META.elkGrove.path} className={LINK}>
+              family doctor near Elk Grove
+            </Link>{' '}
+            has drive times and routes from each ZIP code.
+          </p>
         </div>
       </Section>
 

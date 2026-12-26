@@ -65,7 +65,7 @@ const VERIFY_BLOCK: ContentBlock = { id: 'verify-your-plan', heading: 'Verify yo
  * New patients
  * ----------------------------------------------------------------------------------------------- */
 
-export const NEW_PATIENTS_DIRECT_ANSWER = `Apollo Physicians is accepting new patients at ${ADDRESS}. To become a patient, call ${CALL} and book an appointment with ${DOC}. You can also book online. The office accepts Medicare, Medi-Cal and dual-eligible plans, and uninsured patients can ask about a sliding-fee discount.`;
+export const NEW_PATIENTS_DIRECT_ANSWER = `${DOC}, a family physician at Apollo Physicians, is accepting new primary care patients at ${ADDRESS}. To become a patient, call ${CALL} or book online. The office accepts Medicare, most Medi-Cal plans and dual-eligible plans, and uninsured patients can ask about a sliding-fee discount.`;
 
 export const NEW_PATIENTS: PageContent = {
   h1: 'Doctor Accepting New Patients in Sacramento',
@@ -123,7 +123,7 @@ export const NEW_PATIENTS: PageContent = {
         'Patients come from South Sacramento neighborhoods including Valley Hi, Laguna, Florin, Meadowview and Parkway, from Sacramento ZIP codes 95823 and 95828, and from Elk Grove ZIP codes 95624, 95757 and 95758.',
         `If you live somewhere else, call ${CALL} to ask about booking at the South Sacramento office.`,
       ],
-      links: [{ label: 'Family physician for Elk Grove patients', href: '/family-physician-elk-grove' }],
+      links: [{ label: 'Family doctor near Elk Grove', href: '/family-physician-elk-grove' }],
     },
     {
       id: 'find-the-office',
@@ -138,6 +138,10 @@ export const NEW_PATIENTS: PageContent = {
     },
   ],
   faqs: [
+    {
+      question: 'Which primary care doctors are accepting new patients in Sacramento?',
+      answer: `At Apollo Physicians in South Sacramento, ${DOC}, a family physician board certified by the ${CREDENTIALS.boardBody}, is accepting new primary care patients. The office, at ${OFFICE.street}, accepts Medicare, most Medi-Cal plans and dual-eligible plans. Uninsured patients can ask about a sliding-fee discount. Call ${CALL} to book.`,
+    },
     {
       question: 'Is Apollo Physicians accepting new patients?',
       answer: `Yes. Apollo Physicians welcomes new patients at its South Sacramento office, ${OFFICE.street}. ${DOC}, is the physician. New patients can book online or by calling ${CALL}. Please confirm the next available time when you call.`,
@@ -1308,7 +1312,7 @@ export const PRIMARY_CARE: PageContent = {
       },
       links: [
         { label: 'Map, hours and directions', href: '/contact' },
-        { label: 'Driving in from Elk Grove', href: '/family-physician-elk-grove' },
+        { label: 'Primary care near Elk Grove', href: '/family-physician-elk-grove' },
       ],
     },
     {
@@ -1460,14 +1464,14 @@ export const CHOOSE_DOCTOR: PageContent = {
     },
     {
       question: 'What makes a good family doctor?',
-      answer: `A good family doctor is board certified, explains your care plan clearly, takes your insurance, and can see you soon. You can check board certification online; fit and communication show up at a first visit. Apollo Physicians in South Sacramento lists the checkable facts for ${DOC}. Call ${CALL}.`,
+      answer: `A good family doctor is certified by a specialty board, such as the American Board of Family Medicine, explains your care plan clearly and takes your insurance. You can check certification online; fit and communication show up at a first visit. Apollo Physicians in South Sacramento lists the checkable facts for ${DOC}. Call ${CALL}.`,
     },
     {
       question: 'Should I choose a large health system or a local family medicine office in Sacramento?',
       answer: `It depends on what your family needs. A large system may have specialists and tests in one network. A local office such as Apollo Physicians in South Sacramento gives you one address and a family physician you can ask for by name. Check your plan, the hours and the languages at both before you decide.`,
     },
     {
-      question: 'How can I check if a Sacramento doctor is board certified?',
+      question: 'How can I check a Sacramento doctor’s board certification?',
       answer: `Search the doctor's name on Certification Matters, a free online tool from the American Board of Medical Specialties. For Apollo Physicians, ${DOC}, is board certified in family medicine by the ${CREDENTIALS.boardBody}. You can check it before you book.`,
     },
     {
@@ -1511,6 +1515,7 @@ export const LANGUAGES_PAGE: PageContent = {
       heading: 'See a doctor in Punjabi or Hindi',
       paragraphs: [
         `${DOC}, speaks ${LANGUAGES_SENTENCE}. You can describe your symptoms, ask questions and go over your medicines with the doctor in the language you are most comfortable with.`,
+        'Indian and South Asian families in Sacramento and Elk Grove who prefer Punjabi or Hindi can ask for their visit in that language when they book.',
         'Family members are welcome to come with you, but they do not have to interpret for you during the visit with the doctor.',
         INTERPRETER_LINE,
       ],
@@ -1587,6 +1592,10 @@ export const LANGUAGES_PAGE: PageContent = {
     {
       question: 'Can I see a Punjabi or Hindi speaking primary care doctor with Medicare or Medi-Cal?',
       answer: `Yes. Apollo Physicians accepts Original Medicare and most Medi-Cal plans, and ${DOC}, speaks Punjabi and Hindi. If your Medi-Cal plan assigns a primary care doctor, ask the plan to assign Dr. Panesar. ${VERIFY_PLAN_LINE}`,
+    },
+    {
+      question: 'Is there a Punjabi or Hindi speaking family doctor near Elk Grove?',
+      answer: `Yes. ${DOC}, a family physician at Apollo Physicians, speaks Punjabi, Hindi and English with patients. The South Sacramento office, ${DRIVE} by car from Elk Grove, welcomes Indian and South Asian families. Free interpretation in Spanish and 240+ languages is available through LanguageLine. Call ${CALL} to book.`,
     },
     {
       question: 'Do the front desk staff speak Punjabi or Hindi?',
