@@ -28,7 +28,7 @@ FACTS YOU MAY USE (confirmed)
 - Apollo Physicians (legal name Apollo Physicians Medical Group), family medicine, one office.
 - 8191 Timberlake Way, Suite 200, Sacramento, CA 95823. ALWAYS write "Suite 200" (Suite 400 in the
   same building is Dr. Takhar's separate practice). 916-236-5800 (916-266-7473 is the FAX: never publish it).
-- Dr. Paramjit Panesar, MD; NPI 1982892659; ABFM board certified; CA license A 114684; USCIS civil
+- Dr. Paramjit Panesar, MD; NPI [NPI removed]; ABFM board certified; CA license [license number removed]; USCIS civil
   surgeon; speaks English, Punjabi and Hindi. No pronouns for Dr. Panesar.
 - Hours Mon-Fri 8:30-5:30, Sat 9:00-2:00. Telemedicine for patients in California.
 - Same-day and next-day appointments; new patients accepted; initial self-pay visits from $65.

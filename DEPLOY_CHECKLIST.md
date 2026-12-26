@@ -33,6 +33,16 @@ Environment variables, all optional. Set them in the hosting dashboard, never in
 
 **Before setting `NEXT_PUBLIC_GA_ID`:** publish a privacy policy (the site has none) and ask counsel about Google Analytics on a medical site. `docs/seo/analytics-decision.md` advises against it. In GA4, turn off Google signals, and turn off enhanced measurement: it records outbound link addresses and page views a second time.
 
+## 10-minute deploy and cleanup (26 Dec 2026 changes)
+
+Do these in order.
+
+1. [ ] Review the local branch `seo/sprint-48h-2026-12-26`, push it, open a pull request and merge it once the checks pass. Vercel deploys `main` only after the type check, tests and lint pass.
+2. [ ] Open `http://apollophysicians.com/`. It should reach `https://www.apollophysicians.com/` in one redirect. Today it takes two (http to https, then to www). Fix it in Vercel: Settings, Domains, set `apollophysicians.com` to redirect to `www.apollophysicians.com`.
+3. [ ] Search Console, Sitemaps: remove `http://apollophysicians.com/sitemap_index.xml` (from the 2016 site, "Couldn't fetch"). Removing a sitemap does not remove any page from Google.
+4. [ ] URL Inspection, Request indexing, once each: `/new-patients` and `/punjabi-hindi-speaking-doctor-sacramento`. `/`, `/choosing-a-family-doctor-sacramento` and `/primary-care-sacramento` were requested on 26 Dec 2026. Asking again does not move a page up the queue.
+5. [ ] Write the deploy date in `SEO_PROGRESS.md`. The 21-day on-page freeze and the day 7, 14 and 28 checks count from that date.
+
 ## Right after deploying
 
 - [ ] `node scripts/verify-seo-geo.mjs https://www.apollophysicians.com` (pages, redirects, 410s, accessibility, browser errors)
@@ -60,7 +70,7 @@ Environment variables, all optional. Set them in the hosting dashboard, never in
 
 ## Re-check on days 7, 14 and 28
 
-Look only at searches with at least 100 impressions.
+Filter Search Console to the United States. Look only at searches with at least 100 impressions. Each check includes the D17 test below (`/` against `/primary-care-sacramento`).
 
 | Page | Watch | If it gets worse by day 28 |
 |---|---|---|

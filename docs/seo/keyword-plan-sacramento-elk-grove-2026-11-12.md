@@ -63,7 +63,7 @@ Head terms such as "primary care Sacramento" go to Sutter, UC Davis, Kaiser and 
 | doctor that accepts Medicare Sacramento | Sac | Medicare | Top 3 org, Map 3, AI | First-sentence answer; Medicare Care Compare listing matches |
 | Medicare primary care doctor accepting new patients Sacramento | Sac | Medicare | Top 3 org (Zocdoc competes) | "New Medicare patients welcome" FAQ |
 | Medicare family doctor South Sacramento | Sac | Medicare | **#1 org** | H1, title, neighbourhoods |
-| board certified family doctor Medicare Sacramento | Sac | Medicare | #1 org, AI | ABFM, license A 114684 and a link to check it |
+| board certified family doctor Medicare Sacramento | Sac | Medicare | #1 org, AI | ABFM, license [license number removed] and a link to check it |
 | Medicare doctor Saturday Sacramento | Sac | Medicare | #1 org | Confirmed Saturday 9-2 in Quick Facts and schema |
 | Medicare doctor 95823 | Sac | Medicare | #1 org | ZIP in the text |
 | Medicare doctor Elk Grove accepting new patients | EG | Medicare (Elk Grove block) | Top 3 org, AI | Elk Grove block |

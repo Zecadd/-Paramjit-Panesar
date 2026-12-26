@@ -31,7 +31,7 @@ Scripts and raw artefacts (read-only audit, no project files touched): scratchpa
 | Absolute URLs / ISO times | PASS. logo.png, share-card.png, Doximity and WebMD sameAs URLs all return 200 |
 | Canonical matches WebPage.url and breadcrumb final item | PASS on all 7 |
 | sameAs | PARTIAL: Physician has 2 (Doximity, WebMD). MedicalClinic has none |
-| Markup claims vs visible text | PASS: legalName "Apollo Physicians Medical Group", NPI 1982892659, license A 114684, "From $65" (visible as "initial self-pay visits start at $65"), civil surgeon, new-patient acceptance all appear on pages |
+| Markup claims vs visible text | PASS: legalName "Apollo Physicians Medical Group", NPI [NPI removed], license [license number removed], "From $65" (visible as "initial self-pay visits start at $65"), civil surgeon, new-patient acceptance all appear on pages |
 
 ## Findings (by severity)
 1. MedicalClinic has no sameAs (Medium). No Google Business Profile / Maps URL, no Yelp/Healthgrades/Facebook etc. Add only profiles that actually exist and are owned/claimed (e.g. the GBP place URL, which is the most valuable). Not verified here which exist: unmeasured.

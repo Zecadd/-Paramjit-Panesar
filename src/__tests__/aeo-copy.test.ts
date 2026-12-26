@@ -209,6 +209,6 @@ describe('only confirmed facts are answered', () => {
   });
 
   it('never publishes the NPI, the license number, immigration exams or the civil surgeon designation (owner instruction)', () => {
-    expect(text).not.toMatch(/\bNPI\b|licen[sc]e|USCIS|civil surgeon|immigration|I-693|1982892659|1124405584|A 114684/i);
+    expect(text).not.toMatch(/\bNPI\b|licen[sc]e|USCIS|civil surgeon|immigration|I-693|\b1\d{9}\b|\bA ?\d{6}\b/i);
   });
 });

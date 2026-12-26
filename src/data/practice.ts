@@ -311,7 +311,7 @@ export const PANESAR_FAQS: readonly FaqItem[] = [
     answer: `${PROVIDER.name}, is a family physician at Apollo Physicians in Sacramento. Dr. Panesar is board certified in family medicine by the ${CREDENTIALS.boardBody}, earned a medical degree from ${CREDENTIALS.medicalSchool} in ${CREDENTIALS.medicalSchoolYear}, and completed residency at UAMS from 2007 to 2010. Dr. Panesar practices at Apollo Physicians in South Sacramento.`,
   },
   {
-    question: 'Is Dr. Panesar board certified?',
+    question: 'Is Dr. Panesar certified by the American Board of Family Medicine?',
     answer: `Yes. ${PROVIDER.name}, is board certified in family medicine by the ${CREDENTIALS.boardBody}. You can check any physician's certification free on Certification Matters, the American Board of Medical Specialties lookup, before you book. Call ${CALL} to book a visit at Apollo Physicians.`,
   },
   {

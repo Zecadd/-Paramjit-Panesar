@@ -10,20 +10,20 @@ Status key:
 
 | # | Item | Status | Published today? | Source / what we found | Client answer | Confirmed by / date |
 |---|------|--------|------------------|------------------------|---------------|---------------------|
-| 1 | Office address: 8191 Timberlake Way, Suite 200, Sacramento, CA 95823 | **Confirmed** | Yes | Stated in the project brief. Also matches the NPPES location record for the organisation (NPI 1124405584). | | |
+| 1 | Office address: 8191 Timberlake Way, Suite 200, Sacramento, CA 95823 | **Confirmed** | Yes | Stated in the project brief. Also matches the NPPES location record for the organisation (NPI [NPI removed]). | | |
 | 2 | Main phone: 916-236-5800 | **Confirmed** | Yes | Stated in the project brief. NPPES lists it as the organisation's location phone. | | |
 | 3 | Public brand name: "Apollo Physicians" | **Confirmed** | Yes | Stated in the project brief. | | |
 | 4 | **Legal business name and exact spelling** | Not confirmed | **Removed in Step 2** (was in footer and schema `legalName` as "APOLLO PHYSICANS MEDICAL GROUP"; `llms.txt` spelled it "PHYSICIANS", so the site was also inconsistent with itself). Footer now shows the brand name only. | The NPPES record spells it "PHYSICANS" (no I). Vitals and WebMD list "Apollo Physicians Medical Group". Needs the entity name on the California Secretary of State filing or the tax/IRS record. We cannot tell whether the typo is a registry error or the true legal name. | | |
-| 5 | Dr. Paramjit Panesar, MD practices at this office | **Confirmed** | Yes | Stated in the project brief. Note: Dr. Panesar's own NPPES record (NPI 1982892659, last updated 2014) lists a Roseville practice location and a Sacramento mailing address on Old Placerville Rd, not Timberlake Way. It does not support the claim by itself. | | |
+| 5 | Dr. Paramjit Panesar, MD practices at this office | **Confirmed** | Yes | Stated in the project brief. Note: Dr. Panesar's own NPPES record (NPI [NPI removed], last updated 2014) lists a Roseville practice location and a Sacramento mailing address on Old Placerville Rd, not Timberlake Way. It does not support the claim by itself. | | |
 | 6 | Hours by day | Not confirmed | No | Not on the site. Not supplied. | | |
 | 7 | Same-day and next-day appointments: always available, or subject to capacity? Cut-off time? | Not confirmed | Yes (title, meta, H2, FAQ, llms.txt) | Copied from the previous site. Needs a policy statement we can quote. | | |
 | 8 | Currently accepting new patients (Y/N, any limits) | Not confirmed | No (deliberately omitted) | | | |
 | 9 | Board certification and certifying body (e.g. ABFM) | Not confirmed | No | Check at ABFM "Verify a Physician" and the Medical Board of California. | | |
 | 10 | Medical school and graduation year | Not confirmed | No | | | |
 | 11 | Residency | Not confirmed | No | | | |
-| 12 | California license number | Not confirmed | No | NPPES shows the same license value (A114684) on both the organisation and the physician record. That looks like a copy, so do not publish until checked on the Medical Board of California license lookup. | | |
-| 13 | Dr. Panesar NPI 1982892659 | Not confirmed | Yes (provider page, schema, llms.txt) | Exists in NPPES as a Family Medicine physician. Record is stale (see item 5). Client should confirm it is the NPI they want shown and update NPPES. | | |
-| 14 | Organisation NPI 1124405584 | Not confirmed | **Removed from schema in Step 5** (no page shows it) | Exists in NPPES. Authorized official listed there is a Dr. Dhaliwal, not Dr. Panesar. Confirm it is still the correct group NPI. | | |
+| 12 | California license number | Not confirmed | No | NPPES shows the same license value ([license number removed]) on both the organisation and the physician record. That looks like a copy, so do not publish until checked on the Medical Board of California license lookup. | | |
+| 13 | Dr. Panesar NPI [NPI removed] | Not confirmed | Yes (provider page, schema, llms.txt) | Exists in NPPES as a Family Medicine physician. Record is stale (see item 5). Client should confirm it is the NPI they want shown and update NPPES. | | |
+| 14 | Organisation NPI [NPI removed] | Not confirmed | **Removed from schema in Step 5** (no page shows it) | Exists in NPPES. Authorized official listed there is a Dr. Dhaliwal, not Dr. Panesar. Confirm it is still the correct group NPI. | | |
 | 15 | Years in practice | Not confirmed | No | | | |
 | 16 | Languages spoken (physician and staff) | Not confirmed | No | | | |
 | 17 | Other providers at the practice (a 2023 archive of the old site listed Drs. Jaspreet Tiwana and Ramandeep Dhaliwal and a nurse practitioner) | Not confirmed | No | Are any still at this office? If yes they need entries; if no, directories listing them must be corrected. | | |
@@ -72,8 +72,8 @@ The owner supplied a block of "business facts" and a separate list of "open fact
 | 8 | New patients accepted | Home, new-patients page, schema `isAcceptingNewPatients: true` |
 | 9 | Board certified in family medicine, American Board of Family Medicine | Physician page, home, FAQs, schema `hasCredential` |
 | 10, 11 | Medical school: Dayanand Medical College, 2004. Residency: UAMS, 2007 to 2010 (written out as University of Arkansas for Medical Sciences, please confirm the expansion) | Physician page, schema `alumniOf` |
-| 12 | California license A 114684, active since 2010 (matches the NPI registry) | Physician page, with a link to the Medical Board of California search |
-| 13 | Physician NPI 1982892659 | Physician page, schema, `llms.txt` |
+| 12 | California license [license number removed], active since 2010 (matches the NPI registry) | Physician page, with a link to the Medical Board of California search |
+| 13 | Physician NPI [NPI removed] | Physician page, schema, `llms.txt` |
 | 23 | Accepted: Aetna, Anthem Blue Cross, Blue Shield of California, Cigna, Health Net, UnitedHealthcare, Sutter Health, Hill Physicians, Medicare | Insurance page, home, FAQs. Sutter Health and Hill Physicians are shown as medical groups. |
 | 24 | Initial self-pay visits start at $65 | Home, insurance page, FAQs, schema `priceRange` |
 | 26 (part) | USCIS-designated civil surgeon (Form I-693) | Physician page, schema, immigration page (held for review) |

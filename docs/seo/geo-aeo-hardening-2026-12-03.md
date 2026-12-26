@@ -1,6 +1,6 @@
 # GEO/AEO hardening, 3 Dec 2026
 
-Branch `seo/geo-aeo-hardening-2026-12-03`, based on `main` at 0784d9c. This was prompted by Search Console AI-feature data for 24 to 30 Nov 2026: 246 impressions and 5 clicks. Twelve of the 16 AI-surfaced pages got 0 clicks. Desktop CTR was 0.88%, mobile 3.25%.
+Branch `seo/geo-aeo-hardening-2026-12-03`, based on `main` at 0784d9c. This was prompted by Search Console AI-feature data for 24 to 30 Nov 2026: most AI-surfaced pages were shown but not clicked. Search Console figures are kept in the private plan, not in this public repository.
 
 Check it with `npm run build && npm start`, then `npm run verify:seo-geo` (defaults to http://localhost:3000; pass another base URL as the argument).
 

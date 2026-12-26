@@ -13,7 +13,7 @@ The live site is this repo, deployed on Vercel, and it is already in better shap
 | 3 | High | The header and footer have a **"Locations" menu with an "Elk Grove" group**. That reads as two offices and conflicts with rule 3. |
 | 4 | High | Legacy site: every old URL returns 404 today (18 of 18 tested). The old apollophysicians.com site (archived 2023) had about 45 pages: providers, services, `/content/insurance`, `/content/cash-prices`, `/content/new-patients`. Link equity from them is being lost. See redirect map (section 6). |
 | 5 | High | `drparamjitpanesar.com` is **not redirecting**: it is a parked Hostinger page returning 200. The redirect rules in `next.config.mjs` for that host never run, because the domain is not attached to the Vercel project. |
-| 6 | Medium | Org NPI 1124405584 and Dr. Panesar's NPI appear in schema and llms.txt. The **organisation NPI is not visible on any page**, so the schema carries a claim the page does not show. |
+| 6 | Medium | Org NPI [NPI removed] and Dr. Panesar's NPI appear in schema and llms.txt. The **organisation NPI is not visible on any page**, so the schema carries a claim the page does not show. |
 | 7 | Medium | Dr. Panesar's own NPPES record (last updated 2014) lists a Roseville location and a different Sacramento mailing address. The registry does not support "Dr. Panesar practices at Timberlake Way" by itself. The client should update it (affects directories). |
 | 8 | Medium | Legal name "APOLLO PHYSICANS MEDICAL GROUP" is copied from NPPES. It may be a registry typo, or the true filed name. Needs the Secretary of State record. |
 | 9 | Medium | Org NPPES record lists **916-266-7473 as the fax**. Do not use it as a phone. Directories show at least three other numbers. See section 3. |

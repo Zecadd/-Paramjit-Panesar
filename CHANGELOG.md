@@ -132,6 +132,16 @@ Home title note (13 Dec 2026): Home title changed from the live "Family Physicia
 
 - `/` title: `Family Doctor & Physician in Sacramento | Apollo Physicians` (was `Family Physician in Sacramento, CA | Apollo Physicians`). Owner's choice: searchers use "family doctor" far more often than "family physician", and the owner's main target is "family physician in sacramento". The H1 stays "Family Physician in Sacramento, CA". Share image regenerated. Roll back by restoring the old title.
 
+## On-page sprint (26 Dec 2026)
+
+- `/new-patients`: the opening answer and a new first FAQ answer "Which primary care doctors are accepting new patients in Sacramento?". The description now leads with new primary care patients.
+- `/punjabi-hindi-speaking-doctor-sacramento`: one sentence and one FAQ for Indian and South Asian families in Sacramento and Elk Grove, built only from the languages Dr. Panesar speaks and the LanguageLine service. New description.
+- Elk Grove links: `/` links "family doctor near Elk Grove" inside a sentence. `/new-patients` and `/primary-care-sacramento` use new link text.
+- "Board certified" now always names the American Board of Family Medicine, generic advice included (guide FAQ, physician page question). The test checks every use.
+- Public repository: removed the NPI and license numbers from tracked docs, and Search Console figures from three tracked docs. A test blocks both.
+- Sitemap `lastmod` set to 2026-12-26 for the six pages changed today. `llms.txt` and `llms-full.txt` are built from the same data, so they follow automatically.
+- Checklists: an ordered 10-minute deploy and cleanup list, US-filtered rechecks, a 21-day on-page freeze, and the listing priority order with the Google listing split.
+
 ## Audit fixes (26 Dec 2026)
 
 - CI: pull requests and pushes to `main` now run the type check, tests and lint; the Vercel deploy runs only after they pass.

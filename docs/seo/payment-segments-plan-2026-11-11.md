@@ -30,7 +30,7 @@ The brief says these facts are "verified on the live site". The live site is the
 
 | Fact in the brief | Project status | How this plan uses it |
 |---|---|---|
-| Name, legal name, address, phone, NPI, ABFM certification, license A 114684, civil surgeon | Confirmed | Used as written |
+| Name, legal name, address, phone, NPI, ABFM certification, license [license number removed], civil surgeon | Confirmed | Used as written |
 | Same-day and next-day appointments; accepting new patients; initial self-pay visits from $65 | Confirmed (what $65 covers is still open) | Used. "What the $65 covers" is marked [CONFIRM] |
 | Aetna, Anthem Blue Cross, Blue Shield of California, Cigna, Health Net, UnitedHealthcare, Sutter Health, Hill Physicians, Medicare | Confirmed 6 Nov | Used |
 | **Nivano Physicians, Medi-Cal ("most plans")** | **Not confirmed.** The owner listed them both as "on the site now" and as "to confirm" (item 23) | Pages drafted, **held** until confirmed |
@@ -233,7 +233,7 @@ The site already builds Quick Facts from one data source (`quickFacts()` in `src
 | Address | 8191 Timberlake Way, Suite 200, Sacramento, CA 95823 |
 | Phone | 916-236-5800 |
 | Hours | Mon-Fri 8:30 a.m.-5:30 p.m.; Sat 9:00 a.m.-2:00 p.m. [CONFIRM; the row is hidden until confirmed] |
-| Provider | Dr. Paramjit Panesar, MD (NPI 1982892659) |
+| Provider | Dr. Paramjit Panesar, MD (NPI [NPI removed]) |
 | Insurance | Aetna, Anthem Blue Cross, Blue Shield of California, Cigna, Health Net, UnitedHealthcare, Sutter Health, Hill Physicians, and Medicare (+ Medi-Cal, Nivano Physicians, Vivant Health once confirmed) |
 | Price | Initial self-pay visits start at $65. |
 | Appointments | Same-day and next-day appointments |
@@ -322,7 +322,7 @@ Quick Facts, then an intro of about 90 words: Original Medicare is the federal p
 1. **Q: Does Apollo Physicians accept Original Medicare?** **A:** Yes. Apollo Physicians accepts Original Medicare for visits with Dr. Paramjit Panesar, MD, at 8191 Timberlake Way, Suite 200, in South Sacramento. New Medicare patients are welcome. Bring your Medicare card and a photo ID, and call 916-236-5800 to verify your coverage before your first visit.
 2. **Q: Does Apollo Physicians accept Medicare assignment?** [CONFIRM] **A:** Apollo Physicians accepts Medicare assignment, which means the office agrees to take the Medicare-approved amount for covered services. You may still owe your Part B deductible and coinsurance. Medicare.gov explains what you may pay. Call 916-236-5800 with questions about your visit.
 3. **Q: I also have a Medicare supplement or Medi-Cal. What should I bring?** **A:** Bring every card you have: your Medicare card, any Medicare supplement (Medigap) card and, if you have one, your Medi-Cal card. Apollo Physicians uses them to bill your coverage in the right order. Call 916-236-5800 to verify your exact plan and network, because plans change.
-4. **Q: Is Dr. Panesar board certified?** **A:** Yes. Dr. Paramjit Panesar, MD, is board certified in family medicine by the American Board of Family Medicine and holds California medical license A 114684. You can check both on the Medical Board of California and ABFM websites. Apollo Physicians is at 8191 Timberlake Way, Suite 200, Sacramento.
+4. **Q: Is Dr. Panesar board certified?** **A:** Yes. Dr. Paramjit Panesar, MD, is board certified in family medicine by the American Board of Family Medicine and holds California medical license [license number removed]. You can check both on the Medical Board of California and ABFM websites. Apollo Physicians is at 8191 Timberlake Way, Suite 200, Sacramento.
 5. S6, S3, S4, S5.
 
 Then S2, S1, the review line, and sources: Medicare.gov ("Your Medicare coverage"), Medical Board of California license search. **About 800 words.**
@@ -602,7 +602,7 @@ Short, self-contained, facts only. Use the same wording on the pages, the FAQ hu
 | 7 | How much is a doctor visit without insurance at Apollo Physicians? | Initial self-pay visits at Apollo Physicians in South Sacramento start at $65. Ask what the visit includes. Call 916-236-5800. | Now |
 | 8 | Is Apollo Physicians a community health center or free clinic? | No. Apollo Physicians is a private family medicine practice in South Sacramento. It accepts Medicare and several health plans; initial self-pay visits start at $65. | Now (after item 40) |
 | 9 | How do I make Dr. Panesar my primary care doctor? | Call the member services number on your insurance card and ask to change your primary care doctor to Dr. Paramjit Panesar, MD, at Apollo Physicians, then call 916-236-5800 to book. | Now |
-| 10 | Is Dr. Paramjit Panesar board certified? | Yes. Dr. Paramjit Panesar, MD, is board certified in family medicine by the American Board of Family Medicine; California license A 114684; NPI 1982892659. | Now |
+| 10 | Is Dr. Paramjit Panesar board certified? | Yes. Dr. Paramjit Panesar, MD, is board certified in family medicine by the American Board of Family Medicine; California license [license number removed]; NPI [NPI removed]. | Now |
 | 11 | Is Apollo Physicians open on Saturday? | [CONFIRM: Yes, 9:00 a.m. to 2:00 p.m.] | Hours [CONFIRM] |
 | 12 | Where is Apollo Physicians? | 8191 Timberlake Way, Suite 200, Sacramento, CA 95823, next to Highway 99, about 0.4 mile from Methodist Hospital of Sacramento and about 12 minutes from Elk Grove by car. | Now |
 
