@@ -66,7 +66,7 @@ npm install
 npm run dev
 npm test
 npm run build
-node scripts/verify-apollo-pivot.mjs   # checks the compiled output in .next (run after build)
+npm start & npm run verify:seo-geo -- http://localhost:3000   # checks pages, redirects and accessibility on the running build
 npm run validate:schema                # checks the JSON-LD against schema.org (run after build)
 ```
 

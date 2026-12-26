@@ -131,3 +131,11 @@ Home title note (13 Dec 2026): Home title changed from the live "Family Physicia
 ## Home title names both words (26 Dec 2026)
 
 - `/` title: `Family Doctor & Physician in Sacramento | Apollo Physicians` (was `Family Physician in Sacramento, CA | Apollo Physicians`). Owner's choice: searchers use "family doctor" far more often than "family physician", and the owner's main target is "family physician in sacramento". The H1 stays "Family Physician in Sacramento, CA". Share image regenerated. Roll back by restoring the old title.
+
+## Audit fixes (26 Dec 2026)
+
+- CI: pull requests and pushes to `main` now run the type check, tests and lint; the Vercel deploy runs only after they pass.
+- JSON-LD: `<` is now really escaped as `\u003c` (the old code replaced `<` with itself). Test added.
+- Removed five stale check scripts (`verify-day1` to `verify-day4`, `verify-apollo-pivot`) that expected the pre-18 Dec hours and titles. `verify-seo-geo` and `crawl-check` cover the current site.
+- `/service/primary-care` now redirects to `/primary-care-sacramento` instead of `/`.
+- Removed the unused `zod` dependency and the unused `fitTitle` / `fitDescription` helpers.
