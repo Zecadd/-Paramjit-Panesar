@@ -42,8 +42,9 @@ const LEGACY_REDIRECTS = [
   ...['/content/insurance', '/content/cash-prices'].map((source) => ({ source, destination: '/insurance-accepted' })),
   // Becoming a patient and booking.
   ...['/content/new-patients', '/schedule', '/registration'].map((source) => ({ source, destination: '/new-patients' })),
-  // Family medicine as a service: the services page waits for Dr. Panesar's review, so these go to the home page.
-  ...['/service/primary-care', '/service/same-day-visits'].map((source) => ({ source, destination: '/' })),
+  // Primary care has its own page since 13 Dec 2026; same-day visits have none, so they go to the home page.
+  { source: '/service/primary-care', destination: '/primary-care-sacramento' },
+  { source: '/service/same-day-visits', destination: '/' },
   // Services confirmed after the 2023 site, and the appointments page removed on 17 Nov 2026.
   ...['/service/telemedicine', '/service/immunizations'].map((source) => ({ source, destination: '/services' })),
   { source: '/same-day-appointments-sacramento', destination: '/new-patients' },

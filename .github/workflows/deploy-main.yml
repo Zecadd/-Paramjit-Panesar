@@ -1,21 +1,38 @@
-name: Deploy main to Vercel
+name: Check and deploy main to Vercel
 
+# Pull requests run the checks only. A push to main runs the checks and, only if they pass, asks Vercel to deploy.
 on:
+  pull_request:
   push:
     branches: [main]
   workflow_dispatch:
 
-permissions: {}
-
-concurrency:
-  group: vercel-production
-  cancel-in-progress: false
+permissions:
+  contents: read
 
 jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run lint
+
   deploy:
-    if: github.ref == 'refs/heads/main' && !github.event.deleted
+    needs: checks
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && !github.event.deleted
     runs-on: ubuntu-latest
     timeout-minutes: 3
+    concurrency:
+      group: vercel-production
+      cancel-in-progress: false
     steps:
       - name: Request production build of main
         env:
