@@ -16,7 +16,7 @@ import { BOOKING_URL } from '@/data/site';
 type Protected = { key: PageKey; title: string; h1: string };
 
 const PROTECTED = {
-  '/': { key: 'home', title: 'Family Physician in Sacramento, CA | Apollo Physicians', h1: 'Family Physician in Sacramento, CA' },
+  '/': { key: 'home', title: 'Family Doctor & Physician in Sacramento | Apollo Physicians', h1: 'Family Physician in Sacramento, CA' },
   '/new-patients': { key: 'newPatients', title: 'Doctor Accepting New Patients Sacramento | Apollo Physicians', h1: NEW_PATIENTS.h1 },
   '/annual-physical-sacramento': { key: 'annualPhysical', title: 'Annual Physical in Sacramento, CA | New Patients Welcome', h1: ANNUAL_PHYSICAL.h1 },
   '/family-physician-elk-grove': { key: 'elkGrove', title: 'Family Physician Near Elk Grove, CA | Apollo Physicians', h1: 'Family Physician Near Elk Grove, CA' },

@@ -45,7 +45,7 @@ export const PAGE_META = {
   home: {
     path: '/',
     lastModified: '2026-12-22',
-    title: 'Family Physician in Sacramento, CA | Apollo Physicians',
+    title: 'Family Doctor & Physician in Sacramento | Apollo Physicians',
     description: `Accepting new patients, open weekdays. Family physician Dr. Paramjit Panesar, MD, at ${OFFICE.street}, Sacramento. Call ${PHONES.main.display} to book.`,
     navLabel: 'Home',
   },

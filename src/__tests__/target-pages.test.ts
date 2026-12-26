@@ -55,7 +55,7 @@ describe('Elk Grove page targets Elk Grove, California, honestly', () => {
 
 describe('pages that already rank keep their targeting', () => {
   it('keeps the Elk Grove title, and the home title the owner chose on 13 Dec 2026 (CHANGELOG.md has the reason and the rollback)', () => {
-    expect(PAGE_META.home.title).toBe('Family Physician in Sacramento, CA | Apollo Physicians');
+    expect(PAGE_META.home.title).toBe('Family Doctor & Physician in Sacramento | Apollo Physicians');
     expect(PAGE_META.elkGrove.title).toBe('Family Physician Near Elk Grove, CA | Apollo Physicians');
   });
 });

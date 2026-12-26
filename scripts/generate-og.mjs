@@ -21,7 +21,7 @@ const OUT = join(ROOT, 'public', 'og');
 
 /** Page key and the headline shown on the image: the page title without the brand suffix. */
 const PAGES = [
-  ['home', 'Family Physician in Sacramento, CA'],
+  ['home', 'Family Doctor & Physician in Sacramento'],
   ['newPatients', 'Doctor Accepting New Patients Sacramento'],
   ['annualPhysical', 'Annual Physical in Sacramento, CA'],
   ['elkGrove', 'Family Physician Near Elk Grove, CA'],

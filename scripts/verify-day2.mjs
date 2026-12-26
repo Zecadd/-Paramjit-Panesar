@@ -51,7 +51,7 @@ const APPROVED = [
 
 // Captured from the same live Day 0 content pinned in verify-day1.mjs.
 const TITLES = new Map([
-  ['/','Family Physician in Sacramento, CA | Apollo Physicians'],
+  ['/','Family Doctor & Physician in Sacramento | Apollo Physicians'],
   ['/new-patients','Doctor Accepting New Patients Sacramento | Apollo Physicians'],
   ['/annual-physical-sacramento','Annual Physical in Sacramento, CA | Open Saturdays'],
   ['/family-physician-elk-grove','Family Physician Near Elk Grove, CA | Apollo Physicians'],
